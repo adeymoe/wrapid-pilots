@@ -1,0 +1,90 @@
+{
+  "slug": "buckhead-facial",
+  "name": "Buckhead Facial Plastic Surgery",
+  "domain": "buckheadfacial.com",
+  "address": "1218 W Paces Ferry Rd NW, Unit 108, Atlanta, GA 30327",
+  "address_short": "1218 W Paces Ferry Rd NW, Atlanta",
+  "phone": "(404) 233-3937",
+  "tel": "+14042333937",
+  "words": {"client": "patient", "business": "practice", "rivals": "practices", "value": "treatment"},
+  "headline": "New patients don’t wait for office hours.",
+  "lede": "Your reviews are excellent and your site looks the part. The gap is what happens after someone decides they want a consultation. Below are three small additions that sit on top of your current website, shown working with your own services and hours.",
+  "hours": {"Mon": [[9, 17]], "Tue": [[9, 17]], "Wed": [[9, 17]], "Thu": [[9, 17]], "Fri": [[9, 13]]},
+  "hours_text": "Mon to Thu 9 to 5, Fri 9 to 1",
+  "money_text": "a month in treatments that could be going to other practices, using conservative industry figures.",
+  "figures_title": "What the closed hours are likely costing",
+  "facts": ["zocdoc", "medecon", "realself", "hbr"],
+  "tour": {"headline": "Your reviews and website are strong. The gap is timing: your front desk is open 36 of the 168 hours in a week, and every Book Now button is a request form that needs a callback. This page shows what that may be costing, and three simple fixes."},
+  "calc": {
+    "calls": 40, "miss": 20, "forms": 15, "lost": 30, "conv": 30, "val": 2000, "val_min": 300, "val_max": 15000, "val_step": 100, "wage": 22,
+    "labels": {"calls": "New patient calls per week", "miss": "Calls that go unanswered", "forms": "“Book Now” requests per week", "lost": "Missed callers and late replies that go elsewhere", "conv": "Consultations that go ahead with treatment", "val": "Average treatment value"},
+    "miss_note": "Includes lunch, Friday afternoons and weekends.",
+    "lost_note": "New patient callers rarely leave a message or call back.[[aafp]]",
+    "val_note": "A blend of injectables and surgery. See procedure fees below.",
+    "outputs": {"missed": "new patient calls unanswered", "lost": "potential patients lost to slow or no response", "rev": "treatment revenue at risk per month"},
+    "method": "missed calls plus “Book Now” requests, multiplied by the share that go elsewhere, then by your consultation conversion and average treatment value."
+  },
+  "values": {
+    "title": "What one recovered consultation can be worth",
+    "intro": "National average surgeon fees for procedures you offer, as reported by the American Society of Plastic Surgeons for 2024. These are surgeon fees only.",
+    "source": "asps24",
+    "rows": [["Facelift", 12000, 19000], ["Neck lift", 7500, 13000], ["Rhinoplasty", 7500, 12500], ["Brow (forehead) lift", 4000, 7500], ["Lower eyelid surgery", 3709, 6500], ["Upper eyelid surgery", 3000, 5500]]
+  },
+  "demos": [
+    {
+      "type": "assistant",
+      "title": "An assistant that answers when the office is closed",
+      "paras": ["It knows your treatments, hours and location, and guides people toward a consultation. Anything medical is passed to your team, never answered by the assistant.", "Try asking about rhinoplasty, BOTOX, weekend hours, or where you are."],
+      "today": "there is no chat on the site, so an evening visitor’s only options are a form or a call the next morning.",
+      "today_ref": ["Nearly half of online medical bookings happen between 5pm and 9am.", "zocdoc"],
+      "bot_name": "Buckhead Facial concierge",
+      "chat": {
+        "greeting": "Good evening. I’m the Buckhead Facial concierge. The office is closed right now, but I can answer questions or book your consultation.",
+        "chips": ["Ask about rhinoplasty", "Ask about BOTOX", "Are you open weekends?", "Where are you?"],
+        "chips_after": ["Book a consultation", "Opening hours", "Where are you?"],
+        "medical": "pain|swell|bleed|infect|recover|side effect|safe|pregnan|medication|allerg|complication|scar|bruis|numb|fever|after my surgery",
+        "handoff": "That’s a question for the clinical team, so I won’t guess. I’ve flagged it for them. If it’s urgent, please call (404) 233-3937, or 911 in an emergency.",
+        "book_reply": "Great. You can choose a consultation time below, and you’ll get a text confirmation straight away.",
+        "fallback": "I can help with treatments, opening hours, location and booking a consultation. For anything else, I’ll pass your question to the team for a reply on the next working day.",
+        "faqs": [
+          {"k": ["hour", "open", "weekend", "saturday", "sunday", "friday", "close"], "a": "The office is open Monday to Thursday 9am to 5pm and Friday 9am to 1pm. It’s closed at weekends, but you can book a consultation here any time and the team will confirm it."},
+          {"k": ["where", "address", "locat", "park", "direction"], "a": "You’ll find the practice at 1218 W Paces Ferry Rd NW, Unit 108, Atlanta, GA 30327."},
+          {"k": ["price", "cost", "how much", "expensive", "financ"], "a": "Pricing depends on your goals and the treatment plan, so it’s confirmed at your consultation. Would you like to book one?"},
+          {"k": ["doctor", "surgeon", "jarmuz", "who"], "a": "Dr. Theresa M. Jarmuz leads the practice. She is a double board-certified facial plastic surgeon, and the practice has served Atlanta for over 20 years."},
+          {"k": ["rhino", "nose"], "a": "Dr. Jarmuz performs both surgical rhinoplasty and non-surgical liquid rhinoplasty with fillers. A consultation is the best first step, so she can talk through your goals and which option suits you."},
+          {"k": ["face", "neck", "brow"], "a": "The practice offers facelift and mini facelift surgery, along with neck and brow lifts. Dr. Jarmuz will recommend an approach at your consultation."},
+          {"k": ["eyelid", "eye"], "a": "Eyelid surgery can refresh tired or heavy-looking eyes. Dr. Jarmuz discusses upper and lower eyelid options during a consultation."},
+          {"k": ["botox", "dysport", "daxxify", "wrinkle"], "a": "BOTOX Cosmetic, Dysport and DAXXIFY are all offered, along with dermal fillers like JUVÉDERM, Restylane, RHA and Sculptra."},
+          {"k": ["filler", "juvederm", "lip"], "a": "Dermal fillers offered include JUVÉDERM, Restylane, RHA and Sculptra. The team can also do a liquid facelift or liquid rhinoplasty with fillers."},
+          {"k": ["morpheus", "sofwave", "emface", "microneedl", "hydrafacial", "facial"], "a": "Skin treatments include Morpheus8, Sofwave, EMFACE, QuantumRF, IgniteRF, microneedling and HydraFacial. The aesthetic team can help you choose."},
+          {"k": ["laser", "hair removal"], "a": "Laser treatments include skin rejuvenation, hair removal and vein treatment."},
+          {"k": ["coolsculpt", "emsculpt", "miradry", "body"], "a": "Body treatments include CoolSculpting, EMSCULPT and miraDry."}
+        ]
+      }
+    },
+    {
+      "type": "booking",
+      "title": "“Book Now” that actually books",
+      "paras": ["Visitors pick a real consultation slot from your calendar instead of sending a request and waiting for a callback. Confirmation and a reminder the day before go out automatically."],
+      "today": "every Book Now button opens a request form. Your team then has to call back, often after the patient has already contacted another practice.",
+      "cost": "forms", "cost_text": "a month in treatments estimated lost from “Book Now” requests.",
+      "options": ["Facelift or mini facelift", "Rhinoplasty", "Eyelid surgery", "Brow lift", "Neck lift", "BOTOX Cosmetic or Dysport", "Dermal fillers", "Morpheus8", "Sofwave", "HydraFacial", "CoolSculpting", "Not sure yet"]
+    },
+    {
+      "type": "missed",
+      "title": "Missed calls get a text within seconds",
+      "paras": ["When a call goes unanswered, at lunch, on a Friday afternoon or over the weekend, the caller gets a friendly text with a booking link. Your team sees every one the next morning."],
+      "today": "unanswered callers reach voicemail, and new patients rarely call back.",
+      "cost": "calls", "cost_text": "a month in treatments estimated lost from missed calls.",
+      "when": "Saturday, 11:42 am", "short": "Buckhead Facial",
+      "sms1": "Hi, this is Buckhead Facial Plastic Surgery. Sorry we missed your call. You can book a consultation any time here: buckheadfacial.com/book",
+      "sms2": "Or reply with what you’re interested in and our team will get back to you first thing Monday.",
+      "reply": "Hi! Interested in Morpheus8"
+    }
+  ],
+  "offer": {
+    "intro": "Nothing about your current website changes. These pieces are added on top and can be switched off at any time.",
+    "value_html": "One recovered facelift consultation that goes ahead is worth <b>$12,000 to $19,000</b> in surgeon fees alone.[[asps24]]",
+    "terms": [["Start with one or all three", "Most practices begin with the after-hours assistant and missed call texts."], ["Works alongside your team", "The front desk stays in charge. Automation covers evenings, weekends, lunch and busy mornings."], ["No patient health information handled", "The pilot only uses names, contact details and appointment times. Medical questions always go to your staff."], ["Next step", "A 15 minute video walkthrough with your office manager, using your real services and calendar."]]
+  }
+}

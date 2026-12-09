@@ -317,6 +317,12 @@
     ]
   },
   "tour": {
-    "hero": "You already have online booking, which is great. The gaps are questions after 5pm, calls at weekends, and a homepage still showing past offers. The chart shows when clients can reach you."
+    "headline": "You already have online booking, which is great. The gaps are questions after 5pm, calls at weekends, and a homepage still showing past offers. The chart shows when clients can reach you."
+  },
+  "words": {
+    "client": "client",
+    "business": "med spa",
+    "rivals": "med spas",
+    "value": "treatment"
   }
 }

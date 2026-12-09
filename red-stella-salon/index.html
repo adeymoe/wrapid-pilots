@@ -266,10 +266,12 @@ sup a{text-decoration:none;font-size:11px}
 .wg-progress{height:3px;border-radius:3px;background:rgba(24,35,47,.08);margin-top:12px;overflow:hidden}
 .wg-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8E5E6E,#6F8C80);transition:width .5s}
 
-/* Section spotlight */
-[data-tour]{position:relative}
-.wg-mark{position:absolute;left:max(8px,calc(50% - 600px));top:0;width:4px;height:0;border-radius:4px;background:linear-gradient(180deg,#8E5E6E,#6F8C80);box-shadow:0 0 18px rgba(142,94,110,.6);transition:height .9s cubic-bezier(.22,1,.36,1);pointer-events:none}
-[data-tour].wg-on>.wg-mark{height:100%}
+/* Element spotlight */
+[data-tour]{transition:box-shadow .5s,outline-color .5s;outline:2px solid transparent;outline-offset:10px;border-radius:14px}
+[data-tour].wg-on{outline-color:rgba(142,94,110,.55);box-shadow:0 0 0 10px rgba(142,94,110,.06);animation:wg-glow 2.4s ease-in-out infinite}
+@keyframes wg-glow{50%{outline-color:rgba(111,140,128,.6)}}
+.wg-text{max-height:min(42vh,320px);overflow-y:auto;scrollbar-width:thin}
+.wg-card{max-height:calc(100vh - 24px);display:flex;flex-direction:column}
 
 @media (max-width:860px){
   .wg-rail{display:none}
@@ -277,37 +279,38 @@ sup a{text-decoration:none;font-size:11px}
   .wg-card{right:12px;left:12px;width:auto;max-width:none;top:auto!important;bottom:72px;transform-origin:bottom right}
   .wg-card.hide{transform:translateY(20px) scale(.96)}
   .wg-card::after{right:24px;top:auto;bottom:-7px;transform:rotate(135deg)}
-  .wg-mark{left:4px}
+  .wg-text{max-height:34vh}
+  [data-tour].wg-on{outline-offset:4px}
 }
 @media (prefers-reduced-motion:reduce){
-  .wg-orb,.wg-card,.wg-mark,.wg-rail-fill{transition:none!important}
+  .wg-orb,.wg-card,.wg-rail-fill,[data-tour]{transition:none!important;animation:none!important}
   .wg-orb::before,.wg-orb::after,.wg-think i,.wg-text .cur{animation:none!important}
 }
-@media print{.wg-rail,.wg-orb,.wg-card,.wg-mark{display:none}}
+@media print{.wg-rail,.wg-orb,.wg-card{display:none}}
 </style>
 </head>
 <body>
 <div class="notice" role="note"><strong>Concept preview</strong> prepared by Wrapid Solutions for Red Stella Hair Salon. This is not your live site and nothing here sends data anywhere.</div>
-<header class="hero" data-tour="hero"><div class="wrap">
+<header class="hero"><div class="wrap">
 <p class="practice"><b>Red Stella Hair Salon</b>, 5117 N. Lamar Blvd, Austin, TX</p>
-<h1>Your website’s phone number opens a Google search.</h1>
+<h1 data-tour="headline">Your website’s phone number opens a Google search.</h1>
 <p class="lede">You open seven days a week and already have Boulevard online booking, which many salons don’t. The gap is in the website itself: the phone number links to a Google search instead of dialling, and the “Book Here” menu link goes nowhere. Below is a refreshed, mobile first homepage built with your own services, team and hours.</p>
 
-<div class="week"><p class="money"><b id="hRev"></b><span>a month in appointments that could be going to other salons, based on the assumptions below. <a href="#h-figures">See how it’s worked out</a>, or enter your own numbers.</span></p></div>
+<div class="week"><p class="money" data-tour="money"><b id="hRev"></b><span>a month in appointments that could be going to other salons, based on the assumptions below. <a href="#h-figures">See how it’s worked out</a>, or enter your own numbers.</span></p></div>
 </div></header>
 <main>
 
-<section class="figures" data-tour="figures" aria-labelledby="h-figures"><div class="wrap">
+<section class="figures" aria-labelledby="h-figures"><div class="wrap">
 <h2 id="h-figures">What the broken links are likely costing</h2>
 <p class="intro">There is no published benchmark for broken links, so this calculator uses simple assumptions you can replace with numbers from your website analytics and Boulevard.</p>
-<div class="calc" aria-labelledby="h-calc"><div class="calc-in"><h3 id="h-calc">Your numbers</h3><p class="sub">Move the sliders to match your business. Nothing is saved or sent.</p>
+<div class="calc" aria-labelledby="h-calc"><div class="calc-in" data-tour="calc-in"><h3 id="h-calc">Your numbers</h3><p class="sub">Move the sliders to match your business. Nothing is saved or sent.</p>
 <div class="field"><label for="cCalls">Visitors who tap Call on your site per week <output id="oCalls"></output></label><input type="range" id="cCalls" min="0" max="100" step="1" value="15"></div>
 <div class="field"><label for="cMiss">Of those, taps that open a search instead of dialling <output id="oMiss"></output></label><input type="range" id="cMiss" min="0" max="100" step="1" value="100"><small>The phone number on your site links to a Google search.</small></div>
 <div class="field"><label for="cForms">Visitors who tap “Book Here” in the menu per week <output id="oForms"></output></label><input type="range" id="cForms" min="0" max="100" step="1" value="10"><small>The menu link points to a section that isn’t on the page.</small></div>
 <div class="field"><label for="cLost">Visitors who give up instead of trying again <output id="oLost"></output></label><input type="range" id="cLost" min="0" max="90" step="5" value="25"></div>
 <div class="field"><label for="cConv">Of those, who would have booked <output id="oConv"></output></label><input type="range" id="cConv" min="5" max="100" step="5" value="80"></div>
 <div class="field"><label for="cVal">Average ticket <output id="oVal"></output></label><input type="range" id="cVal" min="40" max="600" step="5" value="150"><small>An assumption. Use your Boulevard average ticket.</small></div>
-</div><div class="calc-out" aria-live="polite"><h3>What slips away each month</h3><div class="out-grid">
+</div><div class="calc-out" data-tour="calc-out" aria-live="polite"><h3>What slips away each month</h3><div class="out-grid">
 <div class="out"><b class="big" id="rMissed"></b><span>call taps that don’t reach you</span></div>
 <div class="out"><b class="big" id="rLostC"></b><span>visitors who give up</span></div>
 <div class="out"><b class="big hl" id="rRev"></b><span>appointments at risk per month</span></div>
@@ -315,10 +318,10 @@ sup a{text-decoration:none;font-size:11px}
 </div><p class="calc-note">How this is worked out: call taps that fail plus menu booking taps, multiplied by the share who give up, then by the share who would have booked and your average ticket. This is an estimate to start a conversation, not a forecast.</p></div></div>
 </div></section>
 
-<section class="demo" data-tour="d1" aria-labelledby="h-d1"><div class="wrap demo-grid"><div><p class="step">1</p><h2 id="h-d1">A mobile first homepage where every button works</h2><p>Your own story, services and team, built so that on a phone the first screen has a working Call button and a Book button that opens your Boulevard booking. Try both buttons on your phone.</p>
-<ul class="fixes"><li><b>The phone number links to a Google search</b> instead of dialling.</li><li><b>“Book Here” in the menu</b> points to a section that isn’t on the page, and one “Galleries” link goes nowhere.</li><li><b>The hair page has two addresses</b> (/hair/ and /haircut-in-austin/).</li><li><b>Keyword stuffed meta tags</b>, which search engines ignore.</li></ul>
-<div class="now"><b>Today:</b> most of your Book buttons work, but the two buttons people reach for first on a phone, Call and the menu’s Book Here, don’t.<span class="cost"><b id="d1"></b> a month in appointments estimated at risk from the broken links.</span></div></div>
-<div class="browser" aria-label="Homepage concept"><div class="browser-bar"><i></i><i></i><i></i><span>redstellasalonaustin.com</span></div>
+<section class="demo" aria-labelledby="h-d1"><div class="wrap demo-grid"><div data-tour="d1"><p class="step">1</p><h2 id="h-d1">A mobile first homepage where every button works</h2><p>Your own story, services and team, built so that on a phone the first screen has a working Call button and a Book button that opens your Boulevard booking. Try both buttons on your phone.</p>
+<ul class="fixes" data-tour="d1-fixes"><li><b>The phone number links to a Google search</b> instead of dialling.</li><li><b>“Book Here” in the menu</b> points to a section that isn’t on the page, and one “Galleries” link goes nowhere.</li><li><b>The hair page has two addresses</b> (/hair/ and /haircut-in-austin/).</li><li><b>Keyword stuffed meta tags</b>, which search engines ignore.</li></ul>
+<div class="now" data-tour="d1-today"><b>Today:</b> most of your Book buttons work, but the two buttons people reach for first on a phone, Call and the menu’s Book Here, don’t.<span class="cost"><b id="d1"></b> a month in appointments estimated at risk from the broken links.</span></div></div>
+<div class="browser" data-tour="d1-widget" aria-label="Homepage concept"><div class="browser-bar"><i></i><i></i><i></i><span>redstellasalonaustin.com</span></div>
 <div class="rd" style="--rd-accent:#A3262A;--rd-bg:#FBF7F4"><div class="rd-nav"><span class="rd-logo">Red Stella</span><span class="rd-actions"><a class="rd-btn" href="tel:+15124336762">Call</a><a class="rd-btn solid" href="https://www.joinblvd.com/b/redstellasalon" target="_blank" rel="noopener">Book now</a></span></div>
 <div class="rd-hero"><h3>Hair, colour and bridal on North Lamar.</h3><p>Owned by Israel Jurkevicz and master colour expert Alisha Valen Jurkevicz. Cuts, colour, extensions, blowouts, makeup and skincare, open seven days a week.</p><a class="rd-btn solid" href="https://www.joinblvd.com/b/redstellasalon" target="_blank" rel="noopener">Book now</a> <a class="rd-btn" href="tel:+15124336762">(512) 433-6762</a></div>
 <div class="rd-services"><div><b>Hair</b><span>Cuts, colour, styling</span></div><div><b>Extensions</b><span>Length and volume</span></div><div><b>Blowouts</b><span>Including blowdry classes</span></div><div><b>Bridal</b><span>Hair and makeup for the day</span></div><div><b>Makeup</b><span>Events and photo shoots</span></div><div><b>Skincare</b><span>Facials and treatments</span></div></div>
@@ -329,7 +332,7 @@ sup a{text-decoration:none;font-size:11px}
 </main>
 <footer><div class="wrap">Concept preview by Wrapid Solutions. Business details are taken from redstellasalonaustin.com. Booking slots, messages and calculator defaults are examples only.<ol></ol></div></footer>
 <script id="cfg" type="application/json">{"hours": null, "slot_hours": null, "calc": {"show_staff": false}, "values": null, "values_max": null, "demos": [{"type": "redesign", "cost": "all"}], "chat": null}</script>
-<script id="tour" type="application/json">{"intro": {"title": "Welcome, Red Stella Hair Salon", "text": "This is a working concept we built for your business. I\u2019ll walk you through it in under two minutes, or you can explore on your own and I\u2019ll explain each part as you reach it."}, "steps": [{"id": "hero", "label": "The gap", "title": "What we noticed", "text": "On your current site, the phone number opens a Google search instead of dialling, and the menu\u2019s Book Here goes nowhere. These are quick fixes, and the figure below estimates what they may cost each month."}, {"id": "figures", "label": "The numbers", "title": "Your numbers, not ours", "text": "These figures come from published research, with every source listed at the bottom. Move the sliders to match your real numbers and every dollar figure on the page updates."}, {"id": "d1", "label": "New homepage", "title": "A mobile first homepage where every button works", "text": "Here is a preview of a refreshed homepage. On the left are the specific issues we found on your current site. On the right is how it could look, with buttons that work. Try Call or Book on your phone."}, {"id": "offer", "label": "Next step", "title": "What happens next", "text": "We start small, with a fixed scope pilot that sits on top of what you already have and can be switched off at any time. The next step is a 15 minute video walkthrough."}]}</script>
+<script id="tour" type="application/json">{"intro": {"title": "Welcome, Red Stella Hair Salon", "text": "This is a working concept we built for Red Stella Hair Salon. As you scroll, I\u2019ll explain each part of the page in plain language, including what the numbers mean. You can also press Next to move through it step by step."}, "steps": [{"id": "headline", "label": "What we found", "title": "What we found", "text": "On your current site, the phone number opens a Google search instead of dialling, and the menu\u2019s Book Here goes nowhere. These are quick fixes, and the figure below estimates what they may cost each month.", "at": 0}, {"id": "money", "label": "Monthly cost", "title": "What this may be costing", "text": "This is our estimate of how much appointment revenue may be going to other salons each month because of these gaps: about {#hRev}. It is an estimate, not a fact about your salon. Further down the page you can change the numbers it is based on, and this figure updates straight away.", "at": 0}, {"id": "calc-in", "label": "Your numbers", "title": "The numbers behind the estimate", "text": "These sliders are the assumptions the estimate is built on. Each one is a simple question about your salon, for example: visitors who tap Call on your site per week. We started with cautious numbers. If you know your real figures, drag the sliders to match, and every dollar figure on this page updates instantly.", "at": 0}, {"id": "calc-out", "label": "The result", "title": "What the estimate means", "text": "With the numbers as they are set now: about {#rMissed} call taps that don\u2019t reach you each month, and about {#rLostC} visitors who give up. At your average appointment value, that is roughly {#rRev} a month, or {#rYear} over a year.", "at": 0.1}, {"id": "d1", "label": "Website", "title": "A mobile first homepage where every button works", "text": "This part is about your website itself: a refreshed homepage that keeps your story and services, but makes it obvious how to call or book from any phone.", "at": 0}, {"id": "d1-fixes", "label": "Issues found", "title": "What we found on your current site", "text": "These are the specific issues we found on your current website. Each one is small, but together they can make visitors give up, or make the site look older than your business really is. All of them are quick to fix.", "at": 0}, {"id": "d1-today", "label": "Today", "title": "What happens today", "text": "This box describes what happens today: most of your Book buttons work, but the two buttons people reach for first on a phone, Call and the menu\u2019s Book Here, don\u2019t. We estimate this is costing about {#d1} a month.", "at": 0}, {"id": "d1-widget", "label": "Homepage preview", "title": "Preview of your new homepage", "text": "This is a preview of how your homepage could look. The Call and Book buttons work, so try them on your phone. Everything uses your own name, services, hours and contact details.", "at": 0.45}, {"id": "offer", "label": "Next step", "title": "What happens next", "text": "We would start small: a fixed scope pilot that adds these improvements on top of what you already have, live in about a week, and you can switch it off at any time. Nothing changes until you approve it. The next step is a short 15 minute video call where we walk you through this page using your real numbers.", "at": 0}]}</script>
 <script>
 (function(){
   var C=JSON.parse(document.getElementById("cfg").textContent);
@@ -437,97 +440,99 @@ sup a{text-decoration:none;font-size:11px}
   })}
 })();
 </script>
-<script>
-(function(){
+<script>(function(){
   var T=JSON.parse(document.getElementById("tour").textContent);
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var mobile=function(){return window.innerWidth<=860};
-  var secs=T.steps.map(function(s){return document.querySelector('[data-tour="'+s.id+'"]')});
-  var steps=T.steps.filter(function(s,i){return secs[i]});secs=secs.filter(Boolean);
+  var steps=[],els=[];
+  T.steps.forEach(function(s){var e=document.querySelector('[data-tour="'+s.id+'"]');if(e){steps.push(s);els.push(e)}});
   if(!steps.length)return;
-  secs.forEach(function(el){var m=document.createElement("i");m.className="wg-mark";m.setAttribute("aria-hidden","true");el.insertBefore(m,el.firstChild)});
 
-  function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html!=null)n.innerHTML=html;return n}
+  function el(tag,cls){var n=document.createElement(tag);if(cls)n.className=cls;return n}
   var rail=el("div","wg-rail"),fill=el("div","wg-rail-fill");rail.appendChild(fill);
   var dots=steps.map(function(s,i){var d=el("button","wg-dot");d.type="button";d.setAttribute("aria-label","Go to "+s.label);var sp=el("span");sp.textContent=s.label;d.appendChild(sp);d.onclick=function(){go(i,true)};rail.appendChild(d);return d});
-  var orb=el("button","wg-orb");orb.type="button";orb.setAttribute("aria-label","Open the page guide");
+  var orb=el("button","wg-orb");orb.type="button";orb.setAttribute("aria-label","Show the page guide");
   var card=el("div","wg-card hide");card.setAttribute("role","dialog");card.setAttribute("aria-label","Page guide");
-  card.innerHTML='<div class="wg-head"><span class="wg-step"></span><button class="wg-close" type="button" aria-label="Minimise guide">Hide</button></div><p class="wg-title"></p><p class="wg-text" aria-live="polite"></p><div class="wg-actions"></div><div class="wg-progress"><i></i></div>';
+  card.innerHTML='<div class="wg-head"><span class="wg-step"></span><button class="wg-close" type="button" aria-label="Minimise guide">Hide</button></div><p class="wg-title"></p><div class="wg-text" aria-live="polite"></div><div class="wg-actions"></div><div class="wg-progress"><i></i></div>';
   document.body.appendChild(rail);document.body.appendChild(card);document.body.appendChild(orb);
   var $s=card.querySelector(".wg-step"),$t=card.querySelector(".wg-title"),$x=card.querySelector(".wg-text"),$a=card.querySelector(".wg-actions"),$p=card.querySelector(".wg-progress i");
 
-  var lock=0,started=false,active=-1,open=false,minimised=false,touring=false,typer=null,hideTimer=null,hover=false;
-  card.addEventListener("mouseenter",function(){hover=true;clearTimeout(hideTimer)});
-  card.addEventListener("mouseleave",function(){hover=false;schedule()});
+  var active=-1,lock=0,typer=null,thinkT=null,triggers=[];
 
-  function button(label,fn,ghost){var b=el("button","wg-btn"+(ghost?" ghost":""));b.type="button";b.textContent=label;b.onclick=fn;$a.appendChild(b);return b}
-  function type(text,done){
-    clearInterval(typer);$x.innerHTML="";
-    if(reduce){$x.textContent=text;done&&done();return}
+  /* {#id} tokens are replaced with the live value of that element, so the guide reads out real numbers */
+  function fillTokens(t){return t.replace(/\{#([A-Za-z0-9_-]+)\}/g,function(m,id){var n=document.getElementById(id);return n?n.textContent.trim():""})}
+
+  function type(text){
+    clearInterval(typer);clearTimeout(thinkT);$x.innerHTML="";$x.scrollTop=0;
+    if(reduce){$x.textContent=text;return}
     $x.innerHTML='<span class="wg-think"><i></i><i></i><i></i></span>';
-    setTimeout(function(){
+    thinkT=setTimeout(function(){
       var i=0,span=el("span"),cur=el("span","cur");$x.innerHTML="";$x.appendChild(span);$x.appendChild(cur);
-      typer=setInterval(function(){i+=2;span.textContent=text.slice(0,i);if(i>=text.length){clearInterval(typer);cur.remove();done&&done()}},16);
-    },520);
+      typer=setInterval(function(){
+        i=Math.min(text.length,i+3);span.textContent=text.slice(0,i);$x.scrollTop=$x.scrollHeight;
+        if(i>=text.length){clearInterval(typer);cur.remove()}
+      },16);
+    },420);
   }
-  function show(){open=true;card.classList.remove("hide");orb.setAttribute("aria-expanded","true")}
-  function hide(){open=false;card.classList.add("hide");orb.setAttribute("aria-expanded","false");clearTimeout(hideTimer)}
-  function schedule(){clearTimeout(hideTimer);if(touring||hover||mobile())return;hideTimer=setTimeout(function(){if(!hover&&!touring)hide()},11000)}
+  function show(){card.classList.remove("hide");orb.setAttribute("aria-expanded","true")}
+  function hide(){card.classList.add("hide");orb.setAttribute("aria-expanded","false")}
+  function btn(label,fn,ghost){var b=el("button","wg-btn"+(ghost?" ghost":""));b.type="button";b.textContent=label;b.onclick=fn;$a.appendChild(b)}
 
   function render(i){
     var s=steps[i];
-    $s.textContent=(i+1)+" of "+steps.length+" · "+s.label;
+    $s.textContent="Step "+(i+1)+" of "+steps.length;
     $t.textContent=s.title;$a.innerHTML="";$p.style.width=((i+1)/steps.length*100)+"%";
-    type(s.text,schedule);
-    if(i>0)button("Back",function(){touring=true;go(i-1,true)},true);
-    if(i<steps.length-1)button(touring?"Next":"Take the tour",function(){touring=true;go(i+1,true)});
-    else button("Finish",function(){touring=false;hide()});
+    type(fillTokens(s.text));
+    if(i>0)btn("Back",function(){go(i-1,true)},true);
+    if(i<steps.length-1)btn("Next",function(){go(i+1,true)});
   }
   function intro(){
     $s.textContent="Your guide";$t.textContent=T.intro.title;$a.innerHTML="";$p.style.width="0";
-    type(T.intro.text);
-    button("Take the tour",function(){started=true;touring=true;go(0,true)});
-    button("I’ll explore",function(){started=true;hide()},true);
+    type(fillTokens(T.intro.text));
+    btn("Start the guided tour",function(){go(0,true)});
     show();
   }
   function go(i,scroll){
-    active=i;secs.forEach(function(s,k){s.classList.toggle("wg-on",k===i)});
+    active=i;
+    els.forEach(function(e,k){e.classList.toggle("wg-on",k===i)});
     dots.forEach(function(d,k){d.classList.toggle("on",k===i);d.classList.toggle("done",k<i)});
-    if(scroll){lock=Date.now()+1100;var y=secs[i].getBoundingClientRect().top+window.scrollY-60;window.scrollTo({top:y,behavior:reduce?"auto":"smooth"})}
-    if(scroll||(started&&!minimised)){minimised=false;render(i);show()}
+    if(scroll){lock=Date.now()+1100;window.scrollTo({top:Math.max(0,triggers[i]-window.innerHeight*0.45+2),behavior:reduce?"auto":"smooth"})}
+    render(i);show();
   }
 
-  orb.onclick=function(){started=true;if(open){hide();minimised=true}else{minimised=false;active<0?intro():(render(active),show())}};
-  card.querySelector(".wg-close").onclick=function(){hide();minimised=true;touring=false};
-  document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&open){hide();minimised=true;touring=false}});
+  orb.onclick=function(){if(!card.classList.contains("hide"))hide();else{active<0?intro():(render(active),show())}};
+  card.querySelector(".wg-close").onclick=hide;
+  document.addEventListener("keydown",function(ev){if(ev.key==="Escape")hide()});
 
-  /* Position rail dots, follow scroll */
+  /* Each step fires when the reading line (45% down the screen) passes its trigger point */
   var railTop=0,railH=1,target=0,cur=0;
   function layout(){
     var r=rail.getBoundingClientRect();railTop=r.top;railH=r.height;
     var max=document.documentElement.scrollHeight-window.innerHeight||1;
-    secs.forEach(function(s,k){var p=Math.min(1,Math.max(0,(s.getBoundingClientRect().top+window.scrollY-60)/max));dots[k].style.top=(p*100)+"%"});
+    triggers=els.map(function(e,k){var b=e.getBoundingClientRect();return b.top+window.scrollY+b.height*(steps[k].at||0)});
+    for(var j=1;j<triggers.length;j++)if(triggers[j]<triggers[j-1]+140)triggers[j]=triggers[j-1]+140;
+    triggers.forEach(function(t,k){var p=Math.min(1,Math.max(0,(t-window.innerHeight*0.45)/max));dots[k].style.top=(p*100)+"%"});
   }
   function onScroll(){
     var max=document.documentElement.scrollHeight-window.innerHeight||1,p=Math.min(1,window.scrollY/max);
     fill.style.height=(p*100)+"%";target=railTop+p*railH;
-    var mid=window.innerHeight*0.42,found=-1;
-    secs.forEach(function(s,k){var r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid)found=k});
-    if(found>-1&&found!==active&&Date.now()>lock){
-      if(touring&&Math.abs(found-active)>1)touring=false;
-      go(found,false);
-    }
+    if(Date.now()<lock)return;
+    var line=window.scrollY+window.innerHeight*0.45,found=-1;
+    for(var k=0;k<triggers.length;k++){if(triggers[k]<=line)found=k}
+    if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4)found=triggers.length-1;
+    if(found>-1&&found!==active)go(found,false);
   }
   function tick(){
-    cur+= (target-cur)*(reduce?1:0.14);if(Math.abs(target-cur)<0.5)cur=target;
+    cur+=(target-cur)*(reduce?1:0.14);if(Math.abs(target-cur)<0.5)cur=target;
     if(!mobile()){orb.style.top=Math.round(cur-18)+"px";card.style.top=Math.round(Math.max(12,Math.min(window.innerHeight-card.offsetHeight-12,cur-30)))+"px"}
     requestAnimationFrame(tick);
   }
   window.addEventListener("resize",function(){layout();onScroll()});
   window.addEventListener("scroll",onScroll,{passive:true});
-  setInterval(function(){if(lock&&Date.now()>lock){lock=0;onScroll()}},400);
   window.addEventListener("load",function(){layout();onScroll()});
-  layout();onScroll();cur=target;tick();
-  setTimeout(function(){if(!started&&!open)intro()},900);
+  setInterval(function(){if(lock&&Date.now()>lock){lock=0;onScroll()}},300);
+  setInterval(layout,2000);
+  layout();cur=target;tick();
+  setTimeout(function(){layout();if(active<0)intro();onScroll()},800);
 })();
 </script></body></html>

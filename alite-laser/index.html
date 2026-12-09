@@ -266,10 +266,12 @@ sup a{text-decoration:none;font-size:11px}
 .wg-progress{height:3px;border-radius:3px;background:rgba(24,35,47,.08);margin-top:12px;overflow:hidden}
 .wg-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8E5E6E,#6F8C80);transition:width .5s}
 
-/* Section spotlight */
-[data-tour]{position:relative}
-.wg-mark{position:absolute;left:max(8px,calc(50% - 600px));top:0;width:4px;height:0;border-radius:4px;background:linear-gradient(180deg,#8E5E6E,#6F8C80);box-shadow:0 0 18px rgba(142,94,110,.6);transition:height .9s cubic-bezier(.22,1,.36,1);pointer-events:none}
-[data-tour].wg-on>.wg-mark{height:100%}
+/* Element spotlight */
+[data-tour]{transition:box-shadow .5s,outline-color .5s;outline:2px solid transparent;outline-offset:10px;border-radius:14px}
+[data-tour].wg-on{outline-color:rgba(142,94,110,.55);box-shadow:0 0 0 10px rgba(142,94,110,.06);animation:wg-glow 2.4s ease-in-out infinite}
+@keyframes wg-glow{50%{outline-color:rgba(111,140,128,.6)}}
+.wg-text{max-height:min(42vh,320px);overflow-y:auto;scrollbar-width:thin}
+.wg-card{max-height:calc(100vh - 24px);display:flex;flex-direction:column}
 
 @media (max-width:860px){
   .wg-rail{display:none}
@@ -277,36 +279,37 @@ sup a{text-decoration:none;font-size:11px}
   .wg-card{right:12px;left:12px;width:auto;max-width:none;top:auto!important;bottom:72px;transform-origin:bottom right}
   .wg-card.hide{transform:translateY(20px) scale(.96)}
   .wg-card::after{right:24px;top:auto;bottom:-7px;transform:rotate(135deg)}
-  .wg-mark{left:4px}
+  .wg-text{max-height:34vh}
+  [data-tour].wg-on{outline-offset:4px}
 }
 @media (prefers-reduced-motion:reduce){
-  .wg-orb,.wg-card,.wg-mark,.wg-rail-fill{transition:none!important}
+  .wg-orb,.wg-card,.wg-rail-fill,[data-tour]{transition:none!important;animation:none!important}
   .wg-orb::before,.wg-orb::after,.wg-think i,.wg-text .cur{animation:none!important}
 }
-@media print{.wg-rail,.wg-orb,.wg-card,.wg-mark{display:none}}
+@media print{.wg-rail,.wg-orb,.wg-card{display:none}}
 </style>
 </head>
 <body>
 <div class="notice" role="note"><strong>Concept preview</strong> prepared by Wrapid Solutions for Alite Laser. This is not your live site and nothing here sends data anywhere.</div>
-<header class="hero" data-tour="hero"><div class="wrap">
+<header class="hero"><div class="wrap">
 <p class="practice"><b>Alite Laser</b>, five clinics across Austin</p>
-<h1>Five clinics. One contact form. Every new client waits for a callback.</h1>
+<h1 data-tour="headline">Five clinics. One contact form. Every new client waits for a callback.</h1>
 <p class="lede">Thirty years in Austin, clear pricing and five convenient clinics are a strong offer. The gap is the step after someone decides to try you: “Book a Free Consultation” is a contact form, so each request waits for a team member to call back. Below are three additions that sit on top of your current website, built with your own clinics, services and prices.</p>
 
-<div class="week"><p class="money"><b id="hRev"></b><span>a month in treatments that could be going to other clinics, using conservative industry figures. <a href="#h-figures">See how it’s worked out</a>, or enter your own numbers.</span></p></div>
+<div class="week"><p class="money" data-tour="money"><b id="hRev"></b><span>a month in treatments that could be going to other clinics, using conservative industry figures. <a href="#h-figures">See how it’s worked out</a>, or enter your own numbers.</span></p></div>
 </div></header>
 <main>
 
-<section class="figures" data-tour="figures" aria-labelledby="h-figures"><div class="wrap">
+<section class="figures" aria-labelledby="h-figures"><div class="wrap">
 <h2 id="h-figures">What the callback step is likely costing</h2>
 <p class="intro">These figures come from published research, not from your business. The calculator starts from conservative assumptions, so replace them with your own numbers to see your real picture.</p>
-<div class="facts">
+<div class="facts" data-tour="facts">
 <div class="fact"><p class="num">48%</p><p>of online medical appointments are booked between 5pm and 9am, when most offices are closed.</p><p class="src">Zocdoc booking data<sup><a href="#s-zocdoc">1</a></sup></p></div>
 <div class="fact"><p class="num">28 hrs</p><p>was the typical practice’s reply time to an emailed enquiry. Only 6% of aesthetic practices replied within 5 minutes.</p><p class="src">RealSelf data, Modern Aesthetics, 2017<sup><a href="#s-realself">2</a></sup></p></div>
 <div class="fact"><p class="num">7&times;</p><p>more likely to qualify a lead when contacted within an hour, compared with waiting one more hour.</p><p class="src">Harvard Business Review research<sup><a href="#s-hbr">3</a></sup></p></div>
 <div class="fact"><p class="num">25 to 30%</p><p>of calls to healthcare offices are estimated to go unanswered, even during business hours.</p><p class="src">Medical Economics, 2026<sup><a href="#s-medecon">4</a></sup></p></div>
 </div>
-<div class="calc" aria-labelledby="h-calc"><div class="calc-in"><h3 id="h-calc">Your numbers</h3><p class="sub">Move the sliders to match your business. Nothing is saved or sent.</p>
+<div class="calc" aria-labelledby="h-calc"><div class="calc-in" data-tour="calc-in"><h3 id="h-calc">Your numbers</h3><p class="sub">Move the sliders to match your business. Nothing is saved or sent.</p>
 <div class="field"><label for="cCalls">New client calls per week, all clinics <output id="oCalls"></output></label><input type="range" id="cCalls" min="0" max="150" step="1" value="60"></div>
 <div class="field"><label for="cMiss">Calls that go unanswered <output id="oMiss"></output></label><input type="range" id="cMiss" min="0" max="100" step="1" value="20"><small>Includes busy treatment times, lunch and after hours.</small></div>
 <div class="field"><label for="cForms">Free consultation forms per week <output id="oForms"></output></label><input type="range" id="cForms" min="0" max="80" step="1" value="25"></div>
@@ -314,7 +317,7 @@ sup a{text-decoration:none;font-size:11px}
 <div class="field"><label for="cConv">Consultations that become paying clients <output id="oConv"></output></label><input type="range" id="cConv" min="5" max="100" step="5" value="50"></div>
 <div class="field"><label for="cVal">Average first spend per new client <output id="oVal"></output></label><input type="range" id="cVal" min="50" max="3000" step="25" value="400"><small>For example, a Brazilian bikini treatment is $250 and a Vivace RF package of three is $1,500 on your own price list.<sup><a href="#s-alite">6</a></sup></small></div>
 <div class="field"><label for="cWage">Front desk cost per hour <output id="oWage"></output></label><input type="range" id="cWage" min="15" max="40" step="1" value="22"><small>US median for medical secretaries and administrative assistants is about $22 an hour.<sup><a href="#s-onet">7</a></sup></small></div>
-</div><div class="calc-out" aria-live="polite"><h3>What slips away each month</h3><div class="out-grid">
+</div><div class="calc-out" data-tour="calc-out" aria-live="polite"><h3>What slips away each month</h3><div class="out-grid">
 <div class="out"><b class="big" id="rMissed"></b><span>new client calls unanswered</span></div>
 <div class="out"><b class="big" id="rLostC"></b><span>potential clients lost to slow or no response</span></div>
 <div class="out"><b class="big hl" id="rRev"></b><span>first spend at risk per month</span></div>
@@ -322,12 +325,12 @@ sup a{text-decoration:none;font-size:11px}
 <div class="out"><b class="big" id="rHours"></b><span>staff hours a month spent on callbacks</span></div>
 <div class="out"><b class="big" id="rStaff"></b><span>in staff time a month spent on callbacks</span></div>
 </div><p class="calc-note">How this is worked out: missed calls plus consultation forms, multiplied by the share that go elsewhere, then by your consultation conversion and average first spend. Callback time assumes two attempts of 4 minutes each, within the 3 to 5 minutes per call that industry guides report.<sup><a href="#s-solutionreach">8</a></sup> This is an estimate to start a conversation, not a forecast.</p></div></div>
-<div class="values"><h3>What one recovered client can be worth</h3><p class="sub">Regular prices from your own price list. Laser hair removal is usually a course of several treatments, so the value of a new client is often a multiple of these figures.<sup><a href="#s-alite">6</a></sup></p><div id="vRows"></div></div>
+<div class="values" data-tour="values"><h3>What one recovered client can be worth</h3><p class="sub">Regular prices from your own price list. Laser hair removal is usually a course of several treatments, so the value of a new client is often a multiple of these figures.<sup><a href="#s-alite">6</a></sup></p><div id="vRows"></div></div>
 </div></section>
 
-<section class="demo" data-tour="d1" aria-labelledby="h-d1"><div class="wrap demo-grid"><div><p class="step">1</p><h2 id="h-d1">“Book a Free Consultation” that actually books</h2><p>Visitors choose their nearest clinic, the area or treatment, and a real slot. Confirmation and a reminder go out automatically, and each clinic sees its own bookings.</p>
-<div class="now"><b>Today:</b> the free consultation button opens a contact form with a clinic dropdown, so every request needs a callback before anything is booked.<span class="cost"><b id="d1"></b> a month estimated lost from consultation forms that go cold.</span></div></div>
-<div class="booker" id="booking" aria-label="Booking demo"><div id="bookForm"><label for="bLoc">Location</label><select id="bLoc"><option>Cedar Park</option><option>Central Austin</option><option>Mueller</option><option>South Austin (Onion Creek)</option><option>Round Rock</option></select><label for="proc">Free consultation for</label><select id="proc"><option>Laser hair removal, women</option><option>Laser hair removal, men</option><option>Electrolysis</option><option>HydraFacial</option><option>Microneedling</option><option>Vivace RF microneedling</option><option>IPL photofacial</option><option>Chemical peel</option><option>Dermaplaning</option><option>Not sure yet</option></select>
+<section class="demo" aria-labelledby="h-d1"><div class="wrap demo-grid"><div data-tour="d1"><p class="step">1</p><h2 id="h-d1">“Book a Free Consultation” that actually books</h2><p>Visitors choose their nearest clinic, the area or treatment, and a real slot. Confirmation and a reminder go out automatically, and each clinic sees its own bookings.</p>
+<div class="now" data-tour="d1-today"><b>Today:</b> the free consultation button opens a contact form with a clinic dropdown, so every request needs a callback before anything is booked.<span class="cost"><b id="d1"></b> a month estimated lost from consultation forms that go cold.</span></div></div>
+<div class="booker" id="booking" data-tour="d1-widget" aria-label="Booking demo"><div id="bookForm"><label for="bLoc">Location</label><select id="bLoc"><option>Cedar Park</option><option>Central Austin</option><option>Mueller</option><option>South Austin (Onion Creek)</option><option>Round Rock</option></select><label for="proc">Free consultation for</label><select id="proc"><option>Laser hair removal, women</option><option>Laser hair removal, men</option><option>Electrolysis</option><option>HydraFacial</option><option>Microneedling</option><option>Vivace RF microneedling</option><option>IPL photofacial</option><option>Chemical peel</option><option>Dermaplaning</option><option>Not sure yet</option></select>
 <label id="dayLabel">Choose a day</label><div class="days" id="days" role="group" aria-labelledby="dayLabel"></div>
 <label id="slotLabel">Choose a time</label><div class="slots" id="slots" role="group" aria-labelledby="slotLabel"></div>
 <div class="row2"><div><label for="bName">Name</label><input id="bName" placeholder="Your name"></div><div><label for="bPhone">Mobile</label><input id="bPhone" placeholder="(512) 555 0123"></div></div>
@@ -335,17 +338,17 @@ sup a{text-decoration:none;font-size:11px}
 <div class="confirm" id="confirm" aria-live="polite"><h3>Free consultation booked</h3><p id="confirmText"></p><ol><li>A text confirmation goes out straight away.</li><li>The booking appears in your calendar.</li><li>A reminder text is sent 24 hours before.</li></ol><p style="margin-top:14px"><button class="btn" id="resetBook" type="button">Book another</button></p></div></div>
 </div></section>
 
-<section class="demo" data-tour="d2" aria-labelledby="h-d2"><div class="wrap demo-grid"><div><p class="step">2</p><h2 id="h-d2">An assistant that knows your prices and your clinics</h2><p>It answers the questions your team hears every day, using your published prices, and sends people to the right clinic. Try asking about a Brazilian, a men’s back, the 50% off special, or your nearest clinic.</p>
-<div class="now"><b>Today:</b> there is no chat on the site, so price and clinic questions become phone calls or forms.<span class="cost">Nearly half of online bookings in healthcare happen between 5pm and 9am.<sup><a href="#s-zocdoc">1</a></sup></span></div></div>
-<div class="phone" aria-label="Chat assistant demo"><div class="phone-head"><div class="avatar" aria-hidden="true">A</div><div><b>Alite Laser assistant</b><small>Replies instantly, day or night</small></div></div>
+<section class="demo" aria-labelledby="h-d2"><div class="wrap demo-grid"><div data-tour="d2"><p class="step">2</p><h2 id="h-d2">An assistant that knows your prices and your clinics</h2><p>It answers the questions your team hears every day, using your published prices, and sends people to the right clinic. Try asking about a Brazilian, a men’s back, the 50% off special, or your nearest clinic.</p>
+<div class="now" data-tour="d2-today"><b>Today:</b> there is no chat on the site, so price and clinic questions become phone calls or forms.<span class="cost">Nearly half of online bookings in healthcare happen between 5pm and 9am.<sup><a href="#s-zocdoc">1</a></sup></span></div></div>
+<div class="phone" data-tour="d2-widget" aria-label="Chat assistant demo"><div class="phone-head"><div class="avatar" aria-hidden="true">A</div><div><b>Alite Laser assistant</b><small>Replies instantly, day or night</small></div></div>
 <div class="msgs" id="msgs" aria-live="polite"></div><div class="chips" id="chips"></div>
 <form class="composer" id="composer"><label for="chatIn" style="position:absolute;left:-9999px">Type a question</label><input id="chatIn" autocomplete="off" placeholder="Ask a question or book"><button class="btn" type="submit">Send</button></form></div>
 </div></section>
 
-<section class="demo" data-tour="d3" aria-labelledby="h-d3"><div class="wrap demo-grid"><div><p class="step">3</p><h2 id="h-d3">Missed calls at any clinic get a text within seconds</h2><p>When a call to any of your five numbers goes unanswered, the caller gets a text with a booking link for that clinic. Your team sees every one the next morning.</p>
+<section class="demo" aria-labelledby="h-d3"><div class="wrap demo-grid"><div data-tour="d3"><p class="step">3</p><h2 id="h-d3">Missed calls at any clinic get a text within seconds</h2><p>When a call to any of your five numbers goes unanswered, the caller gets a text with a booking link for that clinic. Your team sees every one the next morning.</p>
 <ol class="timeline"><li><b>0 seconds</b>Call goes unanswered</li><li><b>30 seconds</b>Caller receives a text with a booking link</li><li><b>Next morning</b>Anyone who hasn’t booked appears on the call-back list</li><li><b>Day 3</b>A gentle follow-up text if they still haven’t booked</li></ol>
-<div class="now"><b>Today:</b> unanswered callers reach voicemail, and new clients rarely call back.<span class="cost"><b id="d3"></b> a month estimated lost from missed calls across all clinics.</span></div></div>
-<div class="sms" aria-label="Missed call text back demo"><p class="sms-top">Tuesday, 7:40 pm</p><div class="call"><span><b>Alite Laser, Central Austin</b><br>(512) 328-1555</span><span class="missed">Missed call</span></div>
+<div class="now" data-tour="d3-today"><b>Today:</b> unanswered callers reach voicemail, and new clients rarely call back.<span class="cost"><b id="d3"></b> a month estimated lost from missed calls across all clinics.</span></div></div>
+<div class="sms" data-tour="d3-widget" aria-label="Missed call text back demo"><p class="sms-top">Tuesday, 7:40 pm</p><div class="call"><span><b>Alite Laser, Central Austin</b><br>(512) 328-1555</span><span class="missed">Missed call</span></div>
 <div class="bubble show" id="b1">Hi, this is Alite Laser Central Austin. Sorry we missed your call. Book your free consultation here: alitelaser.com/book</div><div class="bubble show" id="b2">New areas are 50% off your first treatment. Reply with your question and we’ll get back to you tomorrow.</div><div class="bubble reply show" id="b3">How much for underarms?</div>
 <div class="sms-actions"><button class="btn alt" id="simCall" type="button">Replay the missed call</button></div></div>
 </div></section>
@@ -354,7 +357,7 @@ sup a{text-decoration:none;font-size:11px}
 </main>
 <footer><div class="wrap">Concept preview by Wrapid Solutions. Business details are taken from alitelaser.com. Booking slots, messages and calculator defaults are examples only.<ol><li id="s-zocdoc"><a href="https://www.zocdoc.com/business/?p=2965">Zocdoc, patient booking data (after-hours bookings, 5pm to 9am)</a></li><li id="s-realself"><a href="https://modernaesthetics.com/articles/2017-may-june/meeting-the-insane-unrealistic-beautiful-expectations-of-the-uberized-consumer">Modern Aesthetics, May/June 2017, citing RealSelf data</a></li><li id="s-hbr"><a href="https://www.retellai.com/blog/speed-to-lead">Summary of Harvard Business Review lead response research</a></li><li id="s-medecon"><a href="https://www.medicaleconomics.com/view/the-calls-your-practice-isn-t-answering-with-amol-nirgudkar-of-patient-prism">Medical Economics, “The calls your practice isn’t answering”, October 2026 (estimate by Patient Prism)</a></li><li id="s-aafp"><a href="https://www.aafp.org/fpm/2005/0500/p49">Family Practice Management (AAFP), on new patient callers</a></li><li id="s-alite"><a href="https://alitelaser.com/pricing/">Alite Laser pricing page</a></li><li id="s-onet"><a href="https://www.onetonline.org/link/localwages/43-6013.00">O*NET, national wages for medical secretaries and administrative assistants</a></li><li id="s-solutionreach"><a href="https://www.solutionreach.com/guide/resources-missed-calls-cost-guide">Solutionreach, missed calls cost guide (staff time per call)</a></li></ol></div></footer>
 <script id="cfg" type="application/json">{"hours": null, "slot_hours": {"Mon": [[10, 18]], "Tue": [[10, 18]], "Wed": [[10, 18]], "Thu": [[10, 18]], "Fri": [[10, 17]], "Sat": [[10, 15]]}, "calc": {}, "values": [["Men\u2019s back package", 500, 500, "per treatment"], ["Brazilian bikini", 250, 250, "per treatment"], ["Leg bottoms incl. feet", 250, 250, "per treatment"], ["Vivace RF, package of 3", 1500, 1500, ""], ["Microneedling, package of 3", 700, 700, ""], ["Underarms", 120, 120, "per treatment"]], "values_max": 1500, "demos": [{"type": "booking", "cost": "forms"}, {"type": "assistant", "cost": null}, {"type": "missed", "cost": "calls"}], "chat": {"greeting": "Hi, I\u2019m the Alite Laser assistant. I can answer questions about treatments, prices and our five Austin clinics, or book your free consultation.", "chips": ["How much is a Brazilian?", "Men\u2019s back laser", "Which clinic is nearest?", "Is there a special?"], "chips_after": ["Book a free consultation", "Which clinic is nearest?"], "medical": "pregnan|medication|accutane|allerg|burn|blister|rash|infect|tattoo|skin condition", "handoff": "That\u2019s one for a team member, so I won\u2019t guess. I\u2019ve flagged it, and they\u2019ll reply on the next working day. You can also call your clinic directly.", "book_reply": "Great. Choose your clinic and a time below for your free consultation.", "fallback": "I can help with treatments, prices, clinic locations and booking a free consultation. For anything else, I\u2019ll pass your question to the team.", "faqs": [{"k": ["brazilian"], "a": "A Brazilian bikini is $250 per treatment at the regular price, or $125 with the 50% off special for new areas. Laser hair removal is pay per treatment, with no contracts."}, {"k": ["back"], "a": "For men, the back package (3 or more areas) is $500 per treatment, or $250 with the 50% off special. The top half of the back is $200."}, {"k": ["special", "discount", "deal", "50%", "offer"], "a": "New areas have a 50% off first treatment special. For example, underarms are $60 instead of $120."}, {"k": ["underarm", "armpit"], "a": "Underarms are $120 per treatment, or $60 with the 50% off special."}, {"k": ["leg"], "a": "Leg bottoms including feet are $250 per treatment for women. Leg tops are $250 for women and $350 for men."}, {"k": ["face", "lip", "chin"], "a": "A single small area like lip or chin is $80. The women\u2019s face package (3 or more areas) is $200."}, {"k": ["electrolysis"], "a": "Electrolysis is $50 for the first 15 minutes, then $2 per extra minute. For example, 30 minutes is $80."}, {"k": ["hydrafacial", "facial"], "a": "HydraFacial is $129 for your first treatment and $189 after that."}, {"k": ["vivace", "microneedl"], "a": "Microneedling is $300, or $700 for a package of three. Vivace RF microneedling is $600, or $1,500 for a package of three. First treatments are discounted."}, {"k": ["clinic", "nearest", "where", "location", "cedar", "round rock", "mueller", "south", "central"], "a": "We have five clinics: Cedar Park, Central Austin (W 17th St), Mueller, South Austin at Onion Creek, and Round Rock. Services vary slightly by clinic, so pick yours when you book."}, {"k": ["contract", "upfront", "package", "pay"], "a": "Laser hair removal is pay per treatment, with no contracts or upfront costs."}, {"k": ["price", "cost", "how much"], "a": "Laser hair removal starts at $80 for small areas. Tell me which area and I\u2019ll give you the price, or book a free consultation."}]}}</script>
-<script id="tour" type="application/json">{"intro": {"title": "Welcome, Alite Laser", "text": "This is a working concept we built for your business. I\u2019ll walk you through it in under two minutes, or you can explore on your own and I\u2019ll explain each part as you reach it."}, "steps": [{"id": "hero", "label": "The gap", "title": "What we noticed", "text": "Five clinics and clear prices are a strong offer, but every free consultation starts as a contact form that waits for a callback. The figure below estimates what that step may cost each month."}, {"id": "figures", "label": "The numbers", "title": "Your numbers, not ours", "text": "These figures come from published research, with every source listed at the bottom. Move the sliders to match your real numbers and every dollar figure on the page updates."}, {"id": "d1", "label": "Instant booking", "title": "\u201cBook a Free Consultation\u201d that actually books", "text": "This shows booking that confirms straight away. Pick a service, a day and a time, then press the button to see what your client would see."}, {"id": "d2", "label": "Chat assistant", "title": "An assistant that knows your prices and your clinics", "text": "This chat box is a working demo. Ask it a question the way a client would at 10pm. It answers from your own services and hours, and passes anything medical or unusual to your team."}, {"id": "d3", "label": "Missed call texts", "title": "Missed calls at any clinic get a text within seconds", "text": "When nobody can answer the phone, the caller gets a text with a booking link within seconds. Press Replay to watch it happen."}, {"id": "offer", "label": "Next step", "title": "What happens next", "text": "We start small, with a fixed scope pilot that sits on top of what you already have and can be switched off at any time. The next step is a 15 minute video walkthrough."}]}</script>
+<script id="tour" type="application/json">{"intro": {"title": "Welcome, Alite Laser", "text": "This is a working concept we built for Alite Laser. As you scroll, I\u2019ll explain each part of the page in plain language, including what the numbers mean. You can also press Next to move through it step by step."}, "steps": [{"id": "headline", "label": "What we found", "title": "What we found", "text": "Five clinics and clear prices are a strong offer, but every free consultation starts as a contact form that waits for a callback. The figure below estimates what that step may cost each month.", "at": 0}, {"id": "money", "label": "Monthly cost", "title": "What this may be costing", "text": "This is our estimate of how much treatment revenue may be going to other clinics each month because of these gaps: about {#hRev}. It is an estimate, not a fact about your clinic. Further down the page you can change the numbers it is based on, and this figure updates straight away.", "at": 0}, {"id": "facts", "label": "The research", "title": "Why this matters", "text": "These figures come from published industry research, and every source is listed at the bottom of the page. 48% means almost half of people who book a medical appointment online do it in the evening or overnight, between 5pm and 9am. 28 hours is how long a typical practice took to reply to an online enquiry, while only 6 in every 100 replied within five minutes. 7 times means a business that replies within the hour is far more likely to win that customer than one that waits even an hour longer. 25 to 30% means roughly one in four calls to healthcare offices is never answered, even during opening hours. In short, people want quick answers and easy booking, often outside office hours.", "at": 0}, {"id": "calc-in", "label": "Your numbers", "title": "The numbers behind the estimate", "text": "These sliders are the assumptions the estimate is built on. Each one is a simple question about your clinic, for example: new client calls per week, all clinics. We started with cautious numbers. If you know your real figures, drag the sliders to match, and every dollar figure on this page updates instantly.", "at": 0}, {"id": "calc-out", "label": "The result", "title": "What the estimate means", "text": "With the numbers as they are set now: about {#rMissed} new client calls unanswered each month, and about {#rLostC} potential clients lost to slow or no response. At your average treatment value, that is roughly {#rRev} a month, or {#rYear} over a year. Your team also spends about {#rHours} hours a month calling people back, which costs around {#rStaff} in staff time.", "at": 0.1}, {"id": "values", "label": "Value of one client", "title": "What one client can be worth", "text": "This list shows what services you offer typically cost, so you can see what a single client is worth to your clinic. Winning back even one or two clients a month makes a real difference to your revenue.", "at": 0}, {"id": "d1", "label": "Online booking", "title": "\u201cBook a Free Consultation\u201d that actually books", "text": "This replaces a request form with real online booking. Your client picks a service, a day and a time from your calendar, and gets a confirmation text straight away. Your team does not need to call anyone back to arrange it.", "at": 0}, {"id": "d1-today", "label": "Today", "title": "What happens today", "text": "This box describes what happens today: the free consultation button opens a contact form with a clinic dropdown, so every request needs a callback before anything is booked. We estimate this is costing about {#d1} a month.", "at": 0}, {"id": "d1-widget", "label": "Try booking", "title": "Try booking an appointment", "text": "Choose a service, a day and a time, add a name, then press the button to see the confirmation your client would get. Greyed out times are already taken.", "at": 0.45}, {"id": "d2", "label": "Chat assistant", "title": "An assistant that knows your prices and your clinics", "text": "This is a chat assistant that sits in the corner of your website. It answers common questions instantly, day or night, using your own services, hours and location, and helps people book. It never gives medical advice: those questions go straight to your team.", "at": 0}, {"id": "d2-today", "label": "Today", "title": "What happens today", "text": "This box describes what happens today: there is no chat on the site, so price and clinic questions become phone calls or forms.", "at": 0}, {"id": "d2-widget", "label": "Try the chat", "title": "Try it yourself", "text": "This is a working demo. Type a question, or tap one of the suggestions, the way a client would at 10pm. Notice how it answers in seconds and points them towards booking.", "at": 0.45}, {"id": "d3", "label": "Missed calls", "title": "Missed calls at any clinic get a text within seconds", "text": "When a call goes unanswered, because your team is busy, at lunch or after hours, the caller automatically gets a friendly text within seconds with a link to book. The timeline shows what happens next, including a gentle reminder a few days later.", "at": 0}, {"id": "d3-today", "label": "Today", "title": "What happens today", "text": "This box describes what happens today: unanswered callers reach voicemail, and new clients rarely call back. We estimate this is costing about {#d3} a month.", "at": 0}, {"id": "d3-widget", "label": "The text message", "title": "What the caller receives", "text": "This shows the text a caller would receive on their phone. Press Replay to watch it arrive. Callers who would have hung up and tried another clinic now have an easy way to book with you.", "at": 0.45}, {"id": "offer", "label": "Next step", "title": "What happens next", "text": "We would start small: a fixed scope pilot that adds these improvements on top of what you already have, live in about a week, and you can switch it off at any time. Nothing changes until you approve it. The next step is a short 15 minute video call where we walk you through this page using your real numbers.", "at": 0}]}</script>
 <script>
 (function(){
   var C=JSON.parse(document.getElementById("cfg").textContent);
@@ -462,97 +465,99 @@ sup a{text-decoration:none;font-size:11px}
   })}
 })();
 </script>
-<script>
-(function(){
+<script>(function(){
   var T=JSON.parse(document.getElementById("tour").textContent);
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var mobile=function(){return window.innerWidth<=860};
-  var secs=T.steps.map(function(s){return document.querySelector('[data-tour="'+s.id+'"]')});
-  var steps=T.steps.filter(function(s,i){return secs[i]});secs=secs.filter(Boolean);
+  var steps=[],els=[];
+  T.steps.forEach(function(s){var e=document.querySelector('[data-tour="'+s.id+'"]');if(e){steps.push(s);els.push(e)}});
   if(!steps.length)return;
-  secs.forEach(function(el){var m=document.createElement("i");m.className="wg-mark";m.setAttribute("aria-hidden","true");el.insertBefore(m,el.firstChild)});
 
-  function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html!=null)n.innerHTML=html;return n}
+  function el(tag,cls){var n=document.createElement(tag);if(cls)n.className=cls;return n}
   var rail=el("div","wg-rail"),fill=el("div","wg-rail-fill");rail.appendChild(fill);
   var dots=steps.map(function(s,i){var d=el("button","wg-dot");d.type="button";d.setAttribute("aria-label","Go to "+s.label);var sp=el("span");sp.textContent=s.label;d.appendChild(sp);d.onclick=function(){go(i,true)};rail.appendChild(d);return d});
-  var orb=el("button","wg-orb");orb.type="button";orb.setAttribute("aria-label","Open the page guide");
+  var orb=el("button","wg-orb");orb.type="button";orb.setAttribute("aria-label","Show the page guide");
   var card=el("div","wg-card hide");card.setAttribute("role","dialog");card.setAttribute("aria-label","Page guide");
-  card.innerHTML='<div class="wg-head"><span class="wg-step"></span><button class="wg-close" type="button" aria-label="Minimise guide">Hide</button></div><p class="wg-title"></p><p class="wg-text" aria-live="polite"></p><div class="wg-actions"></div><div class="wg-progress"><i></i></div>';
+  card.innerHTML='<div class="wg-head"><span class="wg-step"></span><button class="wg-close" type="button" aria-label="Minimise guide">Hide</button></div><p class="wg-title"></p><div class="wg-text" aria-live="polite"></div><div class="wg-actions"></div><div class="wg-progress"><i></i></div>';
   document.body.appendChild(rail);document.body.appendChild(card);document.body.appendChild(orb);
   var $s=card.querySelector(".wg-step"),$t=card.querySelector(".wg-title"),$x=card.querySelector(".wg-text"),$a=card.querySelector(".wg-actions"),$p=card.querySelector(".wg-progress i");
 
-  var lock=0,started=false,active=-1,open=false,minimised=false,touring=false,typer=null,hideTimer=null,hover=false;
-  card.addEventListener("mouseenter",function(){hover=true;clearTimeout(hideTimer)});
-  card.addEventListener("mouseleave",function(){hover=false;schedule()});
+  var active=-1,lock=0,typer=null,thinkT=null,triggers=[];
 
-  function button(label,fn,ghost){var b=el("button","wg-btn"+(ghost?" ghost":""));b.type="button";b.textContent=label;b.onclick=fn;$a.appendChild(b);return b}
-  function type(text,done){
-    clearInterval(typer);$x.innerHTML="";
-    if(reduce){$x.textContent=text;done&&done();return}
+  /* {#id} tokens are replaced with the live value of that element, so the guide reads out real numbers */
+  function fillTokens(t){return t.replace(/\{#([A-Za-z0-9_-]+)\}/g,function(m,id){var n=document.getElementById(id);return n?n.textContent.trim():""})}
+
+  function type(text){
+    clearInterval(typer);clearTimeout(thinkT);$x.innerHTML="";$x.scrollTop=0;
+    if(reduce){$x.textContent=text;return}
     $x.innerHTML='<span class="wg-think"><i></i><i></i><i></i></span>';
-    setTimeout(function(){
+    thinkT=setTimeout(function(){
       var i=0,span=el("span"),cur=el("span","cur");$x.innerHTML="";$x.appendChild(span);$x.appendChild(cur);
-      typer=setInterval(function(){i+=2;span.textContent=text.slice(0,i);if(i>=text.length){clearInterval(typer);cur.remove();done&&done()}},16);
-    },520);
+      typer=setInterval(function(){
+        i=Math.min(text.length,i+3);span.textContent=text.slice(0,i);$x.scrollTop=$x.scrollHeight;
+        if(i>=text.length){clearInterval(typer);cur.remove()}
+      },16);
+    },420);
   }
-  function show(){open=true;card.classList.remove("hide");orb.setAttribute("aria-expanded","true")}
-  function hide(){open=false;card.classList.add("hide");orb.setAttribute("aria-expanded","false");clearTimeout(hideTimer)}
-  function schedule(){clearTimeout(hideTimer);if(touring||hover||mobile())return;hideTimer=setTimeout(function(){if(!hover&&!touring)hide()},11000)}
+  function show(){card.classList.remove("hide");orb.setAttribute("aria-expanded","true")}
+  function hide(){card.classList.add("hide");orb.setAttribute("aria-expanded","false")}
+  function btn(label,fn,ghost){var b=el("button","wg-btn"+(ghost?" ghost":""));b.type="button";b.textContent=label;b.onclick=fn;$a.appendChild(b)}
 
   function render(i){
     var s=steps[i];
-    $s.textContent=(i+1)+" of "+steps.length+" · "+s.label;
+    $s.textContent="Step "+(i+1)+" of "+steps.length;
     $t.textContent=s.title;$a.innerHTML="";$p.style.width=((i+1)/steps.length*100)+"%";
-    type(s.text,schedule);
-    if(i>0)button("Back",function(){touring=true;go(i-1,true)},true);
-    if(i<steps.length-1)button(touring?"Next":"Take the tour",function(){touring=true;go(i+1,true)});
-    else button("Finish",function(){touring=false;hide()});
+    type(fillTokens(s.text));
+    if(i>0)btn("Back",function(){go(i-1,true)},true);
+    if(i<steps.length-1)btn("Next",function(){go(i+1,true)});
   }
   function intro(){
     $s.textContent="Your guide";$t.textContent=T.intro.title;$a.innerHTML="";$p.style.width="0";
-    type(T.intro.text);
-    button("Take the tour",function(){started=true;touring=true;go(0,true)});
-    button("I’ll explore",function(){started=true;hide()},true);
+    type(fillTokens(T.intro.text));
+    btn("Start the guided tour",function(){go(0,true)});
     show();
   }
   function go(i,scroll){
-    active=i;secs.forEach(function(s,k){s.classList.toggle("wg-on",k===i)});
+    active=i;
+    els.forEach(function(e,k){e.classList.toggle("wg-on",k===i)});
     dots.forEach(function(d,k){d.classList.toggle("on",k===i);d.classList.toggle("done",k<i)});
-    if(scroll){lock=Date.now()+1100;var y=secs[i].getBoundingClientRect().top+window.scrollY-60;window.scrollTo({top:y,behavior:reduce?"auto":"smooth"})}
-    if(scroll||(started&&!minimised)){minimised=false;render(i);show()}
+    if(scroll){lock=Date.now()+1100;window.scrollTo({top:Math.max(0,triggers[i]-window.innerHeight*0.45+2),behavior:reduce?"auto":"smooth"})}
+    render(i);show();
   }
 
-  orb.onclick=function(){started=true;if(open){hide();minimised=true}else{minimised=false;active<0?intro():(render(active),show())}};
-  card.querySelector(".wg-close").onclick=function(){hide();minimised=true;touring=false};
-  document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&open){hide();minimised=true;touring=false}});
+  orb.onclick=function(){if(!card.classList.contains("hide"))hide();else{active<0?intro():(render(active),show())}};
+  card.querySelector(".wg-close").onclick=hide;
+  document.addEventListener("keydown",function(ev){if(ev.key==="Escape")hide()});
 
-  /* Position rail dots, follow scroll */
+  /* Each step fires when the reading line (45% down the screen) passes its trigger point */
   var railTop=0,railH=1,target=0,cur=0;
   function layout(){
     var r=rail.getBoundingClientRect();railTop=r.top;railH=r.height;
     var max=document.documentElement.scrollHeight-window.innerHeight||1;
-    secs.forEach(function(s,k){var p=Math.min(1,Math.max(0,(s.getBoundingClientRect().top+window.scrollY-60)/max));dots[k].style.top=(p*100)+"%"});
+    triggers=els.map(function(e,k){var b=e.getBoundingClientRect();return b.top+window.scrollY+b.height*(steps[k].at||0)});
+    for(var j=1;j<triggers.length;j++)if(triggers[j]<triggers[j-1]+140)triggers[j]=triggers[j-1]+140;
+    triggers.forEach(function(t,k){var p=Math.min(1,Math.max(0,(t-window.innerHeight*0.45)/max));dots[k].style.top=(p*100)+"%"});
   }
   function onScroll(){
     var max=document.documentElement.scrollHeight-window.innerHeight||1,p=Math.min(1,window.scrollY/max);
     fill.style.height=(p*100)+"%";target=railTop+p*railH;
-    var mid=window.innerHeight*0.42,found=-1;
-    secs.forEach(function(s,k){var r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid)found=k});
-    if(found>-1&&found!==active&&Date.now()>lock){
-      if(touring&&Math.abs(found-active)>1)touring=false;
-      go(found,false);
-    }
+    if(Date.now()<lock)return;
+    var line=window.scrollY+window.innerHeight*0.45,found=-1;
+    for(var k=0;k<triggers.length;k++){if(triggers[k]<=line)found=k}
+    if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4)found=triggers.length-1;
+    if(found>-1&&found!==active)go(found,false);
   }
   function tick(){
-    cur+= (target-cur)*(reduce?1:0.14);if(Math.abs(target-cur)<0.5)cur=target;
+    cur+=(target-cur)*(reduce?1:0.14);if(Math.abs(target-cur)<0.5)cur=target;
     if(!mobile()){orb.style.top=Math.round(cur-18)+"px";card.style.top=Math.round(Math.max(12,Math.min(window.innerHeight-card.offsetHeight-12,cur-30)))+"px"}
     requestAnimationFrame(tick);
   }
   window.addEventListener("resize",function(){layout();onScroll()});
   window.addEventListener("scroll",onScroll,{passive:true});
-  setInterval(function(){if(lock&&Date.now()>lock){lock=0;onScroll()}},400);
   window.addEventListener("load",function(){layout();onScroll()});
-  layout();onScroll();cur=target;tick();
-  setTimeout(function(){if(!started&&!open)intro()},900);
+  setInterval(function(){if(lock&&Date.now()>lock){lock=0;onScroll()}},300);
+  setInterval(layout,2000);
+  layout();cur=target;tick();
+  setTimeout(function(){layout();if(active<0)intro();onScroll()},800);
 })();
 </script></body></html>

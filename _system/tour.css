@@ -44,10 +44,12 @@
 .wg-progress{height:3px;border-radius:3px;background:rgba(24,35,47,.08);margin-top:12px;overflow:hidden}
 .wg-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8E5E6E,#6F8C80);transition:width .5s}
 
-/* Section spotlight */
-[data-tour]{position:relative}
-.wg-mark{position:absolute;left:max(8px,calc(50% - 600px));top:0;width:4px;height:0;border-radius:4px;background:linear-gradient(180deg,#8E5E6E,#6F8C80);box-shadow:0 0 18px rgba(142,94,110,.6);transition:height .9s cubic-bezier(.22,1,.36,1);pointer-events:none}
-[data-tour].wg-on>.wg-mark{height:100%}
+/* Element spotlight */
+[data-tour]{transition:box-shadow .5s,outline-color .5s;outline:2px solid transparent;outline-offset:10px;border-radius:14px}
+[data-tour].wg-on{outline-color:rgba(142,94,110,.55);box-shadow:0 0 0 10px rgba(142,94,110,.06);animation:wg-glow 2.4s ease-in-out infinite}
+@keyframes wg-glow{50%{outline-color:rgba(111,140,128,.6)}}
+.wg-text{max-height:min(42vh,320px);overflow-y:auto;scrollbar-width:thin}
+.wg-card{max-height:calc(100vh - 24px);display:flex;flex-direction:column}
 
 @media (max-width:860px){
   .wg-rail{display:none}
@@ -55,10 +57,11 @@
   .wg-card{right:12px;left:12px;width:auto;max-width:none;top:auto!important;bottom:72px;transform-origin:bottom right}
   .wg-card.hide{transform:translateY(20px) scale(.96)}
   .wg-card::after{right:24px;top:auto;bottom:-7px;transform:rotate(135deg)}
-  .wg-mark{left:4px}
+  .wg-text{max-height:34vh}
+  [data-tour].wg-on{outline-offset:4px}
 }
 @media (prefers-reduced-motion:reduce){
-  .wg-orb,.wg-card,.wg-mark,.wg-rail-fill{transition:none!important}
+  .wg-orb,.wg-card,.wg-rail-fill,[data-tour]{transition:none!important;animation:none!important}
   .wg-orb::before,.wg-orb::after,.wg-think i,.wg-text .cur{animation:none!important}
 }
-@media print{.wg-rail,.wg-orb,.wg-card,.wg-mark{display:none}}
+@media print{.wg-rail,.wg-orb,.wg-card{display:none}}

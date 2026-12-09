@@ -330,6 +330,12 @@
     ]
   },
   "tour": {
-    "hero": "Five clinics and clear prices are a strong offer, but every free consultation starts as a contact form that waits for a callback. The figure below estimates what that step may cost each month."
+    "headline": "Five clinics and clear prices are a strong offer, but every free consultation starts as a contact form that waits for a callback. The figure below estimates what that step may cost each month."
+  },
+  "words": {
+    "client": "client",
+    "business": "clinic",
+    "rivals": "clinics",
+    "value": "treatment"
   }
 }

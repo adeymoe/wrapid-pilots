@@ -122,6 +122,12 @@
     ]
   },
   "tour": {
-    "hero": "On your current site, the phone number opens a Google search instead of dialling, and the menu’s Book Here goes nowhere. These are quick fixes, and the figure below estimates what they may cost each month."
+    "headline": "On your current site, the phone number opens a Google search instead of dialling, and the menu’s Book Here goes nowhere. These are quick fixes, and the figure below estimates what they may cost each month."
+  },
+  "words": {
+    "client": "client",
+    "business": "salon",
+    "rivals": "salons",
+    "value": "appointment"
   }
 }

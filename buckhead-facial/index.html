@@ -10,8 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css">
-<style>
-:root{
+<style>:root{
   --porcelain:#EDF0F2;
   --white:#FFFFFF;
   --ink:#18232F;
@@ -191,6 +190,37 @@ sup a{text-decoration:none;font-size:11px}
   .slots{grid-template-columns:repeat(3,1fr)}
 }
 
+/* Redesign preview */
+.browser{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(24,35,47,.35)}
+.browser-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#F3F5F7;border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-soft)}
+.browser-bar i{width:10px;height:10px;border-radius:50%;background:#D5DBE0;display:inline-block}
+.browser-bar span{margin-left:10px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 10px;flex:1;max-width:360px}
+.rd{--rd-accent:#8E5E6E;--rd-ink:#1C1C1C;--rd-bg:#FBF8F6;background:var(--rd-bg);color:var(--rd-ink)}
+.rd-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid rgba(0,0,0,.06)}
+.rd-logo{font-family:var(--display);font-size:20px}
+.rd-actions{display:flex;gap:8px}
+.rd-btn{display:inline-block;border-radius:999px;padding:9px 16px;font:600 14px var(--body);text-decoration:none;border:1px solid var(--rd-accent);color:var(--rd-accent);background:transparent;cursor:pointer}
+.rd-btn.solid{background:var(--rd-accent);color:#fff}
+.rd-hero{padding:44px 22px 36px}
+.rd-hero h3{font-family:var(--display);font-weight:400;font-size:clamp(30px,4vw,46px);line-height:1.08;margin:0 0 14px;max-width:16ch}
+.rd-hero p{color:#555;max-width:44ch;margin:0 0 22px;font-size:16px}
+.rd-trust{font-size:13px;color:#555;margin-top:16px}
+.rd-services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(0,0,0,.07);border-top:1px solid rgba(0,0,0,.07);border-bottom:1px solid rgba(0,0,0,.07)}
+.rd-services div{background:var(--rd-bg);padding:16px 18px}
+.rd-services b{display:block;font-size:15px;margin-bottom:4px}
+.rd-services span{font-size:13px;color:#666}
+.rd-info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:20px 22px;font-size:13px;color:#444}
+.rd-info b{display:block;font-size:12px;color:#888;font-weight:600;margin-bottom:3px}
+.rd-info a{color:var(--rd-accent)}
+.fixes{list-style:none;padding:0;margin:20px 0 0;max-width:48ch}
+.fixes li{padding:10px 0 10px 28px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-soft);position:relative}
+.fixes li::before{content:"";position:absolute;left:4px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--mauve)}
+.fixes b{color:var(--ink);font-weight:600}
+@media (max-width:860px){
+  .rd-services,.rd-info{grid-template-columns:1fr}
+  .rd-nav{flex-wrap:wrap}
+}
+
 /* Wrapid guide: floating tour that follows the page */
 .wg-rail{position:fixed;right:28px;top:16vh;bottom:16vh;width:4px;border-radius:4px;background:rgba(24,35,47,.10);z-index:60}
 .wg-rail-fill{position:absolute;left:0;top:0;width:100%;border-radius:4px;background:linear-gradient(180deg,#8E5E6E,#6F8C80);height:0;transition:height .25s linear}
@@ -236,10 +266,12 @@ sup a{text-decoration:none;font-size:11px}
 .wg-progress{height:3px;border-radius:3px;background:rgba(24,35,47,.08);margin-top:12px;overflow:hidden}
 .wg-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8E5E6E,#6F8C80);transition:width .5s}
 
-/* Section spotlight */
-[data-tour]{position:relative}
-.wg-mark{position:absolute;left:max(8px,calc(50% - 600px));top:0;width:4px;height:0;border-radius:4px;background:linear-gradient(180deg,#8E5E6E,#6F8C80);box-shadow:0 0 18px rgba(142,94,110,.6);transition:height .9s cubic-bezier(.22,1,.36,1);pointer-events:none}
-[data-tour].wg-on>.wg-mark{height:100%}
+/* Element spotlight */
+[data-tour]{transition:box-shadow .5s,outline-color .5s;outline:2px solid transparent;outline-offset:10px;border-radius:14px}
+[data-tour].wg-on{outline-color:rgba(142,94,110,.55);box-shadow:0 0 0 10px rgba(142,94,110,.06);animation:wg-glow 2.4s ease-in-out infinite}
+@keyframes wg-glow{50%{outline-color:rgba(111,140,128,.6)}}
+.wg-text{max-height:min(42vh,320px);overflow-y:auto;scrollbar-width:thin}
+.wg-card{max-height:calc(100vh - 24px);display:flex;flex-direction:column}
 
 @media (max-width:860px){
   .wg-rail{display:none}
@@ -247,480 +279,291 @@ sup a{text-decoration:none;font-size:11px}
   .wg-card{right:12px;left:12px;width:auto;max-width:none;top:auto!important;bottom:72px;transform-origin:bottom right}
   .wg-card.hide{transform:translateY(20px) scale(.96)}
   .wg-card::after{right:24px;top:auto;bottom:-7px;transform:rotate(135deg)}
-  .wg-mark{left:4px}
+  .wg-text{max-height:34vh}
+  [data-tour].wg-on{outline-offset:4px}
 }
 @media (prefers-reduced-motion:reduce){
-  .wg-orb,.wg-card,.wg-mark,.wg-rail-fill{transition:none!important}
+  .wg-orb,.wg-card,.wg-rail-fill,[data-tour]{transition:none!important;animation:none!important}
   .wg-orb::before,.wg-orb::after,.wg-think i,.wg-text .cur{animation:none!important}
 }
-@media print{.wg-rail,.wg-orb,.wg-card,.wg-mark{display:none}}
-
+@media print{.wg-rail,.wg-orb,.wg-card{display:none}}
 </style>
 </head>
 <body>
-
 <div class="notice" role="note"><strong>Concept preview</strong> prepared by Wrapid Solutions for Buckhead Facial Plastic Surgery. This is not your live site and nothing here sends data anywhere.</div>
+<header class="hero"><div class="wrap">
+<p class="practice"><b>Buckhead Facial Plastic Surgery</b>, 1218 W Paces Ferry Rd NW, Atlanta</p>
+<h1 data-tour="headline">New patients don’t wait for office hours.</h1>
+<p class="lede">Your reviews are excellent and your site looks the part. The gap is what happens after someone decides they want a consultation. Below are three small additions that sit on top of your current website, shown working with your own services and hours.</p>
 
-<header class="hero" data-tour="hero">
-  <div class="wrap">
-    <p class="practice"><b>Buckhead Facial Plastic Surgery</b>, 1218 W Paces Ferry Rd NW, Atlanta</p>
-    <h1>New patients don’t wait for office hours.</h1>
-    <p class="lede">Your reviews are excellent and your site looks the part. The gap is what happens after someone decides they want a consultation. Below are three small additions that sit on top of your current website, shown working with your own services and hours.</p>
-
-    <div class="week" aria-label="Weekly opening hours chart">
-      <p class="week-stat">Your front desk is open <em>36</em> of the 168 hours in a week.</p>
-      <div class="week-grid" id="weekGrid"></div>
-      <div class="week-grid" aria-hidden="true"><span></span><div class="axis"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span></div></div>
-      <div class="week-key"><span class="k-open">Open: Mon to Thu 9 to 5, Fri 9 to 1</span><span>Closed: 132 hours, including every evening and weekend</span></div>
-      <p class="money"><b id="hRev"></b><span>a month in treatments that could be going to other practices, using conservative industry figures. <a href="#h-figures">See how it’s worked out</a>, or enter your own numbers.</span></p>
-    </div>
-  </div>
-</header>
-
+<div class="week" data-tour="week" aria-label="Weekly opening hours chart">
+<p class="week-stat">Your front desk is open <em>36</em> of the 168 hours in a week.</p>
+<div class="week-grid" id="weekGrid"></div>
+<div class="week-grid" aria-hidden="true"><span></span><div class="axis"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span></div></div>
+<div class="week-key"><span class="k-open">Open: Mon to Thu 9 to 5, Fri 9 to 1</span><span>Closed: 132 hours, including every evening and weekend</span></div>
+<p class="money" data-tour="money"><b id="hRev"></b><span>a month in treatments that could be going to other practices, using conservative industry figures. <a href="#h-figures">See how it’s worked out</a>, or enter your own numbers.</span></p>
+</div>
+</div></header>
 <main>
-  <section class="figures" data-tour="figures" aria-labelledby="h-figures">
-    <div class="wrap">
-      <h2 id="h-figures">What the closed hours are likely costing</h2>
-      <p class="intro">These figures come from published industry research, not from your practice. The calculator below them starts from conservative assumptions, so replace them with your own numbers to see your real picture.</p>
 
-      <div class="facts">
-        <div class="fact">
-          <p class="num">48%</p>
-          <p>of online medical appointments are booked between 5pm and 9am, when most offices are closed.</p>
-          <p class="src">Zocdoc booking data<sup><a href="#s1">1</a></sup></p>
-        </div>
-        <div class="fact">
-          <p class="num">25 to 30%</p>
-          <p>of calls to healthcare offices are estimated to go unanswered, even during business hours.</p>
-          <p class="src">Medical Economics, 2026<sup><a href="#s2">2</a></sup></p>
-        </div>
-        <div class="fact">
-          <p class="num">28 hrs</p>
-          <p>was the typical practice’s reply time to an emailed enquiry. Only 6% of aesthetic practices replied within 5 minutes.</p>
-          <p class="src">RealSelf data, Modern Aesthetics, 2017<sup><a href="#s3">3</a></sup></p>
-        </div>
-        <div class="fact">
-          <p class="num">7&times;</p>
-          <p>more likely to qualify a lead when contacted within an hour, compared with waiting one more hour.</p>
-          <p class="src">Harvard Business Review research<sup><a href="#s4">4</a></sup></p>
-        </div>
-      </div>
+<section class="figures" aria-labelledby="h-figures"><div class="wrap">
+<h2 id="h-figures">What the closed hours are likely costing</h2>
+<p class="intro">These figures come from published research, not from your business. The calculator starts from conservative assumptions, so replace them with your own numbers to see your real picture.</p>
+<div class="facts" data-tour="facts">
+<div class="fact"><p class="num">48%</p><p>of online medical appointments are booked between 5pm and 9am, when most offices are closed.</p><p class="src">Zocdoc booking data<sup><a href="#s-zocdoc">1</a></sup></p></div>
+<div class="fact"><p class="num">25 to 30%</p><p>of calls to healthcare offices are estimated to go unanswered, even during business hours.</p><p class="src">Medical Economics, 2026<sup><a href="#s-medecon">2</a></sup></p></div>
+<div class="fact"><p class="num">28 hrs</p><p>was the typical practice’s reply time to an emailed enquiry. Only 6% of aesthetic practices replied within 5 minutes.</p><p class="src">RealSelf data, Modern Aesthetics, 2017<sup><a href="#s-realself">3</a></sup></p></div>
+<div class="fact"><p class="num">7&times;</p><p>more likely to qualify a lead when contacted within an hour, compared with waiting one more hour.</p><p class="src">Harvard Business Review research<sup><a href="#s-hbr">4</a></sup></p></div>
+</div>
+<div class="calc" aria-labelledby="h-calc"><div class="calc-in" data-tour="calc-in"><h3 id="h-calc">Your numbers</h3><p class="sub">Move the sliders to match your business. Nothing is saved or sent.</p>
+<div class="field"><label for="cCalls">New patient calls per week <output id="oCalls"></output></label><input type="range" id="cCalls" min="0" max="150" step="1" value="40"></div>
+<div class="field"><label for="cMiss">Calls that go unanswered <output id="oMiss"></output></label><input type="range" id="cMiss" min="0" max="100" step="1" value="20"><small>Includes lunch, Friday afternoons and weekends.</small></div>
+<div class="field"><label for="cForms">“Book Now” requests per week <output id="oForms"></output></label><input type="range" id="cForms" min="0" max="80" step="1" value="15"></div>
+<div class="field"><label for="cLost">Missed callers and late replies that go elsewhere <output id="oLost"></output></label><input type="range" id="cLost" min="0" max="90" step="5" value="30"><small>New patient callers rarely leave a message or call back.<sup><a href="#s-aafp">5</a></sup></small></div>
+<div class="field"><label for="cConv">Consultations that go ahead with treatment <output id="oConv"></output></label><input type="range" id="cConv" min="5" max="100" step="5" value="30"></div>
+<div class="field"><label for="cVal">Average treatment value <output id="oVal"></output></label><input type="range" id="cVal" min="300" max="15000" step="100" value="2000"><small>A blend of injectables and surgery. See procedure fees below.</small></div>
+<div class="field"><label for="cWage">Front desk cost per hour <output id="oWage"></output></label><input type="range" id="cWage" min="15" max="40" step="1" value="22"><small>US median for medical secretaries and administrative assistants is about $22 an hour.<sup><a href="#s-onet">6</a></sup></small></div>
+</div><div class="calc-out" data-tour="calc-out" aria-live="polite"><h3>What slips away each month</h3><div class="out-grid">
+<div class="out"><b class="big" id="rMissed"></b><span>new patient calls unanswered</span></div>
+<div class="out"><b class="big" id="rLostC"></b><span>potential patients lost to slow or no response</span></div>
+<div class="out"><b class="big hl" id="rRev"></b><span>treatment revenue at risk per month</span></div>
+<div class="out"><b class="big" id="rYear"></b><span>at risk over a year</span></div>
+<div class="out"><b class="big" id="rHours"></b><span>staff hours a month spent on callbacks</span></div>
+<div class="out"><b class="big" id="rStaff"></b><span>in staff time a month spent on callbacks</span></div>
+</div><p class="calc-note">How this is worked out: missed calls plus “Book Now” requests, multiplied by the share that go elsewhere, then by your consultation conversion and average treatment value. Callback time assumes two attempts of 4 minutes each, within the 3 to 5 minutes per call that industry guides report.<sup><a href="#s-solutionreach">7</a></sup> This is an estimate to start a conversation, not a forecast.</p></div></div>
+<div class="values" data-tour="values"><h3>What one recovered consultation can be worth</h3><p class="sub">National average surgeon fees for procedures you offer, as reported by the American Society of Plastic Surgeons for 2024. These are surgeon fees only.<sup><a href="#s-asps24">8</a></sup></p><div id="vRows"></div></div>
+</div></section>
 
-      <div class="calc" aria-labelledby="h-calc">
-        <div class="calc-in">
-          <h3 id="h-calc">Your numbers</h3>
-          <p class="sub">Move the sliders to match your practice. Nothing is saved or sent.</p>
-          <div class="field"><label for="cCalls">New patient calls per week <output id="oCalls"></output></label><input type="range" id="cCalls" min="5" max="150" step="1" value="40"></div>
-          <div class="field"><label for="cMiss">Calls that go unanswered <output id="oMiss"></output></label><input type="range" id="cMiss" min="0" max="50" step="1" value="20"><small>Includes lunch, Friday afternoons and weekends.</small></div>
-          <div class="field"><label for="cForms">“Book Now” requests per week <output id="oForms"></output></label><input type="range" id="cForms" min="0" max="80" step="1" value="15"></div>
-          <div class="field"><label for="cLost">Missed callers and late replies that go elsewhere <output id="oLost"></output></label><input type="range" id="cLost" min="0" max="90" step="5" value="30"><small>New patient callers rarely leave a message or call back.<sup><a href="#s5">5</a></sup></small></div>
-          <div class="field"><label for="cConv">Consultations that go ahead with treatment <output id="oConv"></output></label><input type="range" id="cConv" min="5" max="80" step="5" value="30"></div>
-          <div class="field"><label for="cVal">Average treatment value <output id="oVal"></output></label><input type="range" id="cVal" min="300" max="15000" step="100" value="2000"><small>A blend of injectables and surgery. See procedure fees below.</small></div>
-          <div class="field"><label for="cWage">Front desk cost per hour <output id="oWage"></output></label><input type="range" id="cWage" min="15" max="40" step="1" value="22"><small>US median for medical secretaries and administrative assistants is about $22 an hour.<sup><a href="#s8">8</a></sup></small></div>
-        </div>
-        <div class="calc-out" aria-live="polite">
-          <h3>What slips away each month</h3>
-          <div class="out-grid">
-            <div class="out"><b class="big" id="rMissed"></b><span>new patient calls unanswered</span></div>
-            <div class="out"><b class="big" id="rLostC"></b><span>potential patients lost to slow or no response</span></div>
-            <div class="out"><b class="big hl" id="rRev"></b><span>treatment revenue at risk per month</span></div>
-            <div class="out"><b class="big" id="rYear"></b><span>at risk over a year</span></div>
-            <div class="out"><b class="big" id="rHours"></b><span>front desk hours a month spent on callbacks</span></div>
-            <div class="out"><b class="big" id="rStaff"></b><span>in staff time a month spent on callbacks</span></div>
-          </div>
-          <p class="calc-note">How this is worked out: missed calls plus “Book Now” requests, multiplied by the share that go elsewhere, then by your consultation conversion and average treatment value. Callback time assumes two attempts of 4 minutes each per request or missed call, within the 3 to 5 minutes per call that industry guides report.<sup><a href="#s6">6</a></sup> This is an estimate to start a conversation, not a forecast.</p>
-        </div>
-      </div>
+<section class="demo" aria-labelledby="h-d1"><div class="wrap demo-grid"><div data-tour="d1"><p class="step">1</p><h2 id="h-d1">An assistant that answers when the office is closed</h2><p>It knows your treatments, hours and location, and guides people toward a consultation. Anything medical is passed to your team, never answered by the assistant.</p><p>Try asking about rhinoplasty, BOTOX, weekend hours, or where you are.</p>
+<div class="now" data-tour="d1-today"><b>Today:</b> there is no chat on the site, so an evening visitor’s only options are a form or a call the next morning.<span class="cost">Nearly half of online medical bookings happen between 5pm and 9am.<sup><a href="#s-zocdoc">1</a></sup></span></div></div>
+<div class="phone" data-tour="d1-widget" aria-label="Chat assistant demo"><div class="phone-head"><div class="avatar" aria-hidden="true">B</div><div><b>Buckhead Facial concierge</b><small>Replies instantly, day or night</small></div></div>
+<div class="msgs" id="msgs" aria-live="polite"></div><div class="chips" id="chips"></div>
+<form class="composer" id="composer"><label for="chatIn" style="position:absolute;left:-9999px">Type a question</label><input id="chatIn" autocomplete="off" placeholder="Ask a question or book"><button class="btn" type="submit">Send</button></form></div>
+</div></section>
 
-      <div class="values">
-        <h3>What one recovered consultation can be worth</h3>
-        <p class="sub">National average surgeon fees for procedures you offer, as reported by the American Society of Plastic Surgeons for 2024. These are surgeon fees only.<sup><a href="#s7">7</a></sup></p>
-        <div id="vRows"></div>
-      </div>
-    </div>
-  </section>
+<section class="demo" aria-labelledby="h-d2"><div class="wrap demo-grid"><div data-tour="d2"><p class="step">2</p><h2 id="h-d2">“Book Now” that actually books</h2><p>Visitors pick a real consultation slot from your calendar instead of sending a request and waiting for a callback. Confirmation and a reminder the day before go out automatically.</p>
+<div class="now" data-tour="d2-today"><b>Today:</b> every Book Now button opens a request form. Your team then has to call back, often after the patient has already contacted another practice.<span class="cost"><b id="d2"></b> a month in treatments estimated lost from “Book Now” requests.</span></div></div>
+<div class="booker" id="booking" data-tour="d2-widget" aria-label="Booking demo"><div id="bookForm"><label for="proc">Consultation for</label><select id="proc"><option>Facelift or mini facelift</option><option>Rhinoplasty</option><option>Eyelid surgery</option><option>Brow lift</option><option>Neck lift</option><option>BOTOX Cosmetic or Dysport</option><option>Dermal fillers</option><option>Morpheus8</option><option>Sofwave</option><option>HydraFacial</option><option>CoolSculpting</option><option>Not sure yet</option></select>
+<label id="dayLabel">Choose a day</label><div class="days" id="days" role="group" aria-labelledby="dayLabel"></div>
+<label id="slotLabel">Choose a time</label><div class="slots" id="slots" role="group" aria-labelledby="slotLabel"></div>
+<div class="row2"><div><label for="bName">Name</label><input id="bName" placeholder="Your name"></div><div><label for="bPhone">Mobile</label><input id="bPhone" placeholder="(512) 555 0123"></div></div>
+<button class="btn alt" id="bookBtn" type="button" disabled>Book consultation</button></div>
+<div class="confirm" id="confirm" aria-live="polite"><h3>Consultation booked</h3><p id="confirmText"></p><ol><li>A text confirmation goes out straight away.</li><li>The booking appears in your calendar.</li><li>A reminder text is sent 24 hours before.</li></ol><p style="margin-top:14px"><button class="btn" id="resetBook" type="button">Book another</button></p></div></div>
+</div></section>
 
-  <section class="demo" data-tour="d1" id="assistant" aria-labelledby="h-assistant">
-    <div class="wrap demo-grid">
-      <div>
-        <p class="step">1</p>
-        <h2 id="h-assistant">An assistant that answers when the office is closed</h2>
-        <p>It knows your treatments, hours and location, and guides people toward a consultation. Anything medical is passed to your team, never answered by the assistant.</p>
-        <p>Try asking about rhinoplasty, BOTOX, weekend hours, or where you are.</p>
-        <div class="now"><b>Today:</b> there is no chat on the site, so an evening visitor’s only options are a form or a call the next morning.<span class="cost">Nearly half of online medical bookings happen between 5pm and 9am.<sup><a href="#s1">1</a></sup></span></div>
-      </div>
-      <div class="phone" aria-label="Chat assistant demo">
-        <div class="phone-head">
-          <div class="avatar" aria-hidden="true">B</div>
-          <div><b>Buckhead Facial concierge</b><small>Replies instantly, day or night</small></div>
-        </div>
-        <div class="msgs" id="msgs" aria-live="polite"></div>
-        <div class="chips" id="chips"></div>
-        <form class="composer" id="composer">
-          <label for="chatIn" class="sr" style="position:absolute;left:-9999px">Type a question</label>
-          <input id="chatIn" autocomplete="off" placeholder="Ask about a treatment or booking">
-          <button class="btn" type="submit">Send</button>
-        </form>
-      </div>
-    </div>
-  </section>
+<section class="demo" aria-labelledby="h-d3"><div class="wrap demo-grid"><div data-tour="d3"><p class="step">3</p><h2 id="h-d3">Missed calls get a text within seconds</h2><p>When a call goes unanswered, at lunch, on a Friday afternoon or over the weekend, the caller gets a friendly text with a booking link. Your team sees every one the next morning.</p>
+<ol class="timeline"><li><b>0 seconds</b>Call goes unanswered</li><li><b>30 seconds</b>Caller receives a text with a booking link</li><li><b>Next morning</b>Anyone who hasn’t booked appears on the call-back list</li><li><b>Day 3</b>A gentle follow-up text if they still haven’t booked</li></ol>
+<div class="now" data-tour="d3-today"><b>Today:</b> unanswered callers reach voicemail, and new patients rarely call back.<span class="cost"><b id="d3"></b> a month in treatments estimated lost from missed calls.</span></div></div>
+<div class="sms" data-tour="d3-widget" aria-label="Missed call text back demo"><p class="sms-top">Saturday, 11:42 am</p><div class="call"><span><b>Buckhead Facial</b><br>(404) 233-3937</span><span class="missed">Missed call</span></div>
+<div class="bubble show" id="b1">Hi, this is Buckhead Facial Plastic Surgery. Sorry we missed your call. You can book a consultation any time here: buckheadfacial.com/book</div><div class="bubble show" id="b2">Or reply with what you’re interested in and our team will get back to you first thing Monday.</div><div class="bubble reply show" id="b3">Hi! Interested in Morpheus8</div>
+<div class="sms-actions"><button class="btn alt" id="simCall" type="button">Replay the missed call</button></div></div>
+</div></section>
 
-  <section class="demo" data-tour="d2" id="booking" aria-labelledby="h-booking">
-    <div class="wrap demo-grid">
-      <div>
-        <p class="step">2</p>
-        <h2 id="h-booking">“Book Now” that actually books</h2>
-        <p>Visitors pick a real consultation slot from your calendar instead of sending a request and waiting for a callback. Confirmation and a reminder the day before go out automatically.</p>
-        <div class="now"><b>Today:</b> every Book Now button opens a request form. Your team then has to call back, often after the patient has already contacted another practice.<span class="cost"><b id="dForms"></b> a month in treatments estimated lost from “Book Now” requests, plus <b id="dStaff"></b> of staff time spent on callbacks.</span></div>
-      </div>
-      <div class="booker" aria-label="Consultation booking demo">
-        <div id="bookForm">
-          <label for="proc">Consultation for</label>
-          <select id="proc">
-            <option>Facelift or mini facelift</option><option>Rhinoplasty</option><option>Eyelid surgery</option><option>Brow lift</option><option>Neck lift</option>
-            <option>BOTOX Cosmetic or Dysport</option><option>Dermal fillers</option><option>Morpheus8</option><option>Sofwave</option><option>HydraFacial</option><option>CoolSculpting</option><option>Not sure yet</option>
-          </select>
-          <label id="dayLabel">Choose a day</label>
-          <div class="days" id="days" role="group" aria-labelledby="dayLabel"></div>
-          <label id="slotLabel">Choose a time</label>
-          <div class="slots" id="slots" role="group" aria-labelledby="slotLabel"></div>
-          <div class="row2">
-            <div><label for="bName">Name</label><input id="bName" placeholder="Your name"></div>
-            <div><label for="bPhone">Mobile</label><input id="bPhone" placeholder="(404) 555 0123"></div>
-          </div>
-          <button class="btn alt" id="bookBtn" type="button" disabled>Book consultation</button>
-        </div>
-        <div class="confirm" id="confirm" aria-live="polite">
-          <h3>Consultation booked</h3>
-          <p id="confirmText"></p>
-          <ol>
-            <li>A text confirmation goes to the patient straight away.</li>
-            <li>The booking appears in your calendar and patient system.</li>
-            <li>A reminder text is sent 24 hours before.</li>
-          </ol>
-          <p style="margin-top:14px"><button class="btn" id="resetBook" type="button">Book another</button></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="demo" data-tour="d3" id="textback" aria-labelledby="h-textback">
-    <div class="wrap demo-grid">
-      <div>
-        <p class="step">3</p>
-        <h2 id="h-textback">Missed calls get a text within seconds</h2>
-        <p>When a call goes unanswered, at lunch, on a Friday afternoon or over the weekend, the caller gets a friendly text with a booking link. Your team sees every one the next morning.</p>
-        <ol class="timeline">
-          <li><b>0 seconds</b>Call goes unanswered</li>
-          <li><b>30 seconds</b>Caller receives a text with a booking link</li>
-          <li><b>Next morning</b>Unbooked callers appear on the front desk’s call-back list</li>
-          <li><b>Day 3</b>A gentle follow-up text if they still haven’t booked</li>
-        </ol>
-        <div class="now"><b>Today:</b> unanswered callers reach voicemail, and new patients rarely call back.<span class="cost"><b id="dCalls"></b> a month in treatments estimated lost from missed calls.</span></div>
-      </div>
-      <div class="sms" aria-label="Missed call text back demo">
-        <p class="sms-top">Saturday, 11:42 am</p>
-        <div class="call"><span><b>Buckhead Facial</b><br>(404) 233-3937</span><span class="missed">Missed call</span></div>
-        <div class="bubble show" id="b1">Hi, this is Buckhead Facial Plastic Surgery. Sorry we missed your call. You can book a consultation any time here: book.buckheadfacial.com</div>
-        <div class="bubble show" id="b2">Or reply with what you’re interested in and our team will get back to you first thing Monday.</div>
-        <div class="bubble reply show" id="b3">Hi! Interested in Morpheus8</div>
-        <div class="sms-actions"><button class="btn alt" id="simCall" type="button">Replay the missed call</button></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="offer" data-tour="offer" aria-labelledby="h-offer">
-    <div class="wrap offer-grid">
-      <div>
-        <h2 id="h-offer">A small pilot, live in about a week</h2>
-        <p style="color:var(--ink-soft);max-width:46ch">Nothing about your current website changes. These pieces are added on top and can be switched off at any time.</p>
-        <p style="max-width:46ch;margin-top:18px">One recovered facelift consultation that goes ahead is worth <b>$12,000 to $19,000</b> in surgeon fees alone.<sup><a href="#s7">7</a></sup></p>
-      </div>
-      <ul class="terms">
-        <li><b>Start with one or all three</b><span>Most practices begin with the after-hours assistant and missed call texts.</span></li>
-        <li><b>Works alongside your team</b><span>The front desk stays in charge. Automation covers evenings, weekends, lunch and busy mornings.</span></li>
-        <li><b>No patient health information handled</b><span>The pilot only uses names, contact details and appointment times. Medical questions always go to your staff.</span></li>
-        <li><b>Next step</b><span>A 15 minute video walkthrough with your office manager, using your real services and calendar.</span></li>
-      </ul>
-    </div>
-  </section>
+<section class="offer" data-tour="offer" aria-labelledby="h-offer"><div class="wrap offer-grid"><div><h2 id="h-offer">A small pilot, live in about a week</h2><p style="color:var(--ink-soft);max-width:46ch">Nothing about your current website changes. These pieces are added on top and can be switched off at any time.</p><p style="max-width:46ch;margin-top:18px">One recovered facelift consultation that goes ahead is worth <b>$12,000 to $19,000</b> in surgeon fees alone.<sup><a href="#s-asps24">8</a></sup></p></div><ul class="terms"><li><b>Start with one or all three</b><span>Most practices begin with the after-hours assistant and missed call texts.</span></li><li><b>Works alongside your team</b><span>The front desk stays in charge. Automation covers evenings, weekends, lunch and busy mornings.</span></li><li><b>No patient health information handled</b><span>The pilot only uses names, contact details and appointment times. Medical questions always go to your staff.</span></li><li><b>Next step</b><span>A 15 minute video walkthrough with your office manager, using your real services and calendar.</span></li></ul></div></section>
 </main>
-
-<footer><div class="wrap">Concept preview by Wrapid Solutions. Practice details are taken from buckheadfacial.com. The booking link, slots and messages shown are examples only.
-<ol>
-<li id="s1"><a href="https://www.zocdoc.com/business/?p=2965">Zocdoc, patient booking data (after-hours bookings, 5pm to 9am)</a></li>
-<li id="s2"><a href="https://www.medicaleconomics.com/view/the-calls-your-practice-isn-t-answering-with-amol-nirgudkar-of-patient-prism">Medical Economics, “The calls your practice isn’t answering”, October 2026 (estimate by Patient Prism)</a></li>
-<li id="s3"><a href="https://modernaesthetics.com/articles/2017-may-june/meeting-the-insane-unrealistic-beautiful-expectations-of-the-uberized-consumer">Modern Aesthetics, May/June 2017, citing RealSelf data</a></li>
-<li id="s4"><a href="https://www.retellai.com/blog/speed-to-lead">Summary of Harvard Business Review lead response research</a></li>
-<li id="s5"><a href="https://www.aafp.org/fpm/2005/0500/p49">Family Practice Management (AAFP), on new patient callers</a></li>
-<li id="s6"><a href="https://www.solutionreach.com/guide/resources-missed-calls-cost-guide">Solutionreach, missed calls cost guide (staff time per call)</a></li>
-<li id="s7"><a href="https://www.plasticsurgery.org/documents/news/statistics/2024/cosmetic-procedures-average-cost-2024.pdf">ASPS 2024 Procedural Statistics, average surgeon/physician fees</a></li>
-<li id="s8"><a href="https://www.onetonline.org/link/localwages/43-6013.00">O*NET, national wages for medical secretaries and administrative assistants</a></li>
-</ol></div></footer>
-
+<footer><div class="wrap">Concept preview by Wrapid Solutions. Business details are taken from buckheadfacial.com. Booking slots, messages and calculator defaults are examples only.<ol><li id="s-zocdoc"><a href="https://www.zocdoc.com/business/?p=2965">Zocdoc, patient booking data (after-hours bookings, 5pm to 9am)</a></li><li id="s-medecon"><a href="https://www.medicaleconomics.com/view/the-calls-your-practice-isn-t-answering-with-amol-nirgudkar-of-patient-prism">Medical Economics, “The calls your practice isn’t answering”, October 2026 (estimate by Patient Prism)</a></li><li id="s-realself"><a href="https://modernaesthetics.com/articles/2017-may-june/meeting-the-insane-unrealistic-beautiful-expectations-of-the-uberized-consumer">Modern Aesthetics, May/June 2017, citing RealSelf data</a></li><li id="s-hbr"><a href="https://www.retellai.com/blog/speed-to-lead">Summary of Harvard Business Review lead response research</a></li><li id="s-aafp"><a href="https://www.aafp.org/fpm/2005/0500/p49">Family Practice Management (AAFP), on new patient callers</a></li><li id="s-onet"><a href="https://www.onetonline.org/link/localwages/43-6013.00">O*NET, national wages for medical secretaries and administrative assistants</a></li><li id="s-solutionreach"><a href="https://www.solutionreach.com/guide/resources-missed-calls-cost-guide">Solutionreach, missed calls cost guide (staff time per call)</a></li><li id="s-asps24"><a href="https://www.plasticsurgery.org/documents/news/statistics/2024/cosmetic-procedures-average-cost-2024.pdf">ASPS 2024 Procedural Statistics, average surgeon/physician fees</a></li></ol></div></footer>
+<script id="cfg" type="application/json">{"hours": {"Mon": [[9, 17]], "Tue": [[9, 17]], "Wed": [[9, 17]], "Thu": [[9, 17]], "Fri": [[9, 13]]}, "slot_hours": {"Mon": [[9, 17]], "Tue": [[9, 17]], "Wed": [[9, 17]], "Thu": [[9, 17]], "Fri": [[9, 13]]}, "calc": {}, "values": [["Facelift", 12000, 19000], ["Neck lift", 7500, 13000], ["Rhinoplasty", 7500, 12500], ["Brow (forehead) lift", 4000, 7500], ["Lower eyelid surgery", 3709, 6500], ["Upper eyelid surgery", 3000, 5500]], "values_max": 19000, "demos": [{"type": "assistant", "cost": null}, {"type": "booking", "cost": "forms"}, {"type": "missed", "cost": "calls"}], "chat": {"greeting": "Good evening. I\u2019m the Buckhead Facial concierge. The office is closed right now, but I can answer questions or book your consultation.", "chips": ["Ask about rhinoplasty", "Ask about BOTOX", "Are you open weekends?", "Where are you?"], "chips_after": ["Book a consultation", "Opening hours", "Where are you?"], "medical": "pain|swell|bleed|infect|recover|side effect|safe|pregnan|medication|allerg|complication|scar|bruis|numb|fever|after my surgery", "handoff": "That\u2019s a question for the clinical team, so I won\u2019t guess. I\u2019ve flagged it for them. If it\u2019s urgent, please call (404) 233-3937, or 911 in an emergency.", "book_reply": "Great. You can choose a consultation time below, and you\u2019ll get a text confirmation straight away.", "fallback": "I can help with treatments, opening hours, location and booking a consultation. For anything else, I\u2019ll pass your question to the team for a reply on the next working day.", "faqs": [{"k": ["hour", "open", "weekend", "saturday", "sunday", "friday", "close"], "a": "The office is open Monday to Thursday 9am to 5pm and Friday 9am to 1pm. It\u2019s closed at weekends, but you can book a consultation here any time and the team will confirm it."}, {"k": ["where", "address", "locat", "park", "direction"], "a": "You\u2019ll find the practice at 1218 W Paces Ferry Rd NW, Unit 108, Atlanta, GA 30327."}, {"k": ["price", "cost", "how much", "expensive", "financ"], "a": "Pricing depends on your goals and the treatment plan, so it\u2019s confirmed at your consultation. Would you like to book one?"}, {"k": ["doctor", "surgeon", "jarmuz", "who"], "a": "Dr. Theresa M. Jarmuz leads the practice. She is a double board-certified facial plastic surgeon, and the practice has served Atlanta for over 20 years."}, {"k": ["rhino", "nose"], "a": "Dr. Jarmuz performs both surgical rhinoplasty and non-surgical liquid rhinoplasty with fillers. A consultation is the best first step, so she can talk through your goals and which option suits you."}, {"k": ["face", "neck", "brow"], "a": "The practice offers facelift and mini facelift surgery, along with neck and brow lifts. Dr. Jarmuz will recommend an approach at your consultation."}, {"k": ["eyelid", "eye"], "a": "Eyelid surgery can refresh tired or heavy-looking eyes. Dr. Jarmuz discusses upper and lower eyelid options during a consultation."}, {"k": ["botox", "dysport", "daxxify", "wrinkle"], "a": "BOTOX Cosmetic, Dysport and DAXXIFY are all offered, along with dermal fillers like JUV\u00c9DERM, Restylane, RHA and Sculptra."}, {"k": ["filler", "juvederm", "lip"], "a": "Dermal fillers offered include JUV\u00c9DERM, Restylane, RHA and Sculptra. The team can also do a liquid facelift or liquid rhinoplasty with fillers."}, {"k": ["morpheus", "sofwave", "emface", "microneedl", "hydrafacial", "facial"], "a": "Skin treatments include Morpheus8, Sofwave, EMFACE, QuantumRF, IgniteRF, microneedling and HydraFacial. The aesthetic team can help you choose."}, {"k": ["laser", "hair removal"], "a": "Laser treatments include skin rejuvenation, hair removal and vein treatment."}, {"k": ["coolsculpt", "emsculpt", "miradry", "body"], "a": "Body treatments include CoolSculpting, EMSCULPT and miraDry."}]}}</script>
+<script id="tour" type="application/json">{"intro": {"title": "Welcome, Buckhead Facial Plastic Surgery", "text": "This is a working concept we built for Buckhead Facial Plastic Surgery. As you scroll, I\u2019ll explain each part of the page in plain language, including what the numbers mean. You can also press Next to move through it step by step."}, "steps": [{"id": "headline", "label": "What we found", "title": "What we found", "text": "Your reviews and website are strong. The gap is timing: your front desk is open 36 of the 168 hours in a week, and every Book Now button is a request form that needs a callback. This page shows what that may be costing, and three simple fixes.", "at": 0}, {"id": "week", "label": "Your week", "title": "Your week at a glance", "text": "This chart is a calendar of one full week. Each row is a day, with Monday at the top, and each small block is one hour, from midnight on the left to midnight on the right. Green blocks are the hours your front desk is open. Grey blocks are the hours you are closed. You are open 36 of the 168 hours in a week, so for most of the week nobody is there to answer a new patient.", "at": 0.15}, {"id": "money", "label": "Monthly cost", "title": "What this may be costing", "text": "This is our estimate of how much treatment revenue may be going to other practices each month because of these gaps: about {#hRev}. It is an estimate, not a fact about your practice. Further down the page you can change the numbers it is based on, and this figure updates straight away.", "at": 0}, {"id": "facts", "label": "The research", "title": "Why this matters", "text": "These figures come from published industry research, and every source is listed at the bottom of the page. 48% means almost half of people who book a medical appointment online do it in the evening or overnight, between 5pm and 9am. 25 to 30% means roughly one in four calls to healthcare offices is never answered, even during opening hours. 28 hours is how long a typical practice took to reply to an online enquiry, while only 6 in every 100 replied within five minutes. 7 times means a business that replies within the hour is far more likely to win that customer than one that waits even an hour longer. In short, people want quick answers and easy booking, often outside office hours.", "at": 0}, {"id": "calc-in", "label": "Your numbers", "title": "The numbers behind the estimate", "text": "These sliders are the assumptions the estimate is built on. Each one is a simple question about your practice, for example: new patient calls per week. We started with cautious numbers. If you know your real figures, drag the sliders to match, and every dollar figure on this page updates instantly.", "at": 0}, {"id": "calc-out", "label": "The result", "title": "What the estimate means", "text": "With the numbers as they are set now: about {#rMissed} new patient calls unanswered each month, and about {#rLostC} potential patients lost to slow or no response. At your average treatment value, that is roughly {#rRev} a month, or {#rYear} over a year. Your team also spends about {#rHours} hours a month calling people back, which costs around {#rStaff} in staff time.", "at": 0.1}, {"id": "values", "label": "Value of one patient", "title": "What one patient can be worth", "text": "This list shows what services you offer typically cost, so you can see what a single patient is worth to your practice. Winning back even one or two patients a month makes a real difference to your revenue.", "at": 0}, {"id": "d1", "label": "Chat assistant", "title": "An assistant that answers when the office is closed", "text": "This is a chat assistant that sits in the corner of your website. It answers common questions instantly, day or night, using your own services, hours and location, and helps people book. It never gives medical advice: those questions go straight to your team.", "at": 0}, {"id": "d1-today", "label": "Today", "title": "What happens today", "text": "This box describes what happens today: there is no chat on the site, so an evening visitor\u2019s only options are a form or a call the next morning.", "at": 0}, {"id": "d1-widget", "label": "Try the chat", "title": "Try it yourself", "text": "This is a working demo. Type a question, or tap one of the suggestions, the way a patient would at 10pm. Notice how it answers in seconds and points them towards booking.", "at": 0.45}, {"id": "d2", "label": "Online booking", "title": "\u201cBook Now\u201d that actually books", "text": "This replaces a request form with real online booking. Your patient picks a service, a day and a time from your calendar, and gets a confirmation text straight away. Your team does not need to call anyone back to arrange it.", "at": 0}, {"id": "d2-today", "label": "Today", "title": "What happens today", "text": "This box describes what happens today: every Book Now button opens a request form. Your team then has to call back, often after the patient has already contacted another practice. We estimate this is costing about {#d2} a month.", "at": 0}, {"id": "d2-widget", "label": "Try booking", "title": "Try booking an appointment", "text": "Choose a service, a day and a time, add a name, then press the button to see the confirmation your patient would get. Greyed out times are already taken.", "at": 0.45}, {"id": "d3", "label": "Missed calls", "title": "Missed calls get a text within seconds", "text": "When a call goes unanswered, because your team is busy, at lunch or after hours, the caller automatically gets a friendly text within seconds with a link to book. The timeline shows what happens next, including a gentle reminder a few days later.", "at": 0}, {"id": "d3-today", "label": "Today", "title": "What happens today", "text": "This box describes what happens today: unanswered callers reach voicemail, and new patients rarely call back. We estimate this is costing about {#d3} a month.", "at": 0}, {"id": "d3-widget", "label": "The text message", "title": "What the caller receives", "text": "This shows the text a caller would receive on their phone. Press Replay to watch it arrive. Callers who would have hung up and tried another practice now have an easy way to book with you.", "at": 0.45}, {"id": "offer", "label": "Next step", "title": "What happens next", "text": "We would start small: a fixed scope pilot that adds these improvements on top of what you already have, live in about a week, and you can switch it off at any time. Nothing changes until you approve it. The next step is a short 15 minute video call where we walk you through this page using your real numbers.", "at": 0}]}</script>
 <script>
 (function(){
-  /* Week chart: open Mon to Thu 9 to 17, Fri 9 to 13 */
-  var days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-  var grid=document.getElementById("weekGrid");
-  days.forEach(function(d,i){
-    var lab=document.createElement("span");lab.className="day";lab.textContent=d;grid.appendChild(lab);
-    var row=document.createElement("div");row.className="hours";
-    for(var h=0;h<24;h++){
-      var c=document.createElement("i");c.className="h";
-      var open=(i<4&&h>=9&&h<17)||(i===4&&h>=9&&h<13);
-      if(open)c.className+=" open";
-      row.appendChild(c);
-    }
-    grid.appendChild(row);
-  });
-
-  /* Chat assistant */
-  var msgs=document.getElementById("msgs"),chips=document.getElementById("chips"),form=document.getElementById("composer"),inp=document.getElementById("chatIn");
-  function add(text,who,extra){
-    var m=document.createElement("div");m.className="msg "+who+(extra?" "+extra:"");m.textContent=text;msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;
-  }
-  function setChips(list){
-    chips.innerHTML="";
-    list.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;b.onclick=function(){ask(t)};chips.appendChild(b)});
-  }
-  var services={
-    "rhinoplasty":"Dr. Jarmuz performs both surgical rhinoplasty and non-surgical liquid rhinoplasty with fillers. A consultation is the best first step, so she can talk through your goals and which option suits you.",
-    "facelift":"The practice offers facelift and mini facelift surgery, along with neck and brow lifts. Dr. Jarmuz is a double board-certified facial plastic surgeon and will recommend an approach at your consultation.",
-    "eyelid":"Eyelid surgery can refresh tired or heavy-looking eyes. Dr. Jarmuz discusses upper and lower eyelid options during a consultation.",
-    "botox":"BOTOX Cosmetic, Dysport and DAXXIFY are all offered, along with dermal fillers like JUVÉDERM, Restylane, RHA and Sculptra. Injectable appointments are usually quick to arrange.",
-    "filler":"Dermal fillers offered include JUVÉDERM, Restylane, RHA and Sculptra. The team can also do a liquid facelift or liquid rhinoplasty with fillers.",
-    "morpheus":"Morpheus8 is one of several skin treatments here, alongside Sofwave, EMFACE, QuantumRF, IgniteRF, microneedling and HydraFacial. The aesthetic team can help you choose.",
-    "laser":"Laser treatments include skin rejuvenation, hair removal and vein treatment.",
-    "coolsculpt":"Body treatments include CoolSculpting, EMSCULPT and miraDry.",
-    "hydrafacial":"HydraFacial and other skin care treatments are available with the practice’s licensed aesthetician."
-  };
-  var keys=[["rhino","rhinoplasty"],["nose","rhinoplasty"],["face","facelift"],["neck","facelift"],["brow","facelift"],["eyelid","eyelid"],["eye","eyelid"],["botox","botox"],["dysport","botox"],["daxxify","botox"],["wrinkle","botox"],["filler","filler"],["juvederm","filler"],["lip","filler"],["morpheus","morpheus"],["sofwave","morpheus"],["emface","morpheus"],["microneedl","morpheus"],["laser","laser"],["hair removal","laser"],["coolsculpt","coolsculpt"],["emsculpt","coolsculpt"],["miradry","coolsculpt"],["hydrafacial","hydrafacial"],["facial","hydrafacial"]];
-  var medical=/(pain|swell|bleed|infect|recover|side effect|safe|pregnan|medication|allerg|complication|scar|bruis|numb|fever|after my surgery)/i;
-  function reply(q){
-    var t=q.toLowerCase();
-    if(medical.test(t)){
-      add("That’s a question for the clinical team, so I won’t guess. I’ve flagged it for them. If it’s urgent, please call (404) 233-3937, or 911 in an emergency.","bot","handoff");
-      setChips(["Book a consultation","Opening hours"]);return;
-    }
-    if(/(hour|open|weekend|saturday|sunday|friday|close)/.test(t)){
-      add("The office is open Monday to Thursday 9am to 5pm and Friday 9am to 1pm. It’s closed at weekends, but you can book a consultation here any time and the team will confirm it.","bot");
-      setChips(["Book a consultation","Where are you?"]);return;
-    }
-    if(/(where|address|locat|park|direction)/.test(t)){
-      add("You’ll find the practice at 1218 W Paces Ferry Rd NW, Unit 108, Atlanta, GA 30327.","bot");
-      setChips(["Book a consultation","Opening hours"]);return;
-    }
-    if(/(price|cost|how much|expensive|financ)/.test(t)){
-      add("Pricing depends on your goals and the treatment plan, so it’s confirmed at your consultation. Would you like to book one?","bot");
-      setChips(["Book a consultation","Ask about BOTOX"]);return;
-    }
-    if(/(book|appointment|consult|schedule)/.test(t)){
-      add("Great. You can choose a consultation time below, and you’ll get a text confirmation straight away.","bot");
-      setTimeout(function(){document.getElementById("booking").scrollIntoView({behavior:"smooth"})},700);
-      setChips(["Ask about rhinoplasty","Opening hours"]);return;
-    }
-    if(/(doctor|surgeon|jarmuz|who)/.test(t)){
-      add("Dr. Theresa M. Jarmuz leads the practice. She is a double board-certified facial plastic surgeon, and the practice has served Atlanta for over 20 years.","bot");
-      setChips(["Book a consultation","Ask about facelift"]);return;
-    }
-    for(var i=0;i<keys.length;i++){
-      if(t.indexOf(keys[i][0])>-1){add(services[keys[i][1]],"bot");setChips(["Book a consultation","Opening hours","Where are you?"]);return}
-    }
-    add("I can help with treatments, opening hours, location and booking a consultation. For anything else, I’ll pass your question to the team for a reply on the next working day.","bot");
-    setChips(["Ask about rhinoplasty","Ask about BOTOX","Opening hours"]);
-  }
-  function ask(q){
-    if(!q.trim())return;
-    add(q,"me");inp.value="";
-    setTimeout(function(){reply(q)},550);
-  }
-  form.addEventListener("submit",function(e){e.preventDefault();ask(inp.value)});
-  add("Good evening. I’m the Buckhead Facial concierge. The office is closed right now, but I can answer questions or book your consultation.","bot");
-  setChips(["Ask about rhinoplasty","Ask about BOTOX","Are you open weekends?","Where are you?"]);
-
-  /* Booking */
-  var daysEl=document.getElementById("days"),slotsEl=document.getElementById("slots"),bookBtn=document.getElementById("bookBtn");
-  var chosenDay=null,chosenSlot=null,dayDates=[];
-  var d=new Date();d.setDate(d.getDate()+1);
-  while(dayDates.length<5){var w=d.getDay();if(w>=1&&w<=5)dayDates.push(new Date(d));d.setDate(d.getDate()+1)}
-  var wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-  var mo=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  dayDates.forEach(function(dt,i){
-    var b=document.createElement("button");b.type="button";b.className="dbtn";b.setAttribute("aria-pressed","false");
-    b.innerHTML="";var s1=document.createElement("span");s1.textContent=wd[dt.getDay()];var bb=document.createElement("b");bb.textContent=dt.getDate();b.appendChild(s1);b.appendChild(bb);
-    b.onclick=function(){
-      [].forEach.call(daysEl.children,function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");chosenDay=i;chosenSlot=null;renderSlots();check();
-    };
-    daysEl.appendChild(b);
-  });
-  function renderSlots(){
-    slotsEl.innerHTML="";
-    var dt=dayDates[chosenDay];var end=dt.getDay()===5?13:17;
-    var n=0;
-    for(var h=9;h<end;h++){for(var m=0;m<60;m+=30){
-      if(h===end-1&&m===30)continue;
-      n++;
-      var lbl=(h>12?h-12:h)+":"+(m?"30":"00")+(h<12?" am":" pm");
-      var b=document.createElement("button");b.type="button";b.className="slot";b.textContent=lbl;b.setAttribute("aria-pressed","false");
-      if((n*7+chosenDay*3)%5===0)b.disabled=true;
-      (function(btn,l){btn.onclick=function(){[].forEach.call(slotsEl.children,function(x){x.setAttribute("aria-pressed","false")});btn.setAttribute("aria-pressed","true");chosenSlot=l;check()}})(b,lbl);
-      slotsEl.appendChild(b);
-    }}
-  }
-  daysEl.children[0].click();
-  function check(){bookBtn.disabled=!(chosenDay!==null&&chosenSlot)}
-  bookBtn.onclick=function(){
-    var dt=dayDates[chosenDay];
-    var name=document.getElementById("bName").value.trim();
-    document.getElementById("confirmText").textContent=(name?name+", your ":"Your ")+document.getElementById("proc").value.toLowerCase()+" consultation is booked for "+wd[dt.getDay()]+" "+dt.getDate()+" "+mo[dt.getMonth()]+" at "+chosenSlot+".";
-    document.getElementById("bookForm").style.display="none";document.getElementById("confirm").style.display="block";
-  };
-  document.getElementById("resetBook").onclick=function(){
-    document.getElementById("bookForm").style.display="block";document.getElementById("confirm").style.display="none";
-    chosenDay=null;chosenSlot=null;slotsEl.innerHTML="";[].forEach.call(daysEl.children,function(x){x.setAttribute("aria-pressed","false")});check();
-  };
-
-  /* Missed call */
-  var sim=document.getElementById("simCall");
-  sim.onclick=function(){
-    var bs=["b1","b2","b3"].map(function(id){return document.getElementById(id)});
-    bs.forEach(function(b){b.classList.remove("show")});
-    sim.disabled=true;
-    setTimeout(function(){bs[0].classList.add("show")},800);
-    setTimeout(function(){bs[1].classList.add("show")},1700);
-    setTimeout(function(){bs[2].classList.add("show");sim.disabled=false},3300);
-  };
-  /* Figures calculator */
+  var C=JSON.parse(document.getElementById("cfg").textContent);
   var $=function(id){return document.getElementById(id)};
   var usd=function(n){return "$"+Math.round(n).toLocaleString("en-US")};
-  function calc(){
-    var wage=+$("cWage").value,calls=+$("cCalls").value,miss=+$("cMiss").value/100,forms=+$("cForms").value,lost=+$("cLost").value/100,conv=+$("cConv").value/100,val=+$("cVal").value;
-    $("oCalls").textContent=calls;$("oMiss").textContent=Math.round(miss*100)+"%";$("oForms").textContent=forms;$("oLost").textContent=Math.round(lost*100)+"%";$("oConv").textContent=Math.round(conv*100)+"%";$("oVal").textContent=usd(val);$("oWage").textContent=usd(wage);
-    var wk=4.33;
-    var missedM=calls*miss*wk;
-    var lostM=(calls*miss+forms)*lost*wk;
-    var rev=lostM*conv*val;
-    var hours=(calls*miss+forms)*2*4/60*wk;
-    $("rMissed").textContent=Math.round(missedM);
-    $("rLostC").textContent=Math.round(lostM);
-    $("rRev").textContent=usd(rev);
-    $("rYear").textContent=usd(rev*12);
-    $("rHours").textContent=Math.round(hours);
-    $("rStaff").textContent=usd(hours*wage);
-    $("hRev").textContent=usd(rev);
-    $("dForms").textContent=usd(forms*lost*wk*conv*val);
-    $("dStaff").textContent=usd(hours*wage);
-    $("dCalls").textContent=usd(calls*miss*lost*wk*conv*val);
+  var DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  function isOpen(h,day,hr){var w=(h&&h[day])||[];for(var i=0;i<w.length;i++){if(hr>=w[i][0]&&hr<w[i][1])return true}return false}
+
+  /* Week chart */
+  var grid=$("weekGrid");
+  if(grid&&C.hours){DAYS.forEach(function(d){
+    var lab=document.createElement("span");lab.className="day";lab.textContent=d;grid.appendChild(lab);
+    var row=document.createElement("div");row.className="hours";
+    for(var h=0;h<24;h++){var c=document.createElement("i");c.className="h"+(isOpen(C.hours,d,h+0.5)?" open":"");row.appendChild(c)}
+    grid.appendChild(row);
+  })}
+
+  /* Chat */
+  if(C.chat&&$("msgs")){
+    var ch=C.chat,msgs=$("msgs"),chips=$("chips"),inp=$("chatIn");
+    var add=function(t,who,x){var m=document.createElement("div");m.className="msg "+who+(x?" "+x:"");m.textContent=t;msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight};
+    var setChips=function(l){chips.innerHTML="";l.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;b.onclick=function(){ask(t)};chips.appendChild(b)})};
+    var med=ch.medical?new RegExp(ch.medical,"i"):null;
+    var reply=function(q){
+      var t=q.toLowerCase();
+      if(med&&med.test(t)){add(ch.handoff,"bot","handoff");setChips(ch.chips_after||ch.chips);return}
+      if(/(book|appointment|consult|schedule)/.test(t)&&$("booking")){add(ch.book_reply,"bot");setTimeout(function(){$("booking").scrollIntoView({behavior:"smooth"})},700);setChips(ch.chips_after||ch.chips);return}
+      for(var i=0;i<ch.faqs.length;i++){var f=ch.faqs[i];for(var j=0;j<f.k.length;j++){if(t.indexOf(f.k[j])>-1){add(f.a,"bot");setChips(f.chips||ch.chips_after||ch.chips);return}}}
+      add(ch.fallback,"bot");setChips(ch.chips);
+    };
+    var ask=function(q){if(!q.trim())return;add(q,"me");inp.value="";setTimeout(function(){reply(q)},550)};
+    $("composer").addEventListener("submit",function(ev){ev.preventDefault();ask(inp.value)});
+    add(ch.greeting,"bot");setChips(ch.chips);
   }
-  ["cCalls","cMiss","cForms","cLost","cConv","cVal","cWage"].forEach(function(id){$(id).addEventListener("input",calc)});
+
+  /* Booking */
+  var daysEl=$("days");
+  if(daysEl){
+    var slotsEl=$("slots"),bookBtn=$("bookBtn"),chosenDay=null,chosenSlot=null,dates=[];
+    var SH=C.slot_hours||{Mon:[[10,18]],Tue:[[10,18]],Wed:[[10,18]],Thu:[[10,18]],Fri:[[10,18]],Sat:[[10,16]]};
+    var wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],mo=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    var d=new Date();d.setDate(d.getDate()+1);var guard=0;
+    while(dates.length<5&&guard<30){var k=wd[d.getDay()];if(SH[k]&&SH[k].length)dates.push(new Date(d));d.setDate(d.getDate()+1);guard++}
+    var check=function(){bookBtn.disabled=!(chosenDay!==null&&chosenSlot)};
+    var renderSlots=function(){
+      slotsEl.innerHTML="";var w=SH[wd[dates[chosenDay].getDay()]]||[],n=0;
+      w.forEach(function(win){for(var t=win[0];t<=win[1]-0.5;t+=0.5){n++;
+        var h=Math.floor(t),m=t%1?"30":"00",lbl=(h>12?h-12:h)+":"+m+(h<12?" am":" pm");
+        var b=document.createElement("button");b.type="button";b.className="slot";b.textContent=lbl;b.setAttribute("aria-pressed","false");
+        if((n*7+chosenDay*3)%5===0)b.disabled=true;
+        (function(btn,l){btn.onclick=function(){[].forEach.call(slotsEl.children,function(x){x.setAttribute("aria-pressed","false")});btn.setAttribute("aria-pressed","true");chosenSlot=l;check()}})(b,lbl);
+        slotsEl.appendChild(b)}});
+    };
+    dates.forEach(function(dt,i){
+      var b=document.createElement("button");b.type="button";b.className="dbtn";b.setAttribute("aria-pressed","false");
+      var s1=document.createElement("span");s1.textContent=wd[dt.getDay()];var bb=document.createElement("b");bb.textContent=dt.getDate();b.appendChild(s1);b.appendChild(bb);
+      b.onclick=function(){[].forEach.call(daysEl.children,function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");chosenDay=i;chosenSlot=null;renderSlots();check()};
+      daysEl.appendChild(b);
+    });
+    if(daysEl.children.length)daysEl.children[0].click();
+    bookBtn.onclick=function(){
+      var dt=dates[chosenDay],name=$("bName").value.trim(),loc=$("bLoc")?" at "+$("bLoc").value:"";
+      $("confirmText").textContent=(name?name+", your ":"Your ")+$("proc").value.toLowerCase()+" appointment is booked"+loc+" for "+wd[dt.getDay()]+" "+dt.getDate()+" "+mo[dt.getMonth()]+" at "+chosenSlot+".";
+      $("bookForm").style.display="none";$("confirm").style.display="block";
+    };
+    $("resetBook").onclick=function(){$("bookForm").style.display="block";$("confirm").style.display="none";chosenDay=null;chosenSlot=null;slotsEl.innerHTML="";[].forEach.call(daysEl.children,function(x){x.setAttribute("aria-pressed","false")});check()};
+  }
+
+  /* Missed call replay */
+  var sim=$("simCall");
+  if(sim){sim.onclick=function(){
+    var bs=["b1","b2","b3"].map($);bs.forEach(function(b){b.classList.remove("show")});sim.disabled=true;
+    setTimeout(function(){bs[0].classList.add("show")},800);setTimeout(function(){bs[1].classList.add("show")},1700);setTimeout(function(){bs[2].classList.add("show");sim.disabled=false},3300);
+  }}
+
+  /* Calculator */
+  var ids=["cCalls","cMiss","cForms","cLost","cConv","cVal","cWage"];
+  function calc(){
+    var g=function(id){return $(id)?+$(id).value:0};
+    var calls=g("cCalls"),miss=g("cMiss")/100,forms=g("cForms"),lost=g("cLost")/100,conv=g("cConv")/100,val=g("cVal"),wage=g("cWage");
+    $("oCalls").textContent=calls;$("oMiss").textContent=Math.round(miss*100)+"%";$("oForms").textContent=forms;$("oLost").textContent=Math.round(lost*100)+"%";$("oConv").textContent=Math.round(conv*100)+"%";$("oVal").textContent=usd(val);
+    if($("oWage"))$("oWage").textContent=usd(wage);
+    var wk=4.33,missedM=calls*miss*wk,lostM=(calls*miss+forms)*lost*wk,rev=lostM*conv*val,hours=(calls*miss+forms)*2*4/60*wk;
+    $("rMissed").textContent=Math.round(missedM);$("rLostC").textContent=Math.round(lostM);$("rRev").textContent=usd(rev);$("rYear").textContent=usd(rev*12);
+    if($("rHours"))$("rHours").textContent=Math.round(hours);
+    if($("rStaff"))$("rStaff").textContent=usd(hours*wage);
+    if($("hRev"))$("hRev").textContent=usd(rev);
+    C.demos.forEach(function(dm,i){var el=$("d"+(i+1));if(!el||!dm.cost)return;
+      var v=dm.cost==="forms"?forms*lost*wk*conv*val:dm.cost==="calls"?calls*miss*lost*wk*conv*val:rev;el.textContent=usd(v)});
+  }
+  ids.forEach(function(id){if($(id))$(id).addEventListener("input",calc)});
   calc();
-  var procs=[["Facelift",12000,19000],["Neck lift",7500,13000],["Rhinoplasty",7500,12500],["Brow (forehead) lift",4000,7500],["Lower eyelid surgery",3709,6500],["Upper eyelid surgery",3000,5500]];
-  var vr=$("vRows"),max=19000;
-  procs.forEach(function(p){
+
+  /* Value rows */
+  var vr=$("vRows");
+  if(vr&&C.values){C.values.forEach(function(p){
     var row=document.createElement("div");row.className="vrow";
     var n=document.createElement("b");n.textContent=p[0];
     var bar=document.createElement("div");bar.className="vbar";bar.setAttribute("aria-hidden","true");
-    var i=document.createElement("i");i.style.left=(p[1]/max*100)+"%";i.style.width=((p[2]-p[1])/max*100)+"%";bar.appendChild(i);
-    var a=document.createElement("span");a.className="amt";a.textContent=usd(p[1])+" to "+usd(p[2]);
+    var i=document.createElement("i");var lo=p[1],hi=p[2],mx=C.values_max;
+    if(lo===hi){i.style.left="0";i.style.width=(hi/mx*100)+"%"}else{i.style.left=(lo/mx*100)+"%";i.style.width=((hi-lo)/mx*100)+"%"}
+    bar.appendChild(i);
+    var a=document.createElement("span");a.className="amt";a.textContent=lo===hi?usd(lo)+(p[3]?" "+p[3]:""):usd(lo)+" to "+usd(hi);
     row.appendChild(n);row.appendChild(bar);row.appendChild(a);vr.appendChild(row);
-  });
+  })}
 })();
 </script>
-<script id="tour" type="application/json">{"intro": {"title": "Welcome, Buckhead Facial Plastic Surgery", "text": "This is a working concept we built for your practice. I\u2019ll walk you through it in under two minutes, or you can explore on your own and I\u2019ll explain each part as you reach it."}, "steps": [{"id": "hero", "label": "The gap", "title": "What we noticed", "text": "Your reviews and website are strong. The gap is timing: your front desk is open 36 of the 168 hours in a week. The figure under the chart estimates what that may cost each month."}, {"id": "figures", "label": "The numbers", "title": "Your numbers, not ours", "text": "These figures come from published research, with every source listed at the bottom. Move the sliders to match your real numbers and every dollar figure on the page updates."}, {"id": "d1", "label": "Chat assistant", "title": "An assistant that answers when the office is closed", "text": "This chat box is a working demo. Ask it a question the way a patient would at 10pm. It answers from your own treatments and hours, and passes anything medical to your team."}, {"id": "d2", "label": "Instant booking", "title": "\u201cBook Now\u201d that actually books", "text": "This shows booking that confirms straight away. Pick a treatment, a day and a time, then press the button to see what your patient would see."}, {"id": "d3", "label": "Missed call texts", "title": "Missed calls get a text within seconds", "text": "When nobody can answer the phone, the caller gets a text with a booking link within seconds. Press Replay to watch it happen."}, {"id": "offer", "label": "Next step", "title": "What happens next", "text": "We start small, with a fixed scope pilot that sits on top of your current website and can be switched off at any time. The next step is a 15 minute video walkthrough."}]}</script>
-<script>
-(function(){
+<script>(function(){
   var T=JSON.parse(document.getElementById("tour").textContent);
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var mobile=function(){return window.innerWidth<=860};
-  var secs=T.steps.map(function(s){return document.querySelector('[data-tour="'+s.id+'"]')});
-  var steps=T.steps.filter(function(s,i){return secs[i]});secs=secs.filter(Boolean);
+  var steps=[],els=[];
+  T.steps.forEach(function(s){var e=document.querySelector('[data-tour="'+s.id+'"]');if(e){steps.push(s);els.push(e)}});
   if(!steps.length)return;
-  secs.forEach(function(el){var m=document.createElement("i");m.className="wg-mark";m.setAttribute("aria-hidden","true");el.insertBefore(m,el.firstChild)});
 
-  function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html!=null)n.innerHTML=html;return n}
+  function el(tag,cls){var n=document.createElement(tag);if(cls)n.className=cls;return n}
   var rail=el("div","wg-rail"),fill=el("div","wg-rail-fill");rail.appendChild(fill);
   var dots=steps.map(function(s,i){var d=el("button","wg-dot");d.type="button";d.setAttribute("aria-label","Go to "+s.label);var sp=el("span");sp.textContent=s.label;d.appendChild(sp);d.onclick=function(){go(i,true)};rail.appendChild(d);return d});
-  var orb=el("button","wg-orb");orb.type="button";orb.setAttribute("aria-label","Open the page guide");
+  var orb=el("button","wg-orb");orb.type="button";orb.setAttribute("aria-label","Show the page guide");
   var card=el("div","wg-card hide");card.setAttribute("role","dialog");card.setAttribute("aria-label","Page guide");
-  card.innerHTML='<div class="wg-head"><span class="wg-step"></span><button class="wg-close" type="button" aria-label="Minimise guide">Hide</button></div><p class="wg-title"></p><p class="wg-text" aria-live="polite"></p><div class="wg-actions"></div><div class="wg-progress"><i></i></div>';
+  card.innerHTML='<div class="wg-head"><span class="wg-step"></span><button class="wg-close" type="button" aria-label="Minimise guide">Hide</button></div><p class="wg-title"></p><div class="wg-text" aria-live="polite"></div><div class="wg-actions"></div><div class="wg-progress"><i></i></div>';
   document.body.appendChild(rail);document.body.appendChild(card);document.body.appendChild(orb);
   var $s=card.querySelector(".wg-step"),$t=card.querySelector(".wg-title"),$x=card.querySelector(".wg-text"),$a=card.querySelector(".wg-actions"),$p=card.querySelector(".wg-progress i");
 
-  var lock=0,started=false,active=-1,open=false,minimised=false,touring=false,typer=null,hideTimer=null,hover=false;
-  card.addEventListener("mouseenter",function(){hover=true;clearTimeout(hideTimer)});
-  card.addEventListener("mouseleave",function(){hover=false;schedule()});
+  var active=-1,lock=0,typer=null,thinkT=null,triggers=[];
 
-  function button(label,fn,ghost){var b=el("button","wg-btn"+(ghost?" ghost":""));b.type="button";b.textContent=label;b.onclick=fn;$a.appendChild(b);return b}
-  function type(text,done){
-    clearInterval(typer);$x.innerHTML="";
-    if(reduce){$x.textContent=text;done&&done();return}
+  /* {#id} tokens are replaced with the live value of that element, so the guide reads out real numbers */
+  function fillTokens(t){return t.replace(/\{#([A-Za-z0-9_-]+)\}/g,function(m,id){var n=document.getElementById(id);return n?n.textContent.trim():""})}
+
+  function type(text){
+    clearInterval(typer);clearTimeout(thinkT);$x.innerHTML="";$x.scrollTop=0;
+    if(reduce){$x.textContent=text;return}
     $x.innerHTML='<span class="wg-think"><i></i><i></i><i></i></span>';
-    setTimeout(function(){
+    thinkT=setTimeout(function(){
       var i=0,span=el("span"),cur=el("span","cur");$x.innerHTML="";$x.appendChild(span);$x.appendChild(cur);
-      typer=setInterval(function(){i+=2;span.textContent=text.slice(0,i);if(i>=text.length){clearInterval(typer);cur.remove();done&&done()}},16);
-    },520);
+      typer=setInterval(function(){
+        i=Math.min(text.length,i+3);span.textContent=text.slice(0,i);$x.scrollTop=$x.scrollHeight;
+        if(i>=text.length){clearInterval(typer);cur.remove()}
+      },16);
+    },420);
   }
-  function show(){open=true;card.classList.remove("hide");orb.setAttribute("aria-expanded","true")}
-  function hide(){open=false;card.classList.add("hide");orb.setAttribute("aria-expanded","false");clearTimeout(hideTimer)}
-  function schedule(){clearTimeout(hideTimer);if(touring||hover||mobile())return;hideTimer=setTimeout(function(){if(!hover&&!touring)hide()},11000)}
+  function show(){card.classList.remove("hide");orb.setAttribute("aria-expanded","true")}
+  function hide(){card.classList.add("hide");orb.setAttribute("aria-expanded","false")}
+  function btn(label,fn,ghost){var b=el("button","wg-btn"+(ghost?" ghost":""));b.type="button";b.textContent=label;b.onclick=fn;$a.appendChild(b)}
 
   function render(i){
     var s=steps[i];
-    $s.textContent=(i+1)+" of "+steps.length+" · "+s.label;
+    $s.textContent="Step "+(i+1)+" of "+steps.length;
     $t.textContent=s.title;$a.innerHTML="";$p.style.width=((i+1)/steps.length*100)+"%";
-    type(s.text,schedule);
-    if(i>0)button("Back",function(){touring=true;go(i-1,true)},true);
-    if(i<steps.length-1)button(touring?"Next":"Take the tour",function(){touring=true;go(i+1,true)});
-    else button("Finish",function(){touring=false;hide()});
+    type(fillTokens(s.text));
+    if(i>0)btn("Back",function(){go(i-1,true)},true);
+    if(i<steps.length-1)btn("Next",function(){go(i+1,true)});
   }
   function intro(){
     $s.textContent="Your guide";$t.textContent=T.intro.title;$a.innerHTML="";$p.style.width="0";
-    type(T.intro.text);
-    button("Take the tour",function(){started=true;touring=true;go(0,true)});
-    button("I’ll explore",function(){started=true;hide()},true);
+    type(fillTokens(T.intro.text));
+    btn("Start the guided tour",function(){go(0,true)});
     show();
   }
   function go(i,scroll){
-    active=i;secs.forEach(function(s,k){s.classList.toggle("wg-on",k===i)});
+    active=i;
+    els.forEach(function(e,k){e.classList.toggle("wg-on",k===i)});
     dots.forEach(function(d,k){d.classList.toggle("on",k===i);d.classList.toggle("done",k<i)});
-    if(scroll){lock=Date.now()+1100;var y=secs[i].getBoundingClientRect().top+window.scrollY-60;window.scrollTo({top:y,behavior:reduce?"auto":"smooth"})}
-    if(scroll||(started&&!minimised)){minimised=false;render(i);show()}
+    if(scroll){lock=Date.now()+1100;window.scrollTo({top:Math.max(0,triggers[i]-window.innerHeight*0.45+2),behavior:reduce?"auto":"smooth"})}
+    render(i);show();
   }
 
-  orb.onclick=function(){started=true;if(open){hide();minimised=true}else{minimised=false;active<0?intro():(render(active),show())}};
-  card.querySelector(".wg-close").onclick=function(){hide();minimised=true;touring=false};
-  document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&open){hide();minimised=true;touring=false}});
+  orb.onclick=function(){if(!card.classList.contains("hide"))hide();else{active<0?intro():(render(active),show())}};
+  card.querySelector(".wg-close").onclick=hide;
+  document.addEventListener("keydown",function(ev){if(ev.key==="Escape")hide()});
 
-  /* Position rail dots, follow scroll */
+  /* Each step fires when the reading line (45% down the screen) passes its trigger point */
   var railTop=0,railH=1,target=0,cur=0;
   function layout(){
     var r=rail.getBoundingClientRect();railTop=r.top;railH=r.height;
     var max=document.documentElement.scrollHeight-window.innerHeight||1;
-    secs.forEach(function(s,k){var p=Math.min(1,Math.max(0,(s.getBoundingClientRect().top+window.scrollY-60)/max));dots[k].style.top=(p*100)+"%"});
+    triggers=els.map(function(e,k){var b=e.getBoundingClientRect();return b.top+window.scrollY+b.height*(steps[k].at||0)});
+    for(var j=1;j<triggers.length;j++)if(triggers[j]<triggers[j-1]+140)triggers[j]=triggers[j-1]+140;
+    triggers.forEach(function(t,k){var p=Math.min(1,Math.max(0,(t-window.innerHeight*0.45)/max));dots[k].style.top=(p*100)+"%"});
   }
   function onScroll(){
     var max=document.documentElement.scrollHeight-window.innerHeight||1,p=Math.min(1,window.scrollY/max);
     fill.style.height=(p*100)+"%";target=railTop+p*railH;
-    var mid=window.innerHeight*0.42,found=-1;
-    secs.forEach(function(s,k){var r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid)found=k});
-    if(found>-1&&found!==active&&Date.now()>lock){
-      if(touring&&Math.abs(found-active)>1)touring=false;
-      go(found,false);
-    }
+    if(Date.now()<lock)return;
+    var line=window.scrollY+window.innerHeight*0.45,found=-1;
+    for(var k=0;k<triggers.length;k++){if(triggers[k]<=line)found=k}
+    if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4)found=triggers.length-1;
+    if(found>-1&&found!==active)go(found,false);
   }
   function tick(){
-    cur+= (target-cur)*(reduce?1:0.14);if(Math.abs(target-cur)<0.5)cur=target;
+    cur+=(target-cur)*(reduce?1:0.14);if(Math.abs(target-cur)<0.5)cur=target;
     if(!mobile()){orb.style.top=Math.round(cur-18)+"px";card.style.top=Math.round(Math.max(12,Math.min(window.innerHeight-card.offsetHeight-12,cur-30)))+"px"}
     requestAnimationFrame(tick);
   }
   window.addEventListener("resize",function(){layout();onScroll()});
   window.addEventListener("scroll",onScroll,{passive:true});
-  setInterval(function(){if(lock&&Date.now()>lock){lock=0;onScroll()}},400);
   window.addEventListener("load",function(){layout();onScroll()});
-  layout();onScroll();cur=target;tick();
-  setTimeout(function(){if(!started&&!open)intro()},900);
+  setInterval(function(){if(lock&&Date.now()>lock){lock=0;onScroll()}},300);
+  setInterval(layout,2000);
+  layout();cur=target;tick();
+  setTimeout(function(){layout();if(active<0)intro();onScroll()},800);
 })();
-</script>
-</body>
-</html>
+</script></body></html>

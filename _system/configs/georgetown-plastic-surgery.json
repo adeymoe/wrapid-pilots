@@ -367,6 +367,12 @@
     ]
   },
   "tour": {
-    "hero": "Your office is open 40 of the 168 hours in a week, and there’s no way to book a consultation without a callback. The chart shows when patients can reach you, and the figure under it is what that gap may cost each month."
+    "headline": "Your office is open 40 of the 168 hours in a week, and there’s no way to book a consultation without a callback. The chart shows when patients can reach you, and the figure under it is what that gap may cost each month."
+  },
+  "words": {
+    "client": "patient",
+    "business": "practice",
+    "rivals": "practices",
+    "value": "procedure"
   }
 }

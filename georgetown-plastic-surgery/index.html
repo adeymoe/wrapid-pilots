@@ -266,10 +266,12 @@ sup a{text-decoration:none;font-size:11px}
 .wg-progress{height:3px;border-radius:3px;background:rgba(24,35,47,.08);margin-top:12px;overflow:hidden}
 .wg-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8E5E6E,#6F8C80);transition:width .5s}
 
-/* Section spotlight */
-[data-tour]{position:relative}
-.wg-mark{position:absolute;left:max(8px,calc(50% - 600px));top:0;width:4px;height:0;border-radius:4px;background:linear-gradient(180deg,#8E5E6E,#6F8C80);box-shadow:0 0 18px rgba(142,94,110,.6);transition:height .9s cubic-bezier(.22,1,.36,1);pointer-events:none}
-[data-tour].wg-on>.wg-mark{height:100%}
+/* Element spotlight */
+[data-tour]{transition:box-shadow .5s,outline-color .5s;outline:2px solid transparent;outline-offset:10px;border-radius:14px}
+[data-tour].wg-on{outline-color:rgba(142,94,110,.55);box-shadow:0 0 0 10px rgba(142,94,110,.06);animation:wg-glow 2.4s ease-in-out infinite}
+@keyframes wg-glow{50%{outline-color:rgba(111,140,128,.6)}}
+.wg-text{max-height:min(42vh,320px);overflow-y:auto;scrollbar-width:thin}
+.wg-card{max-height:calc(100vh - 24px);display:flex;flex-direction:column}
 
 @media (max-width:860px){
   .wg-rail{display:none}
@@ -277,42 +279,43 @@ sup a{text-decoration:none;font-size:11px}
   .wg-card{right:12px;left:12px;width:auto;max-width:none;top:auto!important;bottom:72px;transform-origin:bottom right}
   .wg-card.hide{transform:translateY(20px) scale(.96)}
   .wg-card::after{right:24px;top:auto;bottom:-7px;transform:rotate(135deg)}
-  .wg-mark{left:4px}
+  .wg-text{max-height:34vh}
+  [data-tour].wg-on{outline-offset:4px}
 }
 @media (prefers-reduced-motion:reduce){
-  .wg-orb,.wg-card,.wg-mark,.wg-rail-fill{transition:none!important}
+  .wg-orb,.wg-card,.wg-rail-fill,[data-tour]{transition:none!important;animation:none!important}
   .wg-orb::before,.wg-orb::after,.wg-think i,.wg-text .cur{animation:none!important}
 }
-@media print{.wg-rail,.wg-orb,.wg-card,.wg-mark{display:none}}
+@media print{.wg-rail,.wg-orb,.wg-card{display:none}}
 </style>
 </head>
 <body>
 <div class="notice" role="note"><strong>Concept preview</strong> prepared by Wrapid Solutions for Georgetown Plastic Surgery. This is not your live site and nothing here sends data anywhere.</div>
-<header class="hero" data-tour="hero"><div class="wrap">
+<header class="hero"><div class="wrap">
 <p class="practice"><b>Georgetown Plastic Surgery</b>, 3201 S Austin Ave, Georgetown, TX</p>
-<h1>Patients research surgeons at night. Your consultations wait for Monday.</h1>
+<h1 data-tour="headline">Patients research surgeons at night. Your consultations wait for Monday.</h1>
 <p class="lede">Dr. Staebel’s credentials and twenty years of solo practice are a strong story. The gap is what happens after someone decides to book: a request form, a callback during office hours, and no answers in between. Below is a refreshed homepage and three additions, built with your own procedures and hours.</p>
 
-<div class="week" aria-label="Weekly opening hours chart">
+<div class="week" data-tour="week" aria-label="Weekly opening hours chart">
 <p class="week-stat">Your front desk is open <em>40</em> of the 168 hours in a week.</p>
 <div class="week-grid" id="weekGrid"></div>
 <div class="week-grid" aria-hidden="true"><span></span><div class="axis"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span></div></div>
 <div class="week-key"><span class="k-open">Open: Mon to Thu 8 to 5, Fri 8 to 12</span><span>Closed: 128 hours, including every evening and weekend</span></div>
-<p class="money"><b id="hRev"></b><span>a month in procedures that could be going to other practices, using conservative industry figures. <a href="#h-figures">See how it’s worked out</a>, or enter your own numbers.</span></p>
+<p class="money" data-tour="money"><b id="hRev"></b><span>a month in procedures that could be going to other practices, using conservative industry figures. <a href="#h-figures">See how it’s worked out</a>, or enter your own numbers.</span></p>
 </div>
 </div></header>
 <main>
 
-<section class="figures" data-tour="figures" aria-labelledby="h-figures"><div class="wrap">
+<section class="figures" aria-labelledby="h-figures"><div class="wrap">
 <h2 id="h-figures">What the closed hours are likely costing</h2>
 <p class="intro">These figures come from published research, not from your business. The calculator starts from conservative assumptions, so replace them with your own numbers to see your real picture.</p>
-<div class="facts">
+<div class="facts" data-tour="facts">
 <div class="fact"><p class="num">48%</p><p>of online medical appointments are booked between 5pm and 9am, when most offices are closed.</p><p class="src">Zocdoc booking data<sup><a href="#s-zocdoc">1</a></sup></p></div>
 <div class="fact"><p class="num">25 to 30%</p><p>of calls to healthcare offices are estimated to go unanswered, even during business hours.</p><p class="src">Medical Economics, 2026<sup><a href="#s-medecon">2</a></sup></p></div>
 <div class="fact"><p class="num">28 hrs</p><p>was the typical practice’s reply time to an emailed enquiry. Only 6% of aesthetic practices replied within 5 minutes.</p><p class="src">RealSelf data, Modern Aesthetics, 2017<sup><a href="#s-realself">3</a></sup></p></div>
 <div class="fact"><p class="num">7&times;</p><p>more likely to qualify a lead when contacted within an hour, compared with waiting one more hour.</p><p class="src">Harvard Business Review research<sup><a href="#s-hbr">4</a></sup></p></div>
 </div>
-<div class="calc" aria-labelledby="h-calc"><div class="calc-in"><h3 id="h-calc">Your numbers</h3><p class="sub">Move the sliders to match your business. Nothing is saved or sent.</p>
+<div class="calc" aria-labelledby="h-calc"><div class="calc-in" data-tour="calc-in"><h3 id="h-calc">Your numbers</h3><p class="sub">Move the sliders to match your business. Nothing is saved or sent.</p>
 <div class="field"><label for="cCalls">New patient calls per week <output id="oCalls"></output></label><input type="range" id="cCalls" min="0" max="150" step="1" value="30"></div>
 <div class="field"><label for="cMiss">Calls that go unanswered <output id="oMiss"></output></label><input type="range" id="cMiss" min="0" max="100" step="1" value="20"><small>Includes lunch, Friday afternoons and weekends.</small></div>
 <div class="field"><label for="cForms">“Request a Consultation” forms per week <output id="oForms"></output></label><input type="range" id="cForms" min="0" max="80" step="1" value="10"></div>
@@ -320,7 +323,7 @@ sup a{text-decoration:none;font-size:11px}
 <div class="field"><label for="cConv">Consultations that go ahead with treatment <output id="oConv"></output></label><input type="range" id="cConv" min="5" max="100" step="5" value="30"></div>
 <div class="field"><label for="cVal">Average treatment value <output id="oVal"></output></label><input type="range" id="cVal" min="300" max="15000" step="100" value="2500"><small>A blend of medspa treatments and surgery. See procedure fees below.</small></div>
 <div class="field"><label for="cWage">Front desk cost per hour <output id="oWage"></output></label><input type="range" id="cWage" min="15" max="40" step="1" value="22"><small>US median for medical secretaries and administrative assistants is about $22 an hour.<sup><a href="#s-onet">6</a></sup></small></div>
-</div><div class="calc-out" aria-live="polite"><h3>What slips away each month</h3><div class="out-grid">
+</div><div class="calc-out" data-tour="calc-out" aria-live="polite"><h3>What slips away each month</h3><div class="out-grid">
 <div class="out"><b class="big" id="rMissed"></b><span>new patient calls unanswered</span></div>
 <div class="out"><b class="big" id="rLostC"></b><span>potential patients lost to slow or no response</span></div>
 <div class="out"><b class="big hl" id="rRev"></b><span>procedure revenue at risk per month</span></div>
@@ -328,29 +331,29 @@ sup a{text-decoration:none;font-size:11px}
 <div class="out"><b class="big" id="rHours"></b><span>staff hours a month spent on callbacks</span></div>
 <div class="out"><b class="big" id="rStaff"></b><span>in staff time a month spent on callbacks</span></div>
 </div><p class="calc-note">How this is worked out: missed calls plus consultation requests, multiplied by the share that go elsewhere, then by your consultation conversion and average treatment value. Callback time assumes two attempts of 4 minutes each, within the 3 to 5 minutes per call that industry guides report.<sup><a href="#s-solutionreach">7</a></sup> This is an estimate to start a conversation, not a forecast.</p></div></div>
-<div class="values"><h3>What one recovered consultation can be worth</h3><p class="sub">National average surgeon fees for procedures you offer, as reported by the American Society of Plastic Surgeons for 2024. These are surgeon fees only.<sup><a href="#s-asps24">8</a></sup></p><div id="vRows"></div></div>
+<div class="values" data-tour="values"><h3>What one recovered consultation can be worth</h3><p class="sub">National average surgeon fees for procedures you offer, as reported by the American Society of Plastic Surgeons for 2024. These are surgeon fees only.<sup><a href="#s-asps24">8</a></sup></p><div id="vRows"></div></div>
 </div></section>
 
-<section class="demo" data-tour="d1" aria-labelledby="h-d1"><div class="wrap demo-grid"><div><p class="step">1</p><h2 id="h-d1">A homepage that leads with Dr. Staebel and a clear next step</h2><p>The same practice, procedures and contact details, arranged so a visitor on a phone knows who you are, what you do and how to book within a few seconds. Calling and booking work from every screen.</p>
-<ul class="fixes"><li><b>The footer still reads 2024</b>, which can make a site look unattended.</li><li><b>The services slider shows unfilled template text</b> (“0{{total_slide_count}}”).</li><li><b>There is no Book button.</b> The main action is a request form.</li><li><b>Small typos</b> such as “Semiglutide” and “Dr Steabel” in a review.</li></ul>
-<div class="now"><b>Today:</b> visitors find good information but no clear way to book, and a few small details that make the site look older than the practice is.</div></div>
-<div class="browser" aria-label="Homepage concept"><div class="browser-bar"><i></i><i></i><i></i><span>georgetownplasticsurgery.com</span></div>
+<section class="demo" aria-labelledby="h-d1"><div class="wrap demo-grid"><div data-tour="d1"><p class="step">1</p><h2 id="h-d1">A homepage that leads with Dr. Staebel and a clear next step</h2><p>The same practice, procedures and contact details, arranged so a visitor on a phone knows who you are, what you do and how to book within a few seconds. Calling and booking work from every screen.</p>
+<ul class="fixes" data-tour="d1-fixes"><li><b>The footer still reads 2024</b>, which can make a site look unattended.</li><li><b>The services slider shows unfilled template text</b> (“0{{total_slide_count}}”).</li><li><b>There is no Book button.</b> The main action is a request form.</li><li><b>Small typos</b> such as “Semiglutide” and “Dr Steabel” in a review.</li></ul>
+<div class="now" data-tour="d1-today"><b>Today:</b> visitors find good information but no clear way to book, and a few small details that make the site look older than the practice is.</div></div>
+<div class="browser" data-tour="d1-widget" aria-label="Homepage concept"><div class="browser-bar"><i></i><i></i><i></i><span>georgetownplasticsurgery.com</span></div>
 <div class="rd" style="--rd-accent:#2F5D62;--rd-bg:#F7F8F6"><div class="rd-nav"><span class="rd-logo">Georgetown Plastic Surgery</span><span class="rd-actions"><a class="rd-btn" href="tel:+15126861650">Call</a><a class="rd-btn solid" href="#booking" target="_blank" rel="noopener">Book a consultation</a></span></div>
 <div class="rd-hero"><h3>Natural, confident results in Georgetown since 2006.</h3><p>Board certified plastic surgeon Dr. Staebel offers facial, breast and body surgery, plus medspa treatments, for patients across Georgetown, Round Rock, Austin and Temple. Se habla español.</p><a class="rd-btn solid" href="#booking" target="_blank" rel="noopener">Book a consultation</a> <a class="rd-btn" href="tel:+15126861650">(512) 686-1650</a><p class="rd-trust">Board certified by the American Board of Plastic Surgery. Member of ASPS and the Texas Society of Plastic Surgeons.</p></div>
 <div class="rd-services"><div><b>Face and neck</b><span>Facelift, neck lift, brow lift, eyelid lifts</span></div><div><b>Breast</b><span>Augmentation, lift, reduction, revision</span></div><div><b>Body</b><span>Tummy tuck, liposuction, mommy makeover</span></div><div><b>MedSpa</b><span>Wrinkle relaxers, fillers, Morpheus8, BBL HERO</span></div><div><b>Skin</b><span>Laser resurfacing, peels, microneedling</span></div><div><b>Wellness</b><span>Weight loss injections, hormone therapy</span></div></div>
 <div class="rd-info"><div><b>Hours</b>Mon to Thu 8am to 5pm, Fri 8am to 12pm</div><div><b>Visit</b>3201 S Austin Ave Ste 305, Georgetown, TX 78626</div><div><b>Call</b><a href="tel:+15126861650">(512) 686-1650</a></div></div></div></div>
 </div></section>
 
-<section class="demo" data-tour="d2" aria-labelledby="h-d2"><div class="wrap demo-grid"><div><p class="step">2</p><h2 id="h-d2">An assistant that answers when the office is closed, in English or Spanish</h2><p>It knows your procedures, hours and location, and guides people toward a consultation. Anything medical goes to your team, never answered by the assistant.</p><p>Try asking about a facelift, a tummy tuck, Spanish, or weekend hours.</p>
-<div class="now"><b>Today:</b> there is no chat on the site, so an evening visitor’s only option is a form or a call the next morning.<span class="cost">Nearly half of online medical bookings happen between 5pm and 9am.<sup><a href="#s-zocdoc">1</a></sup></span></div></div>
-<div class="phone" aria-label="Chat assistant demo"><div class="phone-head"><div class="avatar" aria-hidden="true">G</div><div><b>Georgetown Plastic Surgery concierge</b><small>Replies instantly, day or night</small></div></div>
+<section class="demo" aria-labelledby="h-d2"><div class="wrap demo-grid"><div data-tour="d2"><p class="step">2</p><h2 id="h-d2">An assistant that answers when the office is closed, in English or Spanish</h2><p>It knows your procedures, hours and location, and guides people toward a consultation. Anything medical goes to your team, never answered by the assistant.</p><p>Try asking about a facelift, a tummy tuck, Spanish, or weekend hours.</p>
+<div class="now" data-tour="d2-today"><b>Today:</b> there is no chat on the site, so an evening visitor’s only option is a form or a call the next morning.<span class="cost">Nearly half of online medical bookings happen between 5pm and 9am.<sup><a href="#s-zocdoc">1</a></sup></span></div></div>
+<div class="phone" data-tour="d2-widget" aria-label="Chat assistant demo"><div class="phone-head"><div class="avatar" aria-hidden="true">G</div><div><b>Georgetown Plastic Surgery concierge</b><small>Replies instantly, day or night</small></div></div>
 <div class="msgs" id="msgs" aria-live="polite"></div><div class="chips" id="chips"></div>
 <form class="composer" id="composer"><label for="chatIn" style="position:absolute;left:-9999px">Type a question</label><input id="chatIn" autocomplete="off" placeholder="Ask a question or book"><button class="btn" type="submit">Send</button></form></div>
 </div></section>
 
-<section class="demo" data-tour="d3" aria-labelledby="h-d3"><div class="wrap demo-grid"><div><p class="step">3</p><h2 id="h-d3">A consultation booked in under a minute</h2><p>Visitors pick a real consultation slot from your calendar instead of filling in a request and waiting for a callback. Confirmation and a reminder go out automatically.</p>
-<div class="now"><b>Today:</b> “Request A Consultation” is a form with a preferred date, so your team has to call back to confirm every one.<span class="cost"><b id="d3"></b> a month estimated lost from consultation requests that go cold.</span></div></div>
-<div class="booker" id="booking" aria-label="Booking demo"><div id="bookForm"><label for="proc">Consultation for</label><select id="proc"><option>Facelift</option><option>Neck lift</option><option>Eyelid lift</option><option>Brow lift</option><option>Breast augmentation</option><option>Breast lift</option><option>Tummy tuck</option><option>Liposuction</option><option>Mommy makeover</option><option>Wrinkle relaxers</option><option>Fillers</option><option>Morpheus8</option><option>Weight loss injections</option><option>Not sure yet</option></select>
+<section class="demo" aria-labelledby="h-d3"><div class="wrap demo-grid"><div data-tour="d3"><p class="step">3</p><h2 id="h-d3">A consultation booked in under a minute</h2><p>Visitors pick a real consultation slot from your calendar instead of filling in a request and waiting for a callback. Confirmation and a reminder go out automatically.</p>
+<div class="now" data-tour="d3-today"><b>Today:</b> “Request A Consultation” is a form with a preferred date, so your team has to call back to confirm every one.<span class="cost"><b id="d3"></b> a month estimated lost from consultation requests that go cold.</span></div></div>
+<div class="booker" id="booking" data-tour="d3-widget" aria-label="Booking demo"><div id="bookForm"><label for="proc">Consultation for</label><select id="proc"><option>Facelift</option><option>Neck lift</option><option>Eyelid lift</option><option>Brow lift</option><option>Breast augmentation</option><option>Breast lift</option><option>Tummy tuck</option><option>Liposuction</option><option>Mommy makeover</option><option>Wrinkle relaxers</option><option>Fillers</option><option>Morpheus8</option><option>Weight loss injections</option><option>Not sure yet</option></select>
 <label id="dayLabel">Choose a day</label><div class="days" id="days" role="group" aria-labelledby="dayLabel"></div>
 <label id="slotLabel">Choose a time</label><div class="slots" id="slots" role="group" aria-labelledby="slotLabel"></div>
 <div class="row2"><div><label for="bName">Name</label><input id="bName" placeholder="Your name"></div><div><label for="bPhone">Mobile</label><input id="bPhone" placeholder="(512) 555 0123"></div></div>
@@ -358,10 +361,10 @@ sup a{text-decoration:none;font-size:11px}
 <div class="confirm" id="confirm" aria-live="polite"><h3>Consultation booked</h3><p id="confirmText"></p><ol><li>A text confirmation goes out straight away.</li><li>The booking appears in your calendar.</li><li>A reminder text is sent 24 hours before.</li></ol><p style="margin-top:14px"><button class="btn" id="resetBook" type="button">Book another</button></p></div></div>
 </div></section>
 
-<section class="demo" data-tour="d4" aria-labelledby="h-d4"><div class="wrap demo-grid"><div><p class="step">4</p><h2 id="h-d4">Missed calls get a text within seconds</h2><p>When a call goes unanswered, at lunch, on a Friday afternoon or at the weekend, the caller gets a friendly text with a booking link, in English or Spanish.</p>
+<section class="demo" aria-labelledby="h-d4"><div class="wrap demo-grid"><div data-tour="d4"><p class="step">4</p><h2 id="h-d4">Missed calls get a text within seconds</h2><p>When a call goes unanswered, at lunch, on a Friday afternoon or at the weekend, the caller gets a friendly text with a booking link, in English or Spanish.</p>
 <ol class="timeline"><li><b>0 seconds</b>Call goes unanswered</li><li><b>30 seconds</b>Caller receives a text with a booking link</li><li><b>Next morning</b>Anyone who hasn’t booked appears on the call-back list</li><li><b>Day 3</b>A gentle follow-up text if they still haven’t booked</li></ol>
-<div class="now"><b>Today:</b> unanswered callers reach voicemail, and new patients rarely call back.<span class="cost"><b id="d4"></b> a month estimated lost from missed calls.</span></div></div>
-<div class="sms" aria-label="Missed call text back demo"><p class="sms-top">Friday, 2:15 pm</p><div class="call"><span><b>Georgetown Plastic Surgery</b><br>(512) 686-1650</span><span class="missed">Missed call</span></div>
+<div class="now" data-tour="d4-today"><b>Today:</b> unanswered callers reach voicemail, and new patients rarely call back.<span class="cost"><b id="d4"></b> a month estimated lost from missed calls.</span></div></div>
+<div class="sms" data-tour="d4-widget" aria-label="Missed call text back demo"><p class="sms-top">Friday, 2:15 pm</p><div class="call"><span><b>Georgetown Plastic Surgery</b><br>(512) 686-1650</span><span class="missed">Missed call</span></div>
 <div class="bubble show" id="b1">Hi, this is Georgetown Plastic Surgery. Sorry we missed your call. You can book a consultation any time here: georgetownplasticsurgery.com/book</div><div class="bubble show" id="b2">Or reply with what you’re interested in and our team will get back to you first thing Monday. Hablamos español.</div><div class="bubble reply show" id="b3">Hi! Interested in a tummy tuck consult</div>
 <div class="sms-actions"><button class="btn alt" id="simCall" type="button">Replay the missed call</button></div></div>
 </div></section>
@@ -370,7 +373,7 @@ sup a{text-decoration:none;font-size:11px}
 </main>
 <footer><div class="wrap">Concept preview by Wrapid Solutions. Business details are taken from georgetownplasticsurgery.com. Booking slots, messages and calculator defaults are examples only.<ol><li id="s-zocdoc"><a href="https://www.zocdoc.com/business/?p=2965">Zocdoc, patient booking data (after-hours bookings, 5pm to 9am)</a></li><li id="s-medecon"><a href="https://www.medicaleconomics.com/view/the-calls-your-practice-isn-t-answering-with-amol-nirgudkar-of-patient-prism">Medical Economics, “The calls your practice isn’t answering”, October 2026 (estimate by Patient Prism)</a></li><li id="s-realself"><a href="https://modernaesthetics.com/articles/2017-may-june/meeting-the-insane-unrealistic-beautiful-expectations-of-the-uberized-consumer">Modern Aesthetics, May/June 2017, citing RealSelf data</a></li><li id="s-hbr"><a href="https://www.retellai.com/blog/speed-to-lead">Summary of Harvard Business Review lead response research</a></li><li id="s-aafp"><a href="https://www.aafp.org/fpm/2005/0500/p49">Family Practice Management (AAFP), on new patient callers</a></li><li id="s-onet"><a href="https://www.onetonline.org/link/localwages/43-6013.00">O*NET, national wages for medical secretaries and administrative assistants</a></li><li id="s-solutionreach"><a href="https://www.solutionreach.com/guide/resources-missed-calls-cost-guide">Solutionreach, missed calls cost guide (staff time per call)</a></li><li id="s-asps24"><a href="https://www.plasticsurgery.org/documents/news/statistics/2024/cosmetic-procedures-average-cost-2024.pdf">ASPS 2024 Procedural Statistics, average surgeon/physician fees</a></li></ol></div></footer>
 <script id="cfg" type="application/json">{"hours": {"Mon": [[8, 17]], "Tue": [[8, 17]], "Wed": [[8, 17]], "Thu": [[8, 17]], "Fri": [[8, 12]]}, "slot_hours": {"Mon": [[8, 17]], "Tue": [[8, 17]], "Wed": [[8, 17]], "Thu": [[8, 17]], "Fri": [[8, 12]]}, "calc": {}, "values": [["Facelift", 12000, 19000], ["Neck lift", 7500, 13000], ["Breast augmentation", 4575, 8000], ["Brow (forehead) lift", 4000, 7500], ["Upper eyelid surgery", 3000, 5500]], "values_max": 19000, "demos": [{"type": "redesign", "cost": null}, {"type": "assistant", "cost": null}, {"type": "booking", "cost": "forms"}, {"type": "missed", "cost": "calls"}], "chat": {"greeting": "Good evening. I\u2019m the Georgetown Plastic Surgery concierge. The office is closed right now, but I can answer questions or book your consultation. Hablamos espa\u00f1ol.", "chips": ["Ask about a facelift", "Ask about a tummy tuck", "\u00bfHablan espa\u00f1ol?", "Are you open weekends?"], "chips_after": ["Book a consultation", "Opening hours", "Where are you?"], "medical": "pain|swell|bleed|infect|recover|side effect|safe|pregnan|medication|allerg|complication|scar|bruis|numb|fever|after my surgery", "handoff": "That\u2019s a question for the clinical team, so I won\u2019t guess. I\u2019ve flagged it for them. If it\u2019s urgent, please call (512) 686-1650, or 911 in an emergency.", "book_reply": "Great. You can choose a consultation time below, and you\u2019ll get a text confirmation straight away.", "fallback": "I can help with procedures, opening hours, location and booking a consultation. For anything else, I\u2019ll pass your question to the team for a reply on the next working day.", "faqs": [{"k": ["espa\u00f1ol", "espanol", "spanish"], "a": "S\u00ed, hablamos espa\u00f1ol. Puede reservar su consulta aqu\u00ed mismo, o llamar al (512) 686-1650 en horario de oficina."}, {"k": ["hour", "open", "weekend", "saturday", "sunday", "friday", "close"], "a": "The office is open Monday to Thursday 8am to 5pm and Friday 8am to 12pm, and closed at weekends. You can book a consultation here any time."}, {"k": ["where", "address", "locat", "park", "direction"], "a": "The practice is at 3201 S Austin Ave, Suite 305, Georgetown, TX 78626, and sees patients from Georgetown, Round Rock, Austin and Temple."}, {"k": ["price", "cost", "how much", "financ"], "a": "Pricing depends on your goals and treatment plan, so it\u2019s confirmed at your consultation. The practice also has financing options the team can go through with you."}, {"k": ["doctor", "surgeon", "staebel", "who", "certif"], "a": "Dr. Staebel is board certified by the American Board of Plastic Surgery, a member of ASPS, and has run the practice since 2006 after a six year plastic surgery residency."}, {"k": ["facelift", "face lift", "neck", "brow", "eyelid", "eye"], "a": "Dr. Staebel performs facelift, neck lift, brow lift and eyelid lift surgery. A consultation is the best first step to talk through your goals."}, {"k": ["tummy", "lipo", "mommy", "body", "bbl", "butt", "arm lift", "thigh"], "a": "Body procedures include tummy tuck, liposuction, mommy makeover, Brazilian butt lift, arm and thigh lifts. A consultation will cover which option suits you."}, {"k": ["breast", "augment", "implant", "reduction"], "a": "Breast procedures include augmentation, lift, reduction and revision, as well as male breast reduction."}, {"k": ["botox", "wrinkle", "filler", "morpheus", "bbl hero", "laser", "peel", "microneedl", "medspa", "med spa"], "a": "The MedSpa offers wrinkle relaxers, fillers, Morpheus8, BBL HERO, Halo laser, laser hair removal, SkinPen microneedling, Diamond Glow and peels."}, {"k": ["weight", "semaglutide", "tirzepatide", "hormone"], "a": "Wellness options include semaglutide and tirzepatide weight loss injections and EvexiPEL hormone therapy. The team will check what suits you at a consultation."}]}}</script>
-<script id="tour" type="application/json">{"intro": {"title": "Welcome, Georgetown Plastic Surgery", "text": "This is a working concept we built for your business. I\u2019ll walk you through it in under two minutes, or you can explore on your own and I\u2019ll explain each part as you reach it."}, "steps": [{"id": "hero", "label": "The gap", "title": "What we noticed", "text": "Your office is open 40 of the 168 hours in a week, and there\u2019s no way to book a consultation without a callback. The chart shows when patients can reach you, and the figure under it is what that gap may cost each month."}, {"id": "figures", "label": "The numbers", "title": "Your numbers, not ours", "text": "These figures come from published research, with every source listed at the bottom. Move the sliders to match your real numbers and every dollar figure on the page updates."}, {"id": "d1", "label": "New homepage", "title": "A homepage that leads with Dr. Staebel and a clear next step", "text": "Here is a preview of a refreshed homepage. On the left are the specific issues we found on your current site. On the right is how it could look, with buttons that work. Try Call or Book on your phone."}, {"id": "d2", "label": "Chat assistant", "title": "An assistant that answers when the office is closed, in English or Spanish", "text": "This chat box is a working demo. Ask it a question the way a client would at 10pm. It answers from your own services and hours, and passes anything medical or unusual to your team."}, {"id": "d3", "label": "Instant booking", "title": "A consultation booked in under a minute", "text": "This shows booking that confirms straight away. Pick a service, a day and a time, then press the button to see what your client would see."}, {"id": "d4", "label": "Missed call texts", "title": "Missed calls get a text within seconds", "text": "When nobody can answer the phone, the caller gets a text with a booking link within seconds. Press Replay to watch it happen."}, {"id": "offer", "label": "Next step", "title": "What happens next", "text": "We start small, with a fixed scope pilot that sits on top of what you already have and can be switched off at any time. The next step is a 15 minute video walkthrough."}]}</script>
+<script id="tour" type="application/json">{"intro": {"title": "Welcome, Georgetown Plastic Surgery", "text": "This is a working concept we built for Georgetown Plastic Surgery. As you scroll, I\u2019ll explain each part of the page in plain language, including what the numbers mean. You can also press Next to move through it step by step."}, "steps": [{"id": "headline", "label": "What we found", "title": "What we found", "text": "Your office is open 40 of the 168 hours in a week, and there\u2019s no way to book a consultation without a callback. The chart shows when patients can reach you, and the figure under it is what that gap may cost each month.", "at": 0}, {"id": "week", "label": "Your week", "title": "Your week at a glance", "text": "This chart is a calendar of one full week. Each row is a day, with Monday at the top, and each small block is one hour, from midnight on the left to midnight on the right. Green blocks are the hours your front desk is open. Grey blocks are the hours you are closed. You are open 40 of the 168 hours in a week, so for most of the week nobody is there to answer a new patient.", "at": 0.15}, {"id": "money", "label": "Monthly cost", "title": "What this may be costing", "text": "This is our estimate of how much procedure revenue may be going to other practices each month because of these gaps: about {#hRev}. It is an estimate, not a fact about your practice. Further down the page you can change the numbers it is based on, and this figure updates straight away.", "at": 0}, {"id": "facts", "label": "The research", "title": "Why this matters", "text": "These figures come from published industry research, and every source is listed at the bottom of the page. 48% means almost half of people who book a medical appointment online do it in the evening or overnight, between 5pm and 9am. 25 to 30% means roughly one in four calls to healthcare offices is never answered, even during opening hours. 28 hours is how long a typical practice took to reply to an online enquiry, while only 6 in every 100 replied within five minutes. 7 times means a business that replies within the hour is far more likely to win that customer than one that waits even an hour longer. In short, people want quick answers and easy booking, often outside office hours.", "at": 0}, {"id": "calc-in", "label": "Your numbers", "title": "The numbers behind the estimate", "text": "These sliders are the assumptions the estimate is built on. Each one is a simple question about your practice, for example: new patient calls per week. We started with cautious numbers. If you know your real figures, drag the sliders to match, and every dollar figure on this page updates instantly.", "at": 0}, {"id": "calc-out", "label": "The result", "title": "What the estimate means", "text": "With the numbers as they are set now: about {#rMissed} new patient calls unanswered each month, and about {#rLostC} potential patients lost to slow or no response. At your average procedure value, that is roughly {#rRev} a month, or {#rYear} over a year. Your team also spends about {#rHours} hours a month calling people back, which costs around {#rStaff} in staff time.", "at": 0.1}, {"id": "values", "label": "Value of one patient", "title": "What one patient can be worth", "text": "This list shows what services you offer typically cost, so you can see what a single patient is worth to your practice. Winning back even one or two patients a month makes a real difference to your revenue.", "at": 0}, {"id": "d1", "label": "Website", "title": "A homepage that leads with Dr. Staebel and a clear next step", "text": "This part is about your website itself: a refreshed homepage that keeps your story and services, but makes it obvious how to call or book from any phone.", "at": 0}, {"id": "d1-fixes", "label": "Issues found", "title": "What we found on your current site", "text": "These are the specific issues we found on your current website. Each one is small, but together they can make visitors give up, or make the site look older than your business really is. All of them are quick to fix.", "at": 0}, {"id": "d1-today", "label": "Today", "title": "What happens today", "text": "This box describes what happens today: visitors find good information but no clear way to book, and a few small details that make the site look older than the practice is.", "at": 0}, {"id": "d1-widget", "label": "Homepage preview", "title": "Preview of your new homepage", "text": "This is a preview of how your homepage could look. The Call and Book buttons work, so try them on your phone. Everything uses your own name, services, hours and contact details.", "at": 0.45}, {"id": "d2", "label": "Chat assistant", "title": "An assistant that answers when the office is closed, in English or Spanish", "text": "This is a chat assistant that sits in the corner of your website. It answers common questions instantly, day or night, using your own services, hours and location, and helps people book. It never gives medical advice: those questions go straight to your team.", "at": 0}, {"id": "d2-today", "label": "Today", "title": "What happens today", "text": "This box describes what happens today: there is no chat on the site, so an evening visitor\u2019s only option is a form or a call the next morning.", "at": 0}, {"id": "d2-widget", "label": "Try the chat", "title": "Try it yourself", "text": "This is a working demo. Type a question, or tap one of the suggestions, the way a patient would at 10pm. Notice how it answers in seconds and points them towards booking.", "at": 0.45}, {"id": "d3", "label": "Online booking", "title": "A consultation booked in under a minute", "text": "This replaces a request form with real online booking. Your patient picks a service, a day and a time from your calendar, and gets a confirmation text straight away. Your team does not need to call anyone back to arrange it.", "at": 0}, {"id": "d3-today", "label": "Today", "title": "What happens today", "text": "This box describes what happens today: \u201cRequest A Consultation\u201d is a form with a preferred date, so your team has to call back to confirm every one. We estimate this is costing about {#d3} a month.", "at": 0}, {"id": "d3-widget", "label": "Try booking", "title": "Try booking an appointment", "text": "Choose a service, a day and a time, add a name, then press the button to see the confirmation your patient would get. Greyed out times are already taken.", "at": 0.45}, {"id": "d4", "label": "Missed calls", "title": "Missed calls get a text within seconds", "text": "When a call goes unanswered, because your team is busy, at lunch or after hours, the caller automatically gets a friendly text within seconds with a link to book. The timeline shows what happens next, including a gentle reminder a few days later.", "at": 0}, {"id": "d4-today", "label": "Today", "title": "What happens today", "text": "This box describes what happens today: unanswered callers reach voicemail, and new patients rarely call back. We estimate this is costing about {#d4} a month.", "at": 0}, {"id": "d4-widget", "label": "The text message", "title": "What the caller receives", "text": "This shows the text a caller would receive on their phone. Press Replay to watch it arrive. Callers who would have hung up and tried another practice now have an easy way to book with you.", "at": 0.45}, {"id": "offer", "label": "Next step", "title": "What happens next", "text": "We would start small: a fixed scope pilot that adds these improvements on top of what you already have, live in about a week, and you can switch it off at any time. Nothing changes until you approve it. The next step is a short 15 minute video call where we walk you through this page using your real numbers.", "at": 0}]}</script>
 <script>
 (function(){
   var C=JSON.parse(document.getElementById("cfg").textContent);
@@ -478,97 +481,99 @@ sup a{text-decoration:none;font-size:11px}
   })}
 })();
 </script>
-<script>
-(function(){
+<script>(function(){
   var T=JSON.parse(document.getElementById("tour").textContent);
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var mobile=function(){return window.innerWidth<=860};
-  var secs=T.steps.map(function(s){return document.querySelector('[data-tour="'+s.id+'"]')});
-  var steps=T.steps.filter(function(s,i){return secs[i]});secs=secs.filter(Boolean);
+  var steps=[],els=[];
+  T.steps.forEach(function(s){var e=document.querySelector('[data-tour="'+s.id+'"]');if(e){steps.push(s);els.push(e)}});
   if(!steps.length)return;
-  secs.forEach(function(el){var m=document.createElement("i");m.className="wg-mark";m.setAttribute("aria-hidden","true");el.insertBefore(m,el.firstChild)});
 
-  function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html!=null)n.innerHTML=html;return n}
+  function el(tag,cls){var n=document.createElement(tag);if(cls)n.className=cls;return n}
   var rail=el("div","wg-rail"),fill=el("div","wg-rail-fill");rail.appendChild(fill);
   var dots=steps.map(function(s,i){var d=el("button","wg-dot");d.type="button";d.setAttribute("aria-label","Go to "+s.label);var sp=el("span");sp.textContent=s.label;d.appendChild(sp);d.onclick=function(){go(i,true)};rail.appendChild(d);return d});
-  var orb=el("button","wg-orb");orb.type="button";orb.setAttribute("aria-label","Open the page guide");
+  var orb=el("button","wg-orb");orb.type="button";orb.setAttribute("aria-label","Show the page guide");
   var card=el("div","wg-card hide");card.setAttribute("role","dialog");card.setAttribute("aria-label","Page guide");
-  card.innerHTML='<div class="wg-head"><span class="wg-step"></span><button class="wg-close" type="button" aria-label="Minimise guide">Hide</button></div><p class="wg-title"></p><p class="wg-text" aria-live="polite"></p><div class="wg-actions"></div><div class="wg-progress"><i></i></div>';
+  card.innerHTML='<div class="wg-head"><span class="wg-step"></span><button class="wg-close" type="button" aria-label="Minimise guide">Hide</button></div><p class="wg-title"></p><div class="wg-text" aria-live="polite"></div><div class="wg-actions"></div><div class="wg-progress"><i></i></div>';
   document.body.appendChild(rail);document.body.appendChild(card);document.body.appendChild(orb);
   var $s=card.querySelector(".wg-step"),$t=card.querySelector(".wg-title"),$x=card.querySelector(".wg-text"),$a=card.querySelector(".wg-actions"),$p=card.querySelector(".wg-progress i");
 
-  var lock=0,started=false,active=-1,open=false,minimised=false,touring=false,typer=null,hideTimer=null,hover=false;
-  card.addEventListener("mouseenter",function(){hover=true;clearTimeout(hideTimer)});
-  card.addEventListener("mouseleave",function(){hover=false;schedule()});
+  var active=-1,lock=0,typer=null,thinkT=null,triggers=[];
 
-  function button(label,fn,ghost){var b=el("button","wg-btn"+(ghost?" ghost":""));b.type="button";b.textContent=label;b.onclick=fn;$a.appendChild(b);return b}
-  function type(text,done){
-    clearInterval(typer);$x.innerHTML="";
-    if(reduce){$x.textContent=text;done&&done();return}
+  /* {#id} tokens are replaced with the live value of that element, so the guide reads out real numbers */
+  function fillTokens(t){return t.replace(/\{#([A-Za-z0-9_-]+)\}/g,function(m,id){var n=document.getElementById(id);return n?n.textContent.trim():""})}
+
+  function type(text){
+    clearInterval(typer);clearTimeout(thinkT);$x.innerHTML="";$x.scrollTop=0;
+    if(reduce){$x.textContent=text;return}
     $x.innerHTML='<span class="wg-think"><i></i><i></i><i></i></span>';
-    setTimeout(function(){
+    thinkT=setTimeout(function(){
       var i=0,span=el("span"),cur=el("span","cur");$x.innerHTML="";$x.appendChild(span);$x.appendChild(cur);
-      typer=setInterval(function(){i+=2;span.textContent=text.slice(0,i);if(i>=text.length){clearInterval(typer);cur.remove();done&&done()}},16);
-    },520);
+      typer=setInterval(function(){
+        i=Math.min(text.length,i+3);span.textContent=text.slice(0,i);$x.scrollTop=$x.scrollHeight;
+        if(i>=text.length){clearInterval(typer);cur.remove()}
+      },16);
+    },420);
   }
-  function show(){open=true;card.classList.remove("hide");orb.setAttribute("aria-expanded","true")}
-  function hide(){open=false;card.classList.add("hide");orb.setAttribute("aria-expanded","false");clearTimeout(hideTimer)}
-  function schedule(){clearTimeout(hideTimer);if(touring||hover||mobile())return;hideTimer=setTimeout(function(){if(!hover&&!touring)hide()},11000)}
+  function show(){card.classList.remove("hide");orb.setAttribute("aria-expanded","true")}
+  function hide(){card.classList.add("hide");orb.setAttribute("aria-expanded","false")}
+  function btn(label,fn,ghost){var b=el("button","wg-btn"+(ghost?" ghost":""));b.type="button";b.textContent=label;b.onclick=fn;$a.appendChild(b)}
 
   function render(i){
     var s=steps[i];
-    $s.textContent=(i+1)+" of "+steps.length+" · "+s.label;
+    $s.textContent="Step "+(i+1)+" of "+steps.length;
     $t.textContent=s.title;$a.innerHTML="";$p.style.width=((i+1)/steps.length*100)+"%";
-    type(s.text,schedule);
-    if(i>0)button("Back",function(){touring=true;go(i-1,true)},true);
-    if(i<steps.length-1)button(touring?"Next":"Take the tour",function(){touring=true;go(i+1,true)});
-    else button("Finish",function(){touring=false;hide()});
+    type(fillTokens(s.text));
+    if(i>0)btn("Back",function(){go(i-1,true)},true);
+    if(i<steps.length-1)btn("Next",function(){go(i+1,true)});
   }
   function intro(){
     $s.textContent="Your guide";$t.textContent=T.intro.title;$a.innerHTML="";$p.style.width="0";
-    type(T.intro.text);
-    button("Take the tour",function(){started=true;touring=true;go(0,true)});
-    button("I’ll explore",function(){started=true;hide()},true);
+    type(fillTokens(T.intro.text));
+    btn("Start the guided tour",function(){go(0,true)});
     show();
   }
   function go(i,scroll){
-    active=i;secs.forEach(function(s,k){s.classList.toggle("wg-on",k===i)});
+    active=i;
+    els.forEach(function(e,k){e.classList.toggle("wg-on",k===i)});
     dots.forEach(function(d,k){d.classList.toggle("on",k===i);d.classList.toggle("done",k<i)});
-    if(scroll){lock=Date.now()+1100;var y=secs[i].getBoundingClientRect().top+window.scrollY-60;window.scrollTo({top:y,behavior:reduce?"auto":"smooth"})}
-    if(scroll||(started&&!minimised)){minimised=false;render(i);show()}
+    if(scroll){lock=Date.now()+1100;window.scrollTo({top:Math.max(0,triggers[i]-window.innerHeight*0.45+2),behavior:reduce?"auto":"smooth"})}
+    render(i);show();
   }
 
-  orb.onclick=function(){started=true;if(open){hide();minimised=true}else{minimised=false;active<0?intro():(render(active),show())}};
-  card.querySelector(".wg-close").onclick=function(){hide();minimised=true;touring=false};
-  document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&open){hide();minimised=true;touring=false}});
+  orb.onclick=function(){if(!card.classList.contains("hide"))hide();else{active<0?intro():(render(active),show())}};
+  card.querySelector(".wg-close").onclick=hide;
+  document.addEventListener("keydown",function(ev){if(ev.key==="Escape")hide()});
 
-  /* Position rail dots, follow scroll */
+  /* Each step fires when the reading line (45% down the screen) passes its trigger point */
   var railTop=0,railH=1,target=0,cur=0;
   function layout(){
     var r=rail.getBoundingClientRect();railTop=r.top;railH=r.height;
     var max=document.documentElement.scrollHeight-window.innerHeight||1;
-    secs.forEach(function(s,k){var p=Math.min(1,Math.max(0,(s.getBoundingClientRect().top+window.scrollY-60)/max));dots[k].style.top=(p*100)+"%"});
+    triggers=els.map(function(e,k){var b=e.getBoundingClientRect();return b.top+window.scrollY+b.height*(steps[k].at||0)});
+    for(var j=1;j<triggers.length;j++)if(triggers[j]<triggers[j-1]+140)triggers[j]=triggers[j-1]+140;
+    triggers.forEach(function(t,k){var p=Math.min(1,Math.max(0,(t-window.innerHeight*0.45)/max));dots[k].style.top=(p*100)+"%"});
   }
   function onScroll(){
     var max=document.documentElement.scrollHeight-window.innerHeight||1,p=Math.min(1,window.scrollY/max);
     fill.style.height=(p*100)+"%";target=railTop+p*railH;
-    var mid=window.innerHeight*0.42,found=-1;
-    secs.forEach(function(s,k){var r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid)found=k});
-    if(found>-1&&found!==active&&Date.now()>lock){
-      if(touring&&Math.abs(found-active)>1)touring=false;
-      go(found,false);
-    }
+    if(Date.now()<lock)return;
+    var line=window.scrollY+window.innerHeight*0.45,found=-1;
+    for(var k=0;k<triggers.length;k++){if(triggers[k]<=line)found=k}
+    if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4)found=triggers.length-1;
+    if(found>-1&&found!==active)go(found,false);
   }
   function tick(){
-    cur+= (target-cur)*(reduce?1:0.14);if(Math.abs(target-cur)<0.5)cur=target;
+    cur+=(target-cur)*(reduce?1:0.14);if(Math.abs(target-cur)<0.5)cur=target;
     if(!mobile()){orb.style.top=Math.round(cur-18)+"px";card.style.top=Math.round(Math.max(12,Math.min(window.innerHeight-card.offsetHeight-12,cur-30)))+"px"}
     requestAnimationFrame(tick);
   }
   window.addEventListener("resize",function(){layout();onScroll()});
   window.addEventListener("scroll",onScroll,{passive:true});
-  setInterval(function(){if(lock&&Date.now()>lock){lock=0;onScroll()}},400);
   window.addEventListener("load",function(){layout();onScroll()});
-  layout();onScroll();cur=target;tick();
-  setTimeout(function(){if(!started&&!open)intro()},900);
+  setInterval(function(){if(lock&&Date.now()>lock){lock=0;onScroll()}},300);
+  setInterval(layout,2000);
+  layout();cur=target;tick();
+  setTimeout(function(){layout();if(active<0)intro();onScroll()},800);
 })();
 </script></body></html>
