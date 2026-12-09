@@ -1,0 +1,92 @@
+{
+  "slug": "alite-laser",
+  "name": "Alite Laser",
+  "domain": "alitelaser.com",
+  "address": "Cedar Park, Central Austin, Mueller, South Austin and Round Rock",
+  "address_short": "five clinics across Austin",
+  "phone": "(512) 328-1555",
+  "tel": "+15123281555",
+  "headline": "Five clinics. One contact form. Every new client waits for a callback.",
+  "lede": "Thirty years in Austin, clear pricing and five convenient clinics are a strong offer. The gap is the step after someone decides to try you: “Book a Free Consultation” is a contact form, so each request waits for a team member to call back. Below are three additions that sit on top of your current website, built with your own clinics, services and prices.",
+  "show_week": false,
+  "slot_hours": {"Mon": [[10, 18]], "Tue": [[10, 18]], "Wed": [[10, 18]], "Thu": [[10, 18]], "Fri": [[10, 17]], "Sat": [[10, 15]]},
+  "money_text": "a month in treatments that could be going to other clinics, using conservative industry figures.",
+  "figures_title": "What the callback step is likely costing",
+  "facts": ["zocdoc", "realself", "hbr", "medecon"],
+  "extra_sources": {"alite": ["Alite Laser pricing page", "https://alitelaser.com/pricing/"]},
+  "calc": {
+    "calls": 60, "miss": 20, "forms": 25, "lost": 30, "conv": 50, "val": 400, "val_min": 50, "val_max": 3000, "val_step": 25, "wage": 22,
+    "labels": {"calls": "New client calls per week, all clinics", "miss": "Calls that go unanswered", "forms": "Free consultation forms per week", "lost": "Missed callers and late replies that go elsewhere", "conv": "Consultations that become paying clients", "val": "Average first spend per new client"},
+    "miss_note": "Includes busy treatment times, lunch and after hours.",
+    "lost_note": "New callers rarely leave a message or call back.[[aafp]]",
+    "val_note": "For example, a Brazilian bikini treatment is $250 and a Vivace RF package of three is $1,500 on your own price list.[[alite]]",
+    "outputs": {"missed": "new client calls unanswered", "lost": "potential clients lost to slow or no response", "rev": "first spend at risk per month"},
+    "method": "missed calls plus consultation forms, multiplied by the share that go elsewhere, then by your consultation conversion and average first spend."
+  },
+  "values": {
+    "title": "What one recovered client can be worth",
+    "intro": "Regular prices from your own price list. Laser hair removal is usually a course of several treatments, so the value of a new client is often a multiple of these figures.",
+    "source": "alite",
+    "rows": [["Men’s back package", 500, 500, "per treatment"], ["Brazilian bikini", 250, 250, "per treatment"], ["Leg bottoms incl. feet", 250, 250, "per treatment"], ["Vivace RF, package of 3", 1500, 1500, ""], ["Microneedling, package of 3", 700, 700, ""], ["Underarms", 120, 120, "per treatment"]]
+  },
+  "demos": [
+    {
+      "type": "booking",
+      "title": "“Book a Free Consultation” that actually books",
+      "paras": ["Visitors choose their nearest clinic, the area or treatment, and a real slot. Confirmation and a reminder go out automatically, and each clinic sees its own bookings."],
+      "today": "the free consultation button opens a contact form with a clinic dropdown, so every request needs a callback before anything is booked.",
+      "cost": "forms", "cost_text": "a month estimated lost from consultation forms that go cold.",
+      "locations": ["Cedar Park", "Central Austin", "Mueller", "South Austin (Onion Creek)", "Round Rock"],
+      "for_label": "Free consultation for",
+      "button": "Book free consultation",
+      "done": "Free consultation booked",
+      "options": ["Laser hair removal, women", "Laser hair removal, men", "Electrolysis", "HydraFacial", "Microneedling", "Vivace RF microneedling", "IPL photofacial", "Chemical peel", "Dermaplaning", "Not sure yet"]
+    },
+    {
+      "type": "assistant",
+      "title": "An assistant that knows your prices and your clinics",
+      "paras": ["It answers the questions your team hears every day, using your published prices, and sends people to the right clinic. Try asking about a Brazilian, a men’s back, the 50% off special, or your nearest clinic."],
+      "today": "there is no chat on the site, so price and clinic questions become phone calls or forms.",
+      "today_ref": ["Nearly half of online bookings in healthcare happen between 5pm and 9am.", "zocdoc"],
+      "bot_name": "Alite Laser assistant",
+      "chat": {
+        "greeting": "Hi, I’m the Alite Laser assistant. I can answer questions about treatments, prices and our five Austin clinics, or book your free consultation.",
+        "chips": ["How much is a Brazilian?", "Men’s back laser", "Which clinic is nearest?", "Is there a special?"],
+        "chips_after": ["Book a free consultation", "Which clinic is nearest?"],
+        "medical": "pregnan|medication|accutane|allerg|burn|blister|rash|infect|tattoo|skin condition",
+        "handoff": "That’s one for a team member, so I won’t guess. I’ve flagged it, and they’ll reply on the next working day. You can also call your clinic directly.",
+        "book_reply": "Great. Choose your clinic and a time below for your free consultation.",
+        "fallback": "I can help with treatments, prices, clinic locations and booking a free consultation. For anything else, I’ll pass your question to the team.",
+        "faqs": [
+          {"k": ["brazilian"], "a": "A Brazilian bikini is $250 per treatment at the regular price, or $125 with the 50% off special for new areas. Laser hair removal is pay per treatment, with no contracts."},
+          {"k": ["back"], "a": "For men, the back package (3 or more areas) is $500 per treatment, or $250 with the 50% off special. The top half of the back is $200."},
+          {"k": ["special", "discount", "deal", "50%", "offer"], "a": "New areas have a 50% off first treatment special. For example, underarms are $60 instead of $120."},
+          {"k": ["underarm", "armpit"], "a": "Underarms are $120 per treatment, or $60 with the 50% off special."},
+          {"k": ["leg"], "a": "Leg bottoms including feet are $250 per treatment for women. Leg tops are $250 for women and $350 for men."},
+          {"k": ["face", "lip", "chin"], "a": "A single small area like lip or chin is $80. The women’s face package (3 or more areas) is $200."},
+          {"k": ["electrolysis"], "a": "Electrolysis is $50 for the first 15 minutes, then $2 per extra minute. For example, 30 minutes is $80."},
+          {"k": ["hydrafacial", "facial"], "a": "HydraFacial is $129 for your first treatment and $189 after that."},
+          {"k": ["vivace", "microneedl"], "a": "Microneedling is $300, or $700 for a package of three. Vivace RF microneedling is $600, or $1,500 for a package of three. First treatments are discounted."},
+          {"k": ["clinic", "nearest", "where", "location", "cedar", "round rock", "mueller", "south", "central"], "a": "We have five clinics: Cedar Park, Central Austin (W 17th St), Mueller, South Austin at Onion Creek, and Round Rock. Services vary slightly by clinic, so pick yours when you book."},
+          {"k": ["contract", "upfront", "package", "pay"], "a": "Laser hair removal is pay per treatment, with no contracts or upfront costs."},
+          {"k": ["price", "cost", "how much"], "a": "Laser hair removal starts at $80 for small areas. Tell me which area and I’ll give you the price, or book a free consultation."}
+        ]
+      }
+    },
+    {
+      "type": "missed",
+      "title": "Missed calls at any clinic get a text within seconds",
+      "paras": ["When a call to any of your five numbers goes unanswered, the caller gets a text with a booking link for that clinic. Your team sees every one the next morning."],
+      "today": "unanswered callers reach voicemail, and new clients rarely call back.",
+      "cost": "calls", "cost_text": "a month estimated lost from missed calls across all clinics.",
+      "when": "Tuesday, 7:40 pm", "short": "Alite Laser, Central Austin",
+      "sms1": "Hi, this is Alite Laser Central Austin. Sorry we missed your call. Book your free consultation here: alitelaser.com/book",
+      "sms2": "New areas are 50% off your first treatment. Reply with your question and we’ll get back to you tomorrow.",
+      "reply": "How much for underarms?"
+    }
+  ],
+  "offer": {
+    "intro": "Nothing about your current website changes. These pieces are added on top, work across all five clinics, and can be switched off at any time.",
+    "terms": [["Start with one or all three", "Most clinics begin with online booking for free consultations."], ["Works alongside your team", "Each clinic stays in charge of its own diary. Automation covers evenings, busy treatment times and weekends."], ["Uses your real prices", "Answers come from your published price list, and anything unusual goes to a team member."], ["Next step", "A 15 minute video walkthrough using your real clinics and calendar."]]
+  }
+}

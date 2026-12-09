@@ -1,0 +1,31 @@
+
+/* Redesign preview */
+.browser{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(24,35,47,.35)}
+.browser-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#F3F5F7;border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-soft)}
+.browser-bar i{width:10px;height:10px;border-radius:50%;background:#D5DBE0;display:inline-block}
+.browser-bar span{margin-left:10px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 10px;flex:1;max-width:360px}
+.rd{--rd-accent:#8E5E6E;--rd-ink:#1C1C1C;--rd-bg:#FBF8F6;background:var(--rd-bg);color:var(--rd-ink)}
+.rd-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid rgba(0,0,0,.06)}
+.rd-logo{font-family:var(--display);font-size:20px}
+.rd-actions{display:flex;gap:8px}
+.rd-btn{display:inline-block;border-radius:999px;padding:9px 16px;font:600 14px var(--body);text-decoration:none;border:1px solid var(--rd-accent);color:var(--rd-accent);background:transparent;cursor:pointer}
+.rd-btn.solid{background:var(--rd-accent);color:#fff}
+.rd-hero{padding:44px 22px 36px}
+.rd-hero h3{font-family:var(--display);font-weight:400;font-size:clamp(30px,4vw,46px);line-height:1.08;margin:0 0 14px;max-width:16ch}
+.rd-hero p{color:#555;max-width:44ch;margin:0 0 22px;font-size:16px}
+.rd-trust{font-size:13px;color:#555;margin-top:16px}
+.rd-services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(0,0,0,.07);border-top:1px solid rgba(0,0,0,.07);border-bottom:1px solid rgba(0,0,0,.07)}
+.rd-services div{background:var(--rd-bg);padding:16px 18px}
+.rd-services b{display:block;font-size:15px;margin-bottom:4px}
+.rd-services span{font-size:13px;color:#666}
+.rd-info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:20px 22px;font-size:13px;color:#444}
+.rd-info b{display:block;font-size:12px;color:#888;font-weight:600;margin-bottom:3px}
+.rd-info a{color:var(--rd-accent)}
+.fixes{list-style:none;padding:0;margin:20px 0 0;max-width:48ch}
+.fixes li{padding:10px 0 10px 28px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-soft);position:relative}
+.fixes li::before{content:"";position:absolute;left:4px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--mauve)}
+.fixes b{color:var(--ink);font-weight:600}
+@media (max-width:860px){
+  .rd-services,.rd-info{grid-template-columns:1fr}
+  .rd-nav{flex-wrap:wrap}
+}

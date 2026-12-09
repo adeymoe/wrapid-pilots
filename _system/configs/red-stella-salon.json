@@ -1,0 +1,124 @@
+{
+  "slug": "red-stella-salon",
+  "name": "Red Stella Hair Salon",
+  "domain": "redstellasalonaustin.com",
+  "address": "5117 N. Lamar Blvd, Austin, TX 78751",
+  "address_short": "5117 N. Lamar Blvd, Austin, TX",
+  "phone": "(512) 433-6762",
+  "tel": "+15124336762",
+  "headline": "Your website’s phone number opens a Google search.",
+  "lede": "You open seven days a week and already have Boulevard online booking, which many salons don’t. The gap is in the website itself: the phone number links to a Google search instead of dialling, and the “Book Here” menu link goes nowhere. Below is a refreshed, mobile first homepage built with your own services, team and hours.",
+  "show_week": false,
+  "money_text": "a month in appointments that could be going to other salons, based on the assumptions below.",
+  "figures_title": "What the broken links are likely costing",
+  "figures_intro": "There is no published benchmark for broken links, so this calculator uses simple assumptions you can replace with numbers from your website analytics and Boulevard.",
+  "facts": [],
+  "calc": {
+    "show_staff": false,
+    "calls": 15,
+    "miss": 100,
+    "forms": 10,
+    "lost": 25,
+    "conv": 80,
+    "val": 150,
+    "val_min": 40,
+    "val_max": 600,
+    "val_step": 5,
+    "calls_max": 100,
+    "forms_max": 100,
+    "labels": {
+      "calls": "Visitors who tap Call on your site per week",
+      "miss": "Of those, taps that open a search instead of dialling",
+      "forms": "Visitors who tap “Book Here” in the menu per week",
+      "lost": "Visitors who give up instead of trying again",
+      "conv": "Of those, who would have booked",
+      "val": "Average ticket"
+    },
+    "miss_note": "The phone number on your site links to a Google search.",
+    "forms_note": "The menu link points to a section that isn’t on the page.",
+    "val_note": "An assumption. Use your Boulevard average ticket.",
+    "outputs": {
+      "missed": "call taps that don’t reach you",
+      "lost": "visitors who give up",
+      "rev": "appointments at risk per month"
+    },
+    "method": "call taps that fail plus menu booking taps, multiplied by the share who give up, then by the share who would have booked and your average ticket."
+  },
+  "demos": [
+    {
+      "type": "redesign",
+      "title": "A mobile first homepage where every button works",
+      "paras": [
+        "Your own story, services and team, built so that on a phone the first screen has a working Call button and a Book button that opens your Boulevard booking. Try both buttons on your phone."
+      ],
+      "fixes": [
+        "<b>The phone number links to a Google search</b> instead of dialling.",
+        "<b>“Book Here” in the menu</b> points to a section that isn’t on the page, and one “Galleries” link goes nowhere.",
+        "<b>The hair page has two addresses</b> (/hair/ and /haircut-in-austin/).",
+        "<b>Keyword stuffed meta tags</b>, which search engines ignore."
+      ],
+      "today": "most of your Book buttons work, but the two buttons people reach for first on a phone, Call and the menu’s Book Here, don’t.",
+      "cost": "all",
+      "cost_text": "a month in appointments estimated at risk from the broken links.",
+      "rd": {
+        "domain": "redstellasalonaustin.com",
+        "accent": "#A3262A",
+        "bg": "#FBF7F4",
+        "cta": "Book now",
+        "book_url": "https://www.joinblvd.com/b/redstellasalon",
+        "logo": "Red Stella",
+        "h": "Hair, colour and bridal on North Lamar.",
+        "p": "Owned by Israel Jurkevicz and master colour expert Alisha Valen Jurkevicz. Cuts, colour, extensions, blowouts, makeup and skincare, open seven days a week.",
+        "services": [
+          [
+            "Hair",
+            "Cuts, colour, styling"
+          ],
+          [
+            "Extensions",
+            "Length and volume"
+          ],
+          [
+            "Blowouts",
+            "Including blowdry classes"
+          ],
+          [
+            "Bridal",
+            "Hair and makeup for the day"
+          ],
+          [
+            "Makeup",
+            "Events and photo shoots"
+          ],
+          [
+            "Skincare",
+            "Facials and treatments"
+          ]
+        ],
+        "hours": "Mon 12 to 6, Tue 10 to 6, Wed 10 to 8, Thu 8:30 to 9, Fri and Sat 9 to 9, Sun 10 to 4"
+      }
+    }
+  ],
+  "offer": {
+    "title": "Fixed in about a week",
+    "intro": "The quick fixes can go live on your current site first. The new homepage follows once you’re happy with it, and your Boulevard booking stays exactly as it is.",
+    "terms": [
+      [
+        "Quick fixes first",
+        "Working Call and Book buttons, menu links and page addresses, done in a few days."
+      ],
+      [
+        "Then the refreshed homepage",
+        "Mobile first, using your own photos, story and services."
+      ],
+      [
+        "Optional next step",
+        "Text reminders to rebook, and review requests after visits."
+      ],
+      [
+        "Next step",
+        "A 15 minute video walkthrough of the concept on your phone."
+      ]
+    ]
+  }
+}
