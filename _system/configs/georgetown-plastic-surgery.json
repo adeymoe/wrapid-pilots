@@ -8,86 +8,337 @@
   "tel": "+15126861650",
   "headline": "Patients research surgeons at night. Your consultations wait for Monday.",
   "lede": "Dr. Staebel’s credentials and twenty years of solo practice are a strong story. The gap is what happens after someone decides to book: a request form, a callback during office hours, and no answers in between. Below is a refreshed homepage and three additions, built with your own procedures and hours.",
-  "hours": {"Mon": [[8, 17]], "Tue": [[8, 17]], "Wed": [[8, 17]], "Thu": [[8, 17]], "Fri": [[8, 12]]},
+  "hours": {
+    "Mon": [
+      [
+        8,
+        17
+      ]
+    ],
+    "Tue": [
+      [
+        8,
+        17
+      ]
+    ],
+    "Wed": [
+      [
+        8,
+        17
+      ]
+    ],
+    "Thu": [
+      [
+        8,
+        17
+      ]
+    ],
+    "Fri": [
+      [
+        8,
+        12
+      ]
+    ]
+  },
   "hours_text": "Mon to Thu 8 to 5, Fri 8 to 12",
   "money_text": "a month in procedures that could be going to other practices, using conservative industry figures.",
   "figures_title": "What the closed hours are likely costing",
-  "facts": ["zocdoc", "medecon", "realself", "hbr"],
+  "facts": [
+    "zocdoc",
+    "medecon",
+    "realself",
+    "hbr"
+  ],
   "calc": {
-    "calls": 30, "miss": 20, "forms": 10, "lost": 30, "conv": 30, "val": 2500, "val_min": 300, "val_max": 15000, "val_step": 100, "wage": 22,
-    "labels": {"calls": "New patient calls per week", "miss": "Calls that go unanswered", "forms": "“Request a Consultation” forms per week", "lost": "Missed callers and late replies that go elsewhere", "conv": "Consultations that go ahead with treatment", "val": "Average treatment value"},
+    "calls": 30,
+    "miss": 20,
+    "forms": 10,
+    "lost": 30,
+    "conv": 30,
+    "val": 2500,
+    "val_min": 300,
+    "val_max": 15000,
+    "val_step": 100,
+    "wage": 22,
+    "labels": {
+      "calls": "New patient calls per week",
+      "miss": "Calls that go unanswered",
+      "forms": "“Request a Consultation” forms per week",
+      "lost": "Missed callers and late replies that go elsewhere",
+      "conv": "Consultations that go ahead with treatment",
+      "val": "Average treatment value"
+    },
     "miss_note": "Includes lunch, Friday afternoons and weekends.",
     "lost_note": "New patient callers rarely leave a message or call back.[[aafp]]",
     "val_note": "A blend of medspa treatments and surgery. See procedure fees below.",
-    "outputs": {"missed": "new patient calls unanswered", "lost": "potential patients lost to slow or no response", "rev": "procedure revenue at risk per month"},
+    "outputs": {
+      "missed": "new patient calls unanswered",
+      "lost": "potential patients lost to slow or no response",
+      "rev": "procedure revenue at risk per month"
+    },
     "method": "missed calls plus consultation requests, multiplied by the share that go elsewhere, then by your consultation conversion and average treatment value."
   },
   "values": {
     "title": "What one recovered consultation can be worth",
     "intro": "National average surgeon fees for procedures you offer, as reported by the American Society of Plastic Surgeons for 2024. These are surgeon fees only.",
     "source": "asps24",
-    "rows": [["Facelift", 12000, 19000], ["Neck lift", 7500, 13000], ["Breast augmentation", 4575, 8000], ["Brow (forehead) lift", 4000, 7500], ["Upper eyelid surgery", 3000, 5500]]
+    "rows": [
+      [
+        "Facelift",
+        12000,
+        19000
+      ],
+      [
+        "Neck lift",
+        7500,
+        13000
+      ],
+      [
+        "Breast augmentation",
+        4575,
+        8000
+      ],
+      [
+        "Brow (forehead) lift",
+        4000,
+        7500
+      ],
+      [
+        "Upper eyelid surgery",
+        3000,
+        5500
+      ]
+    ]
   },
   "demos": [
     {
       "type": "redesign",
       "title": "A homepage that leads with Dr. Staebel and a clear next step",
-      "paras": ["The same practice, procedures and contact details, arranged so a visitor on a phone knows who you are, what you do and how to book within a few seconds. Calling and booking work from every screen."],
-      "fixes": ["<b>The footer still reads 2024</b>, which can make a site look unattended.", "<b>The services slider shows unfilled template text</b> (“0{{total_slide_count}}”).", "<b>There is no Book button.</b> The main action is a request form.", "<b>Small typos</b> such as “Semiglutide” and “Dr Steabel” in a review."],
+      "paras": [
+        "The same practice, procedures and contact details, arranged so a visitor on a phone knows who you are, what you do and how to book within a few seconds. Calling and booking work from every screen."
+      ],
+      "fixes": [
+        "<b>The footer still reads 2024</b>, which can make a site look unattended.",
+        "<b>The services slider shows unfilled template text</b> (“0{{total_slide_count}}”).",
+        "<b>There is no Book button.</b> The main action is a request form.",
+        "<b>Small typos</b> such as “Semiglutide” and “Dr Steabel” in a review."
+      ],
       "today": "visitors find good information but no clear way to book, and a few small details that make the site look older than the practice is.",
       "rd": {
-        "domain": "georgetownplasticsurgery.com", "accent": "#2F5D62", "bg": "#F7F8F6", "cta": "Book a consultation", "book_url": "#booking",
+        "domain": "georgetownplasticsurgery.com",
+        "accent": "#2F5D62",
+        "bg": "#F7F8F6",
+        "cta": "Book a consultation",
+        "book_url": "#booking",
         "h": "Natural, confident results in Georgetown since 2006.",
         "p": "Board certified plastic surgeon Dr. Staebel offers facial, breast and body surgery, plus medspa treatments, for patients across Georgetown, Round Rock, Austin and Temple. Se habla español.",
         "trust": "Board certified by the American Board of Plastic Surgery. Member of ASPS and the Texas Society of Plastic Surgeons.",
-        "services": [["Face and neck", "Facelift, neck lift, brow lift, eyelid lifts"], ["Breast", "Augmentation, lift, reduction, revision"], ["Body", "Tummy tuck, liposuction, mommy makeover"], ["MedSpa", "Wrinkle relaxers, fillers, Morpheus8, BBL HERO"], ["Skin", "Laser resurfacing, peels, microneedling"], ["Wellness", "Weight loss injections, hormone therapy"]],
+        "services": [
+          [
+            "Face and neck",
+            "Facelift, neck lift, brow lift, eyelid lifts"
+          ],
+          [
+            "Breast",
+            "Augmentation, lift, reduction, revision"
+          ],
+          [
+            "Body",
+            "Tummy tuck, liposuction, mommy makeover"
+          ],
+          [
+            "MedSpa",
+            "Wrinkle relaxers, fillers, Morpheus8, BBL HERO"
+          ],
+          [
+            "Skin",
+            "Laser resurfacing, peels, microneedling"
+          ],
+          [
+            "Wellness",
+            "Weight loss injections, hormone therapy"
+          ]
+        ],
         "hours": "Mon to Thu 8am to 5pm, Fri 8am to 12pm"
       }
     },
     {
       "type": "assistant",
       "title": "An assistant that answers when the office is closed, in English or Spanish",
-      "paras": ["It knows your procedures, hours and location, and guides people toward a consultation. Anything medical goes to your team, never answered by the assistant.", "Try asking about a facelift, a tummy tuck, Spanish, or weekend hours."],
+      "paras": [
+        "It knows your procedures, hours and location, and guides people toward a consultation. Anything medical goes to your team, never answered by the assistant.",
+        "Try asking about a facelift, a tummy tuck, Spanish, or weekend hours."
+      ],
       "today": "there is no chat on the site, so an evening visitor’s only option is a form or a call the next morning.",
-      "today_ref": ["Nearly half of online medical bookings happen between 5pm and 9am.", "zocdoc"],
+      "today_ref": [
+        "Nearly half of online medical bookings happen between 5pm and 9am.",
+        "zocdoc"
+      ],
       "bot_name": "Georgetown Plastic Surgery concierge",
       "chat": {
         "greeting": "Good evening. I’m the Georgetown Plastic Surgery concierge. The office is closed right now, but I can answer questions or book your consultation. Hablamos español.",
-        "chips": ["Ask about a facelift", "Ask about a tummy tuck", "¿Hablan español?", "Are you open weekends?"],
-        "chips_after": ["Book a consultation", "Opening hours", "Where are you?"],
+        "chips": [
+          "Ask about a facelift",
+          "Ask about a tummy tuck",
+          "¿Hablan español?",
+          "Are you open weekends?"
+        ],
+        "chips_after": [
+          "Book a consultation",
+          "Opening hours",
+          "Where are you?"
+        ],
         "medical": "pain|swell|bleed|infect|recover|side effect|safe|pregnan|medication|allerg|complication|scar|bruis|numb|fever|after my surgery",
         "handoff": "That’s a question for the clinical team, so I won’t guess. I’ve flagged it for them. If it’s urgent, please call (512) 686-1650, or 911 in an emergency.",
         "book_reply": "Great. You can choose a consultation time below, and you’ll get a text confirmation straight away.",
         "fallback": "I can help with procedures, opening hours, location and booking a consultation. For anything else, I’ll pass your question to the team for a reply on the next working day.",
         "faqs": [
-          {"k": ["español", "espanol", "spanish"], "a": "Sí, hablamos español. Puede reservar su consulta aquí mismo, o llamar al (512) 686-1650 en horario de oficina."},
-          {"k": ["hour", "open", "weekend", "saturday", "sunday", "friday", "close"], "a": "The office is open Monday to Thursday 8am to 5pm and Friday 8am to 12pm, and closed at weekends. You can book a consultation here any time."},
-          {"k": ["where", "address", "locat", "park", "direction"], "a": "The practice is at 3201 S Austin Ave, Suite 305, Georgetown, TX 78626, and sees patients from Georgetown, Round Rock, Austin and Temple."},
-          {"k": ["price", "cost", "how much", "financ"], "a": "Pricing depends on your goals and treatment plan, so it’s confirmed at your consultation. The practice also has financing options the team can go through with you."},
-          {"k": ["doctor", "surgeon", "staebel", "who", "certif"], "a": "Dr. Staebel is board certified by the American Board of Plastic Surgery, a member of ASPS, and has run the practice since 2006 after a six year plastic surgery residency."},
-          {"k": ["facelift", "face lift", "neck", "brow", "eyelid", "eye"], "a": "Dr. Staebel performs facelift, neck lift, brow lift and eyelid lift surgery. A consultation is the best first step to talk through your goals."},
-          {"k": ["tummy", "lipo", "mommy", "body", "bbl", "butt", "arm lift", "thigh"], "a": "Body procedures include tummy tuck, liposuction, mommy makeover, Brazilian butt lift, arm and thigh lifts. A consultation will cover which option suits you."},
-          {"k": ["breast", "augment", "implant", "reduction"], "a": "Breast procedures include augmentation, lift, reduction and revision, as well as male breast reduction."},
-          {"k": ["botox", "wrinkle", "filler", "morpheus", "bbl hero", "laser", "peel", "microneedl", "medspa", "med spa"], "a": "The MedSpa offers wrinkle relaxers, fillers, Morpheus8, BBL HERO, Halo laser, laser hair removal, SkinPen microneedling, Diamond Glow and peels."},
-          {"k": ["weight", "semaglutide", "tirzepatide", "hormone"], "a": "Wellness options include semaglutide and tirzepatide weight loss injections and EvexiPEL hormone therapy. The team will check what suits you at a consultation."}
+          {
+            "k": [
+              "español",
+              "espanol",
+              "spanish"
+            ],
+            "a": "Sí, hablamos español. Puede reservar su consulta aquí mismo, o llamar al (512) 686-1650 en horario de oficina."
+          },
+          {
+            "k": [
+              "hour",
+              "open",
+              "weekend",
+              "saturday",
+              "sunday",
+              "friday",
+              "close"
+            ],
+            "a": "The office is open Monday to Thursday 8am to 5pm and Friday 8am to 12pm, and closed at weekends. You can book a consultation here any time."
+          },
+          {
+            "k": [
+              "where",
+              "address",
+              "locat",
+              "park",
+              "direction"
+            ],
+            "a": "The practice is at 3201 S Austin Ave, Suite 305, Georgetown, TX 78626, and sees patients from Georgetown, Round Rock, Austin and Temple."
+          },
+          {
+            "k": [
+              "price",
+              "cost",
+              "how much",
+              "financ"
+            ],
+            "a": "Pricing depends on your goals and treatment plan, so it’s confirmed at your consultation. The practice also has financing options the team can go through with you."
+          },
+          {
+            "k": [
+              "doctor",
+              "surgeon",
+              "staebel",
+              "who",
+              "certif"
+            ],
+            "a": "Dr. Staebel is board certified by the American Board of Plastic Surgery, a member of ASPS, and has run the practice since 2006 after a six year plastic surgery residency."
+          },
+          {
+            "k": [
+              "facelift",
+              "face lift",
+              "neck",
+              "brow",
+              "eyelid",
+              "eye"
+            ],
+            "a": "Dr. Staebel performs facelift, neck lift, brow lift and eyelid lift surgery. A consultation is the best first step to talk through your goals."
+          },
+          {
+            "k": [
+              "tummy",
+              "lipo",
+              "mommy",
+              "body",
+              "bbl",
+              "butt",
+              "arm lift",
+              "thigh"
+            ],
+            "a": "Body procedures include tummy tuck, liposuction, mommy makeover, Brazilian butt lift, arm and thigh lifts. A consultation will cover which option suits you."
+          },
+          {
+            "k": [
+              "breast",
+              "augment",
+              "implant",
+              "reduction"
+            ],
+            "a": "Breast procedures include augmentation, lift, reduction and revision, as well as male breast reduction."
+          },
+          {
+            "k": [
+              "botox",
+              "wrinkle",
+              "filler",
+              "morpheus",
+              "bbl hero",
+              "laser",
+              "peel",
+              "microneedl",
+              "medspa",
+              "med spa"
+            ],
+            "a": "The MedSpa offers wrinkle relaxers, fillers, Morpheus8, BBL HERO, Halo laser, laser hair removal, SkinPen microneedling, Diamond Glow and peels."
+          },
+          {
+            "k": [
+              "weight",
+              "semaglutide",
+              "tirzepatide",
+              "hormone"
+            ],
+            "a": "Wellness options include semaglutide and tirzepatide weight loss injections and EvexiPEL hormone therapy. The team will check what suits you at a consultation."
+          }
         ]
       }
     },
     {
       "type": "booking",
       "title": "A consultation booked in under a minute",
-      "paras": ["Visitors pick a real consultation slot from your calendar instead of filling in a request and waiting for a callback. Confirmation and a reminder go out automatically."],
+      "paras": [
+        "Visitors pick a real consultation slot from your calendar instead of filling in a request and waiting for a callback. Confirmation and a reminder go out automatically."
+      ],
       "today": "“Request A Consultation” is a form with a preferred date, so your team has to call back to confirm every one.",
-      "cost": "forms", "cost_text": "a month estimated lost from consultation requests that go cold.",
-      "options": ["Facelift", "Neck lift", "Eyelid lift", "Brow lift", "Breast augmentation", "Breast lift", "Tummy tuck", "Liposuction", "Mommy makeover", "Wrinkle relaxers", "Fillers", "Morpheus8", "Weight loss injections", "Not sure yet"]
+      "cost": "forms",
+      "cost_text": "a month estimated lost from consultation requests that go cold.",
+      "options": [
+        "Facelift",
+        "Neck lift",
+        "Eyelid lift",
+        "Brow lift",
+        "Breast augmentation",
+        "Breast lift",
+        "Tummy tuck",
+        "Liposuction",
+        "Mommy makeover",
+        "Wrinkle relaxers",
+        "Fillers",
+        "Morpheus8",
+        "Weight loss injections",
+        "Not sure yet"
+      ]
     },
     {
       "type": "missed",
       "title": "Missed calls get a text within seconds",
-      "paras": ["When a call goes unanswered, at lunch, on a Friday afternoon or at the weekend, the caller gets a friendly text with a booking link, in English or Spanish."],
+      "paras": [
+        "When a call goes unanswered, at lunch, on a Friday afternoon or at the weekend, the caller gets a friendly text with a booking link, in English or Spanish."
+      ],
       "today": "unanswered callers reach voicemail, and new patients rarely call back.",
-      "cost": "calls", "cost_text": "a month estimated lost from missed calls.",
-      "when": "Friday, 2:15 pm", "short": "Georgetown Plastic Surgery",
+      "cost": "calls",
+      "cost_text": "a month estimated lost from missed calls.",
+      "when": "Friday, 2:15 pm",
+      "short": "Georgetown Plastic Surgery",
       "sms1": "Hi, this is Georgetown Plastic Surgery. Sorry we missed your call. You can book a consultation any time here: georgetownplasticsurgery.com/book",
       "sms2": "Or reply with what you’re interested in and our team will get back to you first thing Monday. Hablamos español.",
       "reply": "Hi! Interested in a tummy tuck consult"
@@ -96,6 +347,26 @@
   "offer": {
     "intro": "The homepage refresh and the automations can be done together or separately. Nothing changes until you approve it, and the automations can be switched off at any time.",
     "value_html": "One recovered facelift consultation that goes ahead is worth <b>$12,000 to $19,000</b> in surgeon fees alone.[[asps24]]",
-    "terms": [["Start with one or all four", "Most practices begin with the after hours assistant and missed call texts."], ["Works alongside your team", "The front desk stays in charge. Automation covers evenings, weekends, lunch and Friday afternoons."], ["No patient health information handled", "The pilot only uses names, contact details and appointment times. Medical questions always go to your staff."], ["Next step", "A 15 minute video walkthrough with your office manager, using your real procedures and calendar."]]
+    "terms": [
+      [
+        "Start with one or all four",
+        "Most practices begin with the after hours assistant and missed call texts."
+      ],
+      [
+        "Works alongside your team",
+        "The front desk stays in charge. Automation covers evenings, weekends, lunch and Friday afternoons."
+      ],
+      [
+        "No patient health information handled",
+        "The pilot only uses names, contact details and appointment times. Medical questions always go to your staff."
+      ],
+      [
+        "Next step",
+        "A 15 minute video walkthrough with your office manager, using your real procedures and calendar."
+      ]
+    ]
+  },
+  "tour": {
+    "hero": "Your office is open 40 of the 168 hours in a week, and there’s no way to book a consultation without a callback. The chart shows when patients can reach you, and the figure under it is what that gap may cost each month."
   }
 }

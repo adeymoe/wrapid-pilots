@@ -63,12 +63,31 @@ def fmt_h(h):
     return f"{hh}{':%02d' % mm if mm else ''}{ap}"
 
 
+DEMO_GUIDE = {
+    "redesign": "Here is a preview of a refreshed homepage. On the left are the specific issues we found on your current site. On the right is how it could look, with buttons that work. Try Call or Book on your phone.",
+    "assistant": "This chat box is a working demo. Ask it a question the way a client would at 10pm. It answers from your own services and hours, and passes anything medical or unusual to your team.",
+    "booking": "This shows booking that confirms straight away. Pick a service, a day and a time, then press the button to see what your client would see.",
+    "missed": "When nobody can answer the phone, the caller gets a text with a booking link within seconds. Press Replay to watch it happen.",
+}
+
+
+def tour_cfg(cfg):
+    name = cfg["name"]
+    t = cfg.get("tour", {})
+    steps = [{"id": "hero", "label": "The gap", "title": t.get("hero_title", "What we noticed"), "text": t.get("hero", f"We studied {name}’s website and found where new clients are likely slipping away. This page shows what that may be costing, and small fixes that work alongside what you already have.")}]
+    steps.append({"id": "figures", "label": "The numbers", "title": t.get("figures_title", "Your numbers, not ours"), "text": t.get("figures", "These figures come from published research, with every source listed at the bottom. Move the sliders to match your real numbers and every dollar figure on the page updates.")})
+    for n, d in enumerate(cfg["demos"], 1):
+        steps.append({"id": f"d{n}", "label": d.get("tour_label", {"redesign": "New homepage", "assistant": "Chat assistant", "booking": "Instant booking", "missed": "Missed call texts"}[d["type"]]), "title": d["title"], "text": d.get("guide", DEMO_GUIDE[d["type"]])})
+    steps.append({"id": "offer", "label": "Next step", "title": t.get("offer_title", "What happens next"), "text": t.get("offer", "We start small, with a fixed scope pilot that sits on top of what you already have and can be switched off at any time. The next step is a 15 minute video walkthrough.")})
+    return {"intro": {"title": t.get("intro_title", f"Welcome, {name}"), "text": t.get("intro", "This is a working concept we built for your business. I’ll walk you through it in under two minutes, or you can explore on your own and I’ll explain each part as you reach it.")}, "steps": steps}
+
+
 def build(cfg):
     R = Refs({k: tuple(v) for k, v in cfg.get("extra_sources", {}).items()})
     name = cfg["name"]
     out = []
     w = out.append
-    css = open(os.path.join(HERE, "base.css")).read() + open(os.path.join(HERE, "extra.css")).read()
+    css = open(os.path.join(HERE, "base.css")).read() + open(os.path.join(HERE, "extra.css")).read() + open(os.path.join(HERE, "tour.css")).read()
     w(f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -85,7 +104,7 @@ def build(cfg):
 </head>
 <body>
 <div class="notice" role="note"><strong>Concept preview</strong> prepared by Wrapid Solutions for {e(name)}. This is not your live site and nothing here sends data anywhere.</div>
-<header class="hero"><div class="wrap">
+<header class="hero" data-tour="hero"><div class="wrap">
 <p class="practice"><b>{e(name)}</b>, {e(cfg["address_short"])}</p>
 <h1>{e(cfg["headline"])}</h1>
 <p class="lede">{e(cfg["lede"])}</p>
@@ -107,7 +126,7 @@ def build(cfg):
 
     # Figures
     calc = cfg["calc"]
-    w('<section class="figures" aria-labelledby="h-figures"><div class="wrap">')
+    w('<section class="figures" data-tour="figures" aria-labelledby="h-figures"><div class="wrap">')
     w(f'<h2 id="h-figures">{e(cfg.get("figures_title", "What the gaps are likely costing"))}</h2>')
     w(f'<p class="intro">{e(cfg.get("figures_intro", "These figures come from published research, not from your business. The calculator starts from conservative assumptions, so replace them with your own numbers to see your real picture."))}</p>')
     facts = cfg.get("facts", [])
@@ -167,7 +186,7 @@ def build(cfg):
             today += f'<span class="cost">{e(demo["today_ref"][0])}{R.sup(demo["today_ref"][1])}</span>'
         today += "</div>"
         intro = "".join(f"<p>{e(p)}</p>" for p in demo.get("paras", []))
-        w(f'<section class="demo" aria-labelledby="h-d{n}"><div class="wrap demo-grid"><div><p class="step">{n}</p><h2 id="h-d{n}">{e(demo["title"])}</h2>{intro}')
+        w(f'<section class="demo" data-tour="d{n}" aria-labelledby="h-d{n}"><div class="wrap demo-grid"><div><p class="step">{n}</p><h2 id="h-d{n}">{e(demo["title"])}</h2>{intro}')
         if kind == "redesign":
             if demo.get("fixes"):
                 w('<ul class="fixes">' + "".join(f"<li>{x}</li>" for x in demo["fixes"]) + "</ul>")
@@ -213,7 +232,7 @@ def build(cfg):
     for k in list(SOURCES) + list(cfg.get("extra_sources", {})):
         if f"[[{k}]]" in extra:
             extra = extra.replace(f"[[{k}]]", R.sup(k))
-    w(f'''<section class="offer" aria-labelledby="h-offer"><div class="wrap offer-grid"><div><h2 id="h-offer">{e(of.get("title", "A small pilot, live in about a week"))}</h2><p style="color:var(--ink-soft);max-width:46ch">{e(of["intro"])}</p>{extra}</div><ul class="terms">{terms}</ul></div></section>
+    w(f'''<section class="offer" data-tour="offer" aria-labelledby="h-offer"><div class="wrap offer-grid"><div><h2 id="h-offer">{e(of.get("title", "A small pilot, live in about a week"))}</h2><p style="color:var(--ink-soft);max-width:46ch">{e(of["intro"])}</p>{extra}</div><ul class="terms">{terms}</ul></div></section>
 </main>''')
     src = "".join(f'<li id="s-{k}"><a href="{e(R.lookup(k)[1])}">{e(R.lookup(k)[0])}</a></li>' for k in R.order)
     w(f'<footer><div class="wrap">Concept preview by Wrapid Solutions. Business details are taken from {e(cfg["domain"])}. Booking slots, messages and calculator defaults are examples only.<ol>{src}</ol></div></footer>')
@@ -229,7 +248,9 @@ def build(cfg):
     }
     data = json.dumps(js_cfg).replace("</", "<\\/")
     w(f'<script id="cfg" type="application/json">{data}</script>')
-    w("<script>" + open(os.path.join(HERE, "pilot.js")).read() + "</script></body></html>")
+    w(f'<script id="tour" type="application/json">{json.dumps(tour_cfg(cfg)).replace("</", "<\\/")}</script>')
+    w("<script>" + open(os.path.join(HERE, "pilot.js")).read() + "</script>")
+    w("<script>" + open(os.path.join(HERE, "tour.js")).read() + "</script></body></html>")
     return "\n".join(out)
 
 

@@ -220,11 +220,75 @@ sup a{text-decoration:none;font-size:11px}
   .rd-services,.rd-info{grid-template-columns:1fr}
   .rd-nav{flex-wrap:wrap}
 }
+
+/* Wrapid guide: floating tour that follows the page */
+.wg-rail{position:fixed;right:28px;top:16vh;bottom:16vh;width:4px;border-radius:4px;background:rgba(24,35,47,.10);z-index:60}
+.wg-rail-fill{position:absolute;left:0;top:0;width:100%;border-radius:4px;background:linear-gradient(180deg,#8E5E6E,#6F8C80);height:0;transition:height .25s linear}
+.wg-dot{position:absolute;left:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;border:2px solid rgba(24,35,47,.25);cursor:pointer;padding:0;transition:transform .3s,border-color .3s,background .3s}
+.wg-dot:hover{transform:scale(1.35)}
+.wg-dot.done{background:#8E5E6E;border-color:#8E5E6E}
+.wg-dot.on{transform:scale(1.5);border-color:#8E5E6E}
+.wg-dot span{position:absolute;right:18px;top:50%;transform:translate(6px,-50%);white-space:nowrap;font:500 12px var(--body);color:#18232F;background:#fff;border:1px solid #CFD7DD;border-radius:6px;padding:3px 8px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.wg-dot:hover span,.wg-dot:focus-visible span{opacity:1;transform:translate(0,-50%)}
+
+.wg-orb{position:fixed;right:12px;z-index:62;width:36px;height:36px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:radial-gradient(circle at 32% 30%,#fff 0 8%,transparent 30%),conic-gradient(from 0deg,#8E5E6E,#C79AA7,#6F8C80,#3A6EA5,#8E5E6E);
+  box-shadow:0 0 0 4px rgba(255,255,255,.9),0 10px 30px -6px rgba(142,94,110,.7);
+  transition:top .7s cubic-bezier(.34,1.56,.64,1)}
+.wg-orb::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(142,94,110,.35);animation:wg-pulse 2.6s ease-out infinite}
+.wg-orb::after{content:"";position:absolute;inset:3px;border-radius:50%;background:inherit;filter:blur(6px);opacity:.6;animation:wg-spin 6s linear infinite}
+@keyframes wg-pulse{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.6);opacity:0}}
+@keyframes wg-spin{to{transform:rotate(360deg)}}
+
+.wg-card{position:fixed;right:66px;z-index:61;width:330px;max-width:calc(100vw - 80px);
+  background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:16px 16px 14px;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 30px 60px -20px rgba(24,35,47,.45),0 0 0 1px rgba(24,35,47,.06);
+  transform-origin:right center;transition:top .7s cubic-bezier(.34,1.56,.64,1),opacity .35s,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.wg-card.hide{opacity:0;transform:translateX(24px) scale(.9);pointer-events:none}
+.wg-card::after{content:"";position:absolute;right:-7px;top:22px;width:14px;height:14px;background:inherit;border-right:1px solid rgba(24,35,47,.06);border-top:1px solid rgba(24,35,47,.06);transform:rotate(45deg)}
+.wg-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.wg-step{font:600 12px var(--body);color:#8E5E6E}
+.wg-title{font-family:var(--display);font-size:20px;line-height:1.2;margin:0 0 6px;color:#18232F}
+.wg-text{font-size:14.5px;line-height:1.55;color:#33414E;min-height:3.1em;margin:0}
+.wg-text .cur{display:inline-block;width:2px;height:1em;background:#8E5E6E;vertical-align:-2px;margin-left:1px;animation:wg-blink 1s steps(1) infinite}
+@keyframes wg-blink{50%{opacity:0}}
+.wg-think{display:inline-flex;gap:4px;padding:6px 0}
+.wg-think i{width:7px;height:7px;border-radius:50%;background:#8E5E6E;animation:wg-bounce 1s infinite ease-in-out}
+.wg-think i:nth-child(2){animation-delay:.15s}.wg-think i:nth-child(3){animation-delay:.3s}
+@keyframes wg-bounce{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-5px);opacity:1}}
+.wg-close{margin-left:auto;border:0;background:transparent;color:#6B7884;font:500 13px var(--body);cursor:pointer;padding:2px 4px;border-radius:6px}
+.wg-close:hover{color:#18232F;background:rgba(24,35,47,.06)}
+.wg-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.wg-btn{border:0;border-radius:999px;padding:8px 14px;font:600 13px var(--body);cursor:pointer;background:#18232F;color:#fff;transition:transform .15s}
+.wg-btn:hover{transform:translateY(-1px)}
+.wg-btn.ghost{background:rgba(24,35,47,.07);color:#18232F}
+.wg-progress{height:3px;border-radius:3px;background:rgba(24,35,47,.08);margin-top:12px;overflow:hidden}
+.wg-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8E5E6E,#6F8C80);transition:width .5s}
+
+/* Section spotlight */
+[data-tour]{position:relative}
+.wg-mark{position:absolute;left:max(8px,calc(50% - 600px));top:0;width:4px;height:0;border-radius:4px;background:linear-gradient(180deg,#8E5E6E,#6F8C80);box-shadow:0 0 18px rgba(142,94,110,.6);transition:height .9s cubic-bezier(.22,1,.36,1);pointer-events:none}
+[data-tour].wg-on>.wg-mark{height:100%}
+
+@media (max-width:860px){
+  .wg-rail{display:none}
+  .wg-orb{right:16px;top:auto!important;bottom:16px;width:44px;height:44px}
+  .wg-card{right:12px;left:12px;width:auto;max-width:none;top:auto!important;bottom:72px;transform-origin:bottom right}
+  .wg-card.hide{transform:translateY(20px) scale(.96)}
+  .wg-card::after{right:24px;top:auto;bottom:-7px;transform:rotate(135deg)}
+  .wg-mark{left:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  .wg-orb,.wg-card,.wg-mark,.wg-rail-fill{transition:none!important}
+  .wg-orb::before,.wg-orb::after,.wg-think i,.wg-text .cur{animation:none!important}
+}
+@media print{.wg-rail,.wg-orb,.wg-card,.wg-mark{display:none}}
 </style>
 </head>
 <body>
 <div class="notice" role="note"><strong>Concept preview</strong> prepared by Wrapid Solutions for Laser Lounge Med Spa. This is not your live site and nothing here sends data anywhere.</div>
-<header class="hero"><div class="wrap">
+<header class="hero" data-tour="hero"><div class="wrap">
 <p class="practice"><b>Laser Lounge Med Spa</b>, 2002 Williams Dr, Georgetown, TX</p>
 <h1>Your clients book at 9pm. Your phones stop at 5.</h1>
 <p class="lede">Online booking is already in place, which puts you ahead of many med spas. The gaps are the questions people have before they book, the calls that come in after hours, and a homepage still carrying past offers. Below is a refreshed homepage and two additions, built with your own treatments, team and hours.</p>
@@ -239,7 +303,7 @@ sup a{text-decoration:none;font-size:11px}
 </div></header>
 <main>
 
-<section class="figures" aria-labelledby="h-figures"><div class="wrap">
+<section class="figures" data-tour="figures" aria-labelledby="h-figures"><div class="wrap">
 <h2 id="h-figures">What the closed hours are likely costing</h2>
 <p class="intro">These figures come from published research, not from your business. The calculator starts from conservative assumptions, so replace them with your own numbers to see your real picture.</p>
 <div class="facts">
@@ -267,7 +331,7 @@ sup a{text-decoration:none;font-size:11px}
 <div class="values"><h3>What one recovered client can be worth</h3><p class="sub">National average physician fees per treatment from the American Society of Plastic Surgeons, 2023. Injectable clients usually return several times a year, so their yearly value is a multiple of these figures.<sup><a href="#s-asps23">8</a></sup></p><div id="vRows"></div></div>
 </div></section>
 
-<section class="demo" aria-labelledby="h-d1"><div class="wrap demo-grid"><div><p class="step">1</p><h2 id="h-d1">A homepage that stays current on its own</h2><p>Your own headline, team and treatments, arranged so a visitor on a phone can see what you offer and book in two taps. Offers live in one place, so nothing out of date stays on the homepage.</p>
+<section class="demo" data-tour="d1" aria-labelledby="h-d1"><div class="wrap demo-grid"><div><p class="step">1</p><h2 id="h-d1">A homepage that stays current on its own</h2><p>Your own headline, team and treatments, arranged so a visitor on a phone can see what you offer and book in two taps. Offers live in one place, so nothing out of date stays on the homepage.</p>
 <ul class="fixes"><li><b>Black Friday deals are still on the homepage.</b></li><li><b>Placeholder links</b> such as “[1]” and service menus that link to “#”.</li><li><b>Instagram posts repeat</b> in the page.</li><li><b>The reviews widget shows reviews but no overall score</b>, so your five star reviews are easy to miss.</li></ul>
 <div class="now"><b>Today:</b> visitors see past offers and a few broken links before they reach your treatments.</div></div>
 <div class="browser" aria-label="Homepage concept"><div class="browser-bar"><i></i><i></i><i></i><span>laserloungemedspa.com</span></div>
@@ -277,14 +341,14 @@ sup a{text-decoration:none;font-size:11px}
 <div class="rd-info"><div><b>Hours</b>Mon to Thu 9am to 5:30pm, Fri 9am to 5pm</div><div><b>Visit</b>2002 Williams Dr, Georgetown, TX 78628</div><div><b>Call</b><a href="tel:+15128632118">(512) 863-2118</a></div></div></div></div>
 </div></section>
 
-<section class="demo" aria-labelledby="h-d2"><div class="wrap demo-grid"><div><p class="step">2</p><h2 id="h-d2">An assistant that answers before people book</h2><p>It knows your treatments, team, hours and booking link, and answers the questions that stop people booking at night. Anything medical goes to your team.</p><p>Try asking about Morpheus8, weight loss, Botox or weekend hours.</p>
+<section class="demo" data-tour="d2" aria-labelledby="h-d2"><div class="wrap demo-grid"><div><p class="step">2</p><h2 id="h-d2">An assistant that answers before people book</h2><p>It knows your treatments, team, hours and booking link, and answers the questions that stop people booking at night. Anything medical goes to your team.</p><p>Try asking about Morpheus8, weight loss, Botox or weekend hours.</p>
 <div class="now"><b>Today:</b> there is no chat on the site, so questions after 5pm wait until the next working day.<span class="cost">Nearly half of online medical bookings happen between 5pm and 9am.<sup><a href="#s-zocdoc">1</a></sup></span></div></div>
 <div class="phone" aria-label="Chat assistant demo"><div class="phone-head"><div class="avatar" aria-hidden="true">L</div><div><b>Laser Lounge concierge</b><small>Replies instantly, day or night</small></div></div>
 <div class="msgs" id="msgs" aria-live="polite"></div><div class="chips" id="chips"></div>
 <form class="composer" id="composer"><label for="chatIn" style="position:absolute;left:-9999px">Type a question</label><input id="chatIn" autocomplete="off" placeholder="Ask a question or book"><button class="btn" type="submit">Send</button></form></div>
 </div></section>
 
-<section class="demo" aria-labelledby="h-d3"><div class="wrap demo-grid"><div><p class="step">3</p><h2 id="h-d3">Missed calls get a text within seconds</h2><p>When a call goes unanswered, during a treatment, at lunch or at the weekend, the caller gets a text with your booking link straight away.</p>
+<section class="demo" data-tour="d3" aria-labelledby="h-d3"><div class="wrap demo-grid"><div><p class="step">3</p><h2 id="h-d3">Missed calls get a text within seconds</h2><p>When a call goes unanswered, during a treatment, at lunch or at the weekend, the caller gets a text with your booking link straight away.</p>
 <ol class="timeline"><li><b>0 seconds</b>Call goes unanswered</li><li><b>30 seconds</b>Caller receives a text with a booking link</li><li><b>Next morning</b>Anyone who hasn’t booked appears on the call-back list</li><li><b>Day 3</b>A gentle follow-up text if they still haven’t booked</li></ol>
 <div class="now"><b>Today:</b> unanswered callers reach voicemail, and new clients rarely call back.<span class="cost"><b id="d3"></b> a month estimated lost from missed calls.</span></div></div>
 <div class="sms" aria-label="Missed call text back demo"><p class="sms-top">Saturday, 10:05 am</p><div class="call"><span><b>Laser Lounge Med Spa</b><br>(512) 863-2118</span><span class="missed">Missed call</span></div>
@@ -292,10 +356,11 @@ sup a{text-decoration:none;font-size:11px}
 <div class="sms-actions"><button class="btn alt" id="simCall" type="button">Replay the missed call</button></div></div>
 </div></section>
 
-<section class="offer" aria-labelledby="h-offer"><div class="wrap offer-grid"><div><h2 id="h-offer">A small pilot, live in about a week</h2><p style="color:var(--ink-soft);max-width:46ch">The homepage refresh and the automations can be done together or separately. Your PatientNow booking stays exactly as it is.</p></div><ul class="terms"><li><b>Start with one or all three</b><span>Most med spas begin with the assistant and missed call texts.</span></li><li><b>Works alongside your team</b><span>Your team stays in charge. Automation covers evenings, weekends and busy treatment times.</span></li><li><b>No health information handled</b><span>The pilot only uses names, contact details and appointment times. Medical questions always go to your staff.</span></li><li><b>Next step</b><span>A 15 minute video walkthrough using your real treatments and booking link.</span></li></ul></div></section>
+<section class="offer" data-tour="offer" aria-labelledby="h-offer"><div class="wrap offer-grid"><div><h2 id="h-offer">A small pilot, live in about a week</h2><p style="color:var(--ink-soft);max-width:46ch">The homepage refresh and the automations can be done together or separately. Your PatientNow booking stays exactly as it is.</p></div><ul class="terms"><li><b>Start with one or all three</b><span>Most med spas begin with the assistant and missed call texts.</span></li><li><b>Works alongside your team</b><span>Your team stays in charge. Automation covers evenings, weekends and busy treatment times.</span></li><li><b>No health information handled</b><span>The pilot only uses names, contact details and appointment times. Medical questions always go to your staff.</span></li><li><b>Next step</b><span>A 15 minute video walkthrough using your real treatments and booking link.</span></li></ul></div></section>
 </main>
 <footer><div class="wrap">Concept preview by Wrapid Solutions. Business details are taken from laserloungemedspa.com. Booking slots, messages and calculator defaults are examples only.<ol><li id="s-zocdoc"><a href="https://www.zocdoc.com/business/?p=2965">Zocdoc, patient booking data (after-hours bookings, 5pm to 9am)</a></li><li id="s-medecon"><a href="https://www.medicaleconomics.com/view/the-calls-your-practice-isn-t-answering-with-amol-nirgudkar-of-patient-prism">Medical Economics, “The calls your practice isn’t answering”, October 2026 (estimate by Patient Prism)</a></li><li id="s-realself"><a href="https://modernaesthetics.com/articles/2017-may-june/meeting-the-insane-unrealistic-beautiful-expectations-of-the-uberized-consumer">Modern Aesthetics, May/June 2017, citing RealSelf data</a></li><li id="s-hbr"><a href="https://www.retellai.com/blog/speed-to-lead">Summary of Harvard Business Review lead response research</a></li><li id="s-aafp"><a href="https://www.aafp.org/fpm/2005/0500/p49">Family Practice Management (AAFP), on new patient callers</a></li><li id="s-onet"><a href="https://www.onetonline.org/link/localwages/43-6013.00">O*NET, national wages for medical secretaries and administrative assistants</a></li><li id="s-solutionreach"><a href="https://www.solutionreach.com/guide/resources-missed-calls-cost-guide">Solutionreach, missed calls cost guide (staff time per call)</a></li><li id="s-asps23"><a href="https://plasticsurgery.org/Documents/News/Statistics/2023/cosmetic-procedures-average-cost-2023.pdf">ASPS 2023 Procedural Statistics, average surgeon/physician fees</a></li></ol></div></footer>
 <script id="cfg" type="application/json">{"hours": {"Mon": [[9, 17.5]], "Tue": [[9, 17.5]], "Wed": [[9, 17.5]], "Thu": [[9, 17.5]], "Fri": [[9, 17]]}, "slot_hours": {"Mon": [[9, 17.5]], "Tue": [[9, 17.5]], "Wed": [[9, 17.5]], "Thu": [[9, 17.5]], "Fri": [[9, 17]]}, "calc": {}, "values": [["Non HA fillers (Radiesse, Sculptra)", 901, 901, "per treatment"], ["Hyaluronic acid fillers", 715, 715, "per treatment"], ["Neuromodulators (Botox, Dysport)", 435, 435, "per treatment"]], "values_max": 901, "demos": [{"type": "redesign", "cost": null}, {"type": "assistant", "cost": null}, {"type": "missed", "cost": "calls"}], "chat": {"greeting": "Good evening. I\u2019m the Laser Lounge concierge. The spa is closed right now, but I can answer questions or help you book.", "chips": ["Ask about Morpheus8", "Weight loss options", "Botox or Dysport?", "Are you open weekends?"], "chips_after": ["Book an appointment", "Opening hours", "Where are you?"], "medical": "pain|swell|bleed|infect|recover|side effect|safe|pregnan|medication|allerg|complication|bruis|numb|fever|reaction", "handoff": "That\u2019s a question for our clinical team, so I won\u2019t guess. I\u2019ve flagged it for them. If it\u2019s urgent, please call (512) 863-2118, or 911 in an emergency.", "book_reply": "Great. You can book any time with our online scheduler: na02.patientnow.com/a/laserloungemedspa. Pick the treatment and a time that suits you.", "fallback": "I can help with treatments, opening hours, location and booking. For anything else, I\u2019ll pass your question to the team for a reply on the next working day.", "faqs": [{"k": ["hour", "open", "weekend", "saturday", "sunday", "close"], "a": "We\u2019re open Monday to Thursday 9am to 5:30pm and Friday 9am to 5pm, and closed at weekends. Online booking is open any time."}, {"k": ["where", "address", "locat", "park", "direction"], "a": "You\u2019ll find us at 2002 Williams Dr, Georgetown, TX 78628."}, {"k": ["weight", "semaglutide", "tirzepatide", "glp"], "a": "Our wellness programme includes semaglutide and tirzepatide, with semaglutide plans from $99 a month. A consultation confirms what suits you."}, {"k": ["morpheus"], "a": "Morpheus8 combines microneedling with radiofrequency to tighten and smooth skin. It\u2019s one of our most popular skin treatments."}, {"k": ["botox", "dysport", "wrinkle", "tox"], "a": "We offer both Botox and Dysport. Our injectors will recommend the right one for your goals at your appointment."}, {"k": ["filler", "restylane", "radiesse", "sculptra", "lip"], "a": "Filler options include Restylane, Radiesse and Sculptra, given by our certified aesthetic injectors."}, {"k": ["laser", "hair removal", "vein"], "a": "We offer laser hair removal and GentleMax Pro laser vein removal with our certified laser technician."}, {"k": ["emsculpt", "emsella", "body"], "a": "Body treatments include Emsculpt NEO for muscle and fat, and EMSELLA."}, {"k": ["price", "cost", "how much", "pay"], "a": "Prices depend on your treatment plan, so they\u2019re confirmed at your appointment. Payment options are listed on our website."}, {"k": ["who", "team", "injector", "nurse"], "a": "Laser Lounge was founded by Mary Bauer and Kathi Mezger. The team includes nurse practitioner Shelie Moore, MSN, FNP, injector Danielle O\u2019Neill and laser technician Jordan Rajotte."}]}}</script>
+<script id="tour" type="application/json">{"intro": {"title": "Welcome, Laser Lounge Med Spa", "text": "This is a working concept we built for your business. I\u2019ll walk you through it in under two minutes, or you can explore on your own and I\u2019ll explain each part as you reach it."}, "steps": [{"id": "hero", "label": "The gap", "title": "What we noticed", "text": "You already have online booking, which is great. The gaps are questions after 5pm, calls at weekends, and a homepage still showing past offers. The chart shows when clients can reach you."}, {"id": "figures", "label": "The numbers", "title": "Your numbers, not ours", "text": "These figures come from published research, with every source listed at the bottom. Move the sliders to match your real numbers and every dollar figure on the page updates."}, {"id": "d1", "label": "New homepage", "title": "A homepage that stays current on its own", "text": "Here is a preview of a refreshed homepage. On the left are the specific issues we found on your current site. On the right is how it could look, with buttons that work. Try Call or Book on your phone."}, {"id": "d2", "label": "Chat assistant", "title": "An assistant that answers before people book", "text": "This chat box is a working demo. Ask it a question the way a client would at 10pm. It answers from your own services and hours, and passes anything medical or unusual to your team."}, {"id": "d3", "label": "Missed call texts", "title": "Missed calls get a text within seconds", "text": "When nobody can answer the phone, the caller gets a text with a booking link within seconds. Press Replay to watch it happen."}, {"id": "offer", "label": "Next step", "title": "What happens next", "text": "We start small, with a fixed scope pilot that sits on top of what you already have and can be switched off at any time. The next step is a 15 minute video walkthrough."}]}</script>
 <script>
 (function(){
   var C=JSON.parse(document.getElementById("cfg").textContent);
@@ -401,5 +466,99 @@ sup a{text-decoration:none;font-size:11px}
     var a=document.createElement("span");a.className="amt";a.textContent=lo===hi?usd(lo)+(p[3]?" "+p[3]:""):usd(lo)+" to "+usd(hi);
     row.appendChild(n);row.appendChild(bar);row.appendChild(a);vr.appendChild(row);
   })}
+})();
+</script>
+<script>
+(function(){
+  var T=JSON.parse(document.getElementById("tour").textContent);
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var mobile=function(){return window.innerWidth<=860};
+  var secs=T.steps.map(function(s){return document.querySelector('[data-tour="'+s.id+'"]')});
+  var steps=T.steps.filter(function(s,i){return secs[i]});secs=secs.filter(Boolean);
+  if(!steps.length)return;
+  secs.forEach(function(el){var m=document.createElement("i");m.className="wg-mark";m.setAttribute("aria-hidden","true");el.insertBefore(m,el.firstChild)});
+
+  function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html!=null)n.innerHTML=html;return n}
+  var rail=el("div","wg-rail"),fill=el("div","wg-rail-fill");rail.appendChild(fill);
+  var dots=steps.map(function(s,i){var d=el("button","wg-dot");d.type="button";d.setAttribute("aria-label","Go to "+s.label);var sp=el("span");sp.textContent=s.label;d.appendChild(sp);d.onclick=function(){go(i,true)};rail.appendChild(d);return d});
+  var orb=el("button","wg-orb");orb.type="button";orb.setAttribute("aria-label","Open the page guide");
+  var card=el("div","wg-card hide");card.setAttribute("role","dialog");card.setAttribute("aria-label","Page guide");
+  card.innerHTML='<div class="wg-head"><span class="wg-step"></span><button class="wg-close" type="button" aria-label="Minimise guide">Hide</button></div><p class="wg-title"></p><p class="wg-text" aria-live="polite"></p><div class="wg-actions"></div><div class="wg-progress"><i></i></div>';
+  document.body.appendChild(rail);document.body.appendChild(card);document.body.appendChild(orb);
+  var $s=card.querySelector(".wg-step"),$t=card.querySelector(".wg-title"),$x=card.querySelector(".wg-text"),$a=card.querySelector(".wg-actions"),$p=card.querySelector(".wg-progress i");
+
+  var lock=0,started=false,active=-1,open=false,minimised=false,touring=false,typer=null,hideTimer=null,hover=false;
+  card.addEventListener("mouseenter",function(){hover=true;clearTimeout(hideTimer)});
+  card.addEventListener("mouseleave",function(){hover=false;schedule()});
+
+  function button(label,fn,ghost){var b=el("button","wg-btn"+(ghost?" ghost":""));b.type="button";b.textContent=label;b.onclick=fn;$a.appendChild(b);return b}
+  function type(text,done){
+    clearInterval(typer);$x.innerHTML="";
+    if(reduce){$x.textContent=text;done&&done();return}
+    $x.innerHTML='<span class="wg-think"><i></i><i></i><i></i></span>';
+    setTimeout(function(){
+      var i=0,span=el("span"),cur=el("span","cur");$x.innerHTML="";$x.appendChild(span);$x.appendChild(cur);
+      typer=setInterval(function(){i+=2;span.textContent=text.slice(0,i);if(i>=text.length){clearInterval(typer);cur.remove();done&&done()}},16);
+    },520);
+  }
+  function show(){open=true;card.classList.remove("hide");orb.setAttribute("aria-expanded","true")}
+  function hide(){open=false;card.classList.add("hide");orb.setAttribute("aria-expanded","false");clearTimeout(hideTimer)}
+  function schedule(){clearTimeout(hideTimer);if(touring||hover||mobile())return;hideTimer=setTimeout(function(){if(!hover&&!touring)hide()},11000)}
+
+  function render(i){
+    var s=steps[i];
+    $s.textContent=(i+1)+" of "+steps.length+" · "+s.label;
+    $t.textContent=s.title;$a.innerHTML="";$p.style.width=((i+1)/steps.length*100)+"%";
+    type(s.text,schedule);
+    if(i>0)button("Back",function(){touring=true;go(i-1,true)},true);
+    if(i<steps.length-1)button(touring?"Next":"Take the tour",function(){touring=true;go(i+1,true)});
+    else button("Finish",function(){touring=false;hide()});
+  }
+  function intro(){
+    $s.textContent="Your guide";$t.textContent=T.intro.title;$a.innerHTML="";$p.style.width="0";
+    type(T.intro.text);
+    button("Take the tour",function(){started=true;touring=true;go(0,true)});
+    button("I’ll explore",function(){started=true;hide()},true);
+    show();
+  }
+  function go(i,scroll){
+    active=i;secs.forEach(function(s,k){s.classList.toggle("wg-on",k===i)});
+    dots.forEach(function(d,k){d.classList.toggle("on",k===i);d.classList.toggle("done",k<i)});
+    if(scroll){lock=Date.now()+1100;var y=secs[i].getBoundingClientRect().top+window.scrollY-60;window.scrollTo({top:y,behavior:reduce?"auto":"smooth"})}
+    if(scroll||(started&&!minimised)){minimised=false;render(i);show()}
+  }
+
+  orb.onclick=function(){started=true;if(open){hide();minimised=true}else{minimised=false;active<0?intro():(render(active),show())}};
+  card.querySelector(".wg-close").onclick=function(){hide();minimised=true;touring=false};
+  document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&open){hide();minimised=true;touring=false}});
+
+  /* Position rail dots, follow scroll */
+  var railTop=0,railH=1,target=0,cur=0;
+  function layout(){
+    var r=rail.getBoundingClientRect();railTop=r.top;railH=r.height;
+    var max=document.documentElement.scrollHeight-window.innerHeight||1;
+    secs.forEach(function(s,k){var p=Math.min(1,Math.max(0,(s.getBoundingClientRect().top+window.scrollY-60)/max));dots[k].style.top=(p*100)+"%"});
+  }
+  function onScroll(){
+    var max=document.documentElement.scrollHeight-window.innerHeight||1,p=Math.min(1,window.scrollY/max);
+    fill.style.height=(p*100)+"%";target=railTop+p*railH;
+    var mid=window.innerHeight*0.42,found=-1;
+    secs.forEach(function(s,k){var r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid)found=k});
+    if(found>-1&&found!==active&&Date.now()>lock){
+      if(touring&&Math.abs(found-active)>1)touring=false;
+      go(found,false);
+    }
+  }
+  function tick(){
+    cur+= (target-cur)*(reduce?1:0.14);if(Math.abs(target-cur)<0.5)cur=target;
+    if(!mobile()){orb.style.top=Math.round(cur-18)+"px";card.style.top=Math.round(Math.max(12,Math.min(window.innerHeight-card.offsetHeight-12,cur-30)))+"px"}
+    requestAnimationFrame(tick);
+  }
+  window.addEventListener("resize",function(){layout();onScroll()});
+  window.addEventListener("scroll",onScroll,{passive:true});
+  setInterval(function(){if(lock&&Date.now()>lock){lock=0;onScroll()}},400);
+  window.addEventListener("load",function(){layout();onScroll()});
+  layout();onScroll();cur=target;tick();
+  setTimeout(function(){if(!started&&!open)intro()},900);
 })();
 </script></body></html>
