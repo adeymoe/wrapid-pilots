@@ -1,0 +1,75 @@
+{
+  "slug": "partner-blanka",
+  "title": "Wrapid x Blanka: premium stores for every new Blanka brand",
+  "partner": "Blanka",
+  "headline": "Every new Blanka brand launches with a store that looks premium on day one.",
+  "lede": "Blanka lets founders start a beauty line in minutes with no minimum orders. The slowest part of their launch is still the store itself. Wrapid gives each new brand a polished, ready-to-sell store and the follow-up emails and texts that turn first orders into repeat customers.",
+  "kit_title": "The launch kit each new brand receives",
+  "kit_intro": "A store template designed for beauty brands, set up for each founder with their name, colours and chosen products.",
+  "kit": [
+    ["Branded storefront", "A premium home page and product pages using the founder’s brand and Blanka products they choose."],
+    ["Launch checklist done for them", "Policies, shipping pages, contact details and payments set up, so the store is ready to sell."],
+    ["Abandoned bag recovery", "Shoppers who leave items in their bag get a friendly reminder email or text."],
+    ["Reorder reminders", "Customers are reminded to reorder before their product runs out."],
+    ["Welcome series", "New subscribers get a short series introducing the brand and its best sellers."],
+    ["Monthly founder report", "A simple summary of visits, orders, recovered bags and repeat customers."]
+  ],
+  "flow_intro": "Founders answer a short form. We do the rest.",
+  "flow": [
+    ["Founder signs up with Blanka", "They choose products and design labels as they do today."],
+    ["Short brand form", "Name, colours, logo, tone and which products to feature."],
+    ["We build and test", "The founder reviews a preview and approves it."],
+    ["Store live in 72 hours", "Ready to take orders, with automations switched on."]
+  ],
+  "sample": {
+    "kind": "store",
+    "title": "A sample brand store",
+    "paras": ["This is a made-up brand, built the way a new Blanka founder’s store would be. Add a product to the bag and open the bag to see the checkout step."],
+    "brand": "SOLENE",
+    "tagline": "Clean colour, made for every day.",
+    "sub": "A sample beauty brand for illustration only.",
+    "products": [["Lip Oil, Rose", "Sample product", "linear-gradient(135deg,#E9B8C2,#C77D8E)"], ["Glow Serum", "Sample product", "linear-gradient(135deg,#F3E3C8,#D9B98A)"], ["Lengthening Mascara", "Sample product", "linear-gradient(135deg,#9AA3AD,#3B4550)"], ["Cream Blush, Peony", "Sample product", "linear-gradient(135deg,#F2C6C2,#DE8E86)"]]
+  },
+  "sample2": {
+    "kind": "sms",
+    "title": "Bringing shoppers back",
+    "paras": ["When a shopper leaves items in their bag, they get a friendly reminder an hour later. A simple, timely reminder is one of the easiest ways to win back a sale."],
+    "when": "Today, 9:12 pm",
+    "from": "SOLENE",
+    "from_line": "Sample brand",
+    "event": "Bag left",
+    "sms1": "Hi Ana, your Lip Oil in Rose is still in your bag. We saved it for you: solene.example/bag",
+    "sms2": "Free shipping on orders over $40 this week.",
+    "reply": "Thanks! Ordering now"
+  },
+  "gains": [
+    ["More active brands", "Founders who launch with a strong store sell sooner, which means more product orders through Blanka."],
+    ["Fewer stalled sign-ups", "Founders who get stuck building a store often never launch. This removes that step."],
+    ["A premium image for your products", "Your products are shown in stores that look the part, which protects your brand."],
+    ["A partner you can refer", "Point founders to one trusted builder instead of a marketplace of unknown freelancers."]
+  ],
+  "offer_title": "Start with five founders",
+  "offer_intro": "We would build stores for five new Blanka founders at a reduced pilot price, so you can see how quickly they launch and start ordering.",
+  "terms": [
+    ["Pilot", "Five founder stores, each live within 72 hours of the brand form."],
+    ["Founder approval", "Nothing goes live until the founder signs off."],
+    ["Simple referral", "A link or listing in your founder resources. We handle every build and question."],
+    ["Next step", "A 20 minute call with your partnerships team."]
+  ],
+  "sources": [["Blanka on the Shopify App Store (no minimum orders, dropshipped)", "https://apps.shopify.com/blanka"]],
+  "tour": {
+    "intro": {"title": "Welcome, Blanka", "text": "This page shows how Wrapid could help every new Blanka founder launch a store that sells. As you scroll, I’ll explain each part in plain language."},
+    "steps": [
+      {"id": "headline", "label": "The idea", "title": "The idea in one line", "text": "Founders can start a product line with you in minutes, but building a good store takes them much longer. We would build it for them, quickly and to a high standard."},
+      {"id": "lede", "label": "Why it matters", "title": "Why this matters to Blanka", "text": "A founder who launches quickly starts ordering products from you sooner. A founder who gets stuck on the store may never order at all."},
+      {"id": "kit", "label": "The kit", "title": "What each new brand gets", "text": "These six boxes are the launch kit: the store itself, all the setup done for them, reminders for abandoned bags, reorder reminders, a welcome series and a monthly report."},
+      {"id": "flow", "label": "How it works", "title": "How a launch works", "text": "Founders keep using Blanka exactly as they do today. They fill in a short brand form, we build and test, they approve, and the store goes live within 72 hours."},
+      {"id": "sample", "label": "Sample store", "title": "A sample store", "text": "Next to this text is a sample brand store. The brand and products are made up, but it works the same way a real store would."},
+      {"id": "sample-widget", "label": "Try the store", "title": "Try it yourself", "text": "Add a product to the bag, then open the bag to see what happens after an order: the supplier prints and ships it, and the customer gets updates.", "at": 0.45},
+      {"id": "sample2", "label": "Bringing shoppers back", "title": "Recovering lost sales", "text": "This shows the reminder a shopper gets when they leave items in their bag. It is one of the simplest ways for a new brand to win back sales."},
+      {"id": "sample2-widget", "label": "The reminder", "title": "What the shopper receives", "text": "Press Replay to watch the reminder arrive and the shopper reply.", "at": 0.45},
+      {"id": "gains", "label": "What you gain", "title": "What Blanka gets from this", "text": "These four points are the benefits for you: more founders actually launching, fewer stalled sign-ups, your products shown in premium stores, and one trusted partner to refer."},
+      {"id": "offer", "label": "Next step", "title": "How we would start", "text": "We would start with five founders at a reduced pilot price. The next step is a short call with your partnerships team."}
+    ]
+  }
+}

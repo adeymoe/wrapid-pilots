@@ -1,0 +1,86 @@
+{
+  "slug": "partner-healthie",
+  "title": "Wrapid x Healthie: websites that fill practitioners’ calendars",
+  "partner": "Healthie",
+  "headline": "Healthie practices launch with a website that books clients, not just one that looks good.",
+  "lede": "Dietitians, coaches and wellness practitioners run their practice on Healthie, but many still struggle with the step before: getting new clients to find them and book. Wrapid builds each practice a simple, professional website designed to send bookings into their Healthie calendar.",
+  "kit_title": "The launch kit each practice receives",
+  "kit_intro": "A website template designed for solo and small practices, set up with each practitioner’s details, services and booking link.",
+  "kit": [
+    ["Practice website", "A clear, mobile friendly site with the practitioner’s story, services, credentials and a Book button."],
+    ["Booking that goes to Healthie", "Book buttons lead to the practice’s existing Healthie booking, so appointments land in one calendar."],
+    ["FAQ assistant", "Answers common non-clinical questions such as pricing, session length, telehealth and how to book."],
+    ["Intake reminders", "New clients are reminded to complete their intake forms before the first session."],
+    ["No-show reminders", "Text reminders before each appointment reduce missed sessions."],
+    ["Review requests", "Happy clients are asked for a review, which builds trust for new visitors."]
+  ],
+  "flow_intro": "Practitioners answer a short form. We do the rest.",
+  "flow": [
+    ["Practitioner on Healthie", "They keep running their practice on Healthie as today."],
+    ["Short practice form", "Services, bio, credentials, prices and their Healthie booking link."],
+    ["We build and test", "The practitioner reviews a preview and approves it."],
+    ["Live in 72 hours", "A website that sends bookings into their calendar from day one."]
+  ],
+  "sample": {
+    "kind": "assistant",
+    "title": "A sample practice assistant",
+    "paras": ["This sample is for a made-up nutrition practice. It answers practical questions and never gives clinical advice. Try asking about prices, telehealth or booking."],
+    "bot_name": "Sample practice assistant",
+    "chat": {
+      "greeting": "Hi, I’m the assistant for this sample nutrition practice. I can answer questions about sessions, prices and booking.",
+      "chips": ["Do you offer telehealth?", "How long is a session?", "Book a first session"],
+      "chips_after": ["Book a first session", "How much is a session?"],
+      "medical": "diagnos|medication|symptom|pain|pregnan|allerg|condition|disease|diabetes|blood|eating disorder|weight loss drug|prescri",
+      "handoff": "That’s a question for the practitioner, so I won’t give advice here. I’ve passed it on, and they’ll reply within one working day.",
+      "book_reply": "Great. Choose a time below for your first session and you’ll get a confirmation straight away.",
+      "fallback": "I can help with sessions, prices, telehealth and booking. For anything else, I’ll pass your question to the practitioner.",
+      "faqs": [
+        {"k": ["telehealth", "online", "video", "virtual"], "a": "Yes. Sessions can be in person or by secure video, whichever suits you."},
+        {"k": ["long", "length", "minutes"], "a": "First sessions are usually longer than follow ups. The exact length is shown when you book."},
+        {"k": ["price", "cost", "how much", "insurance"], "a": "Session prices and any insurance details are listed on the booking page. Each practice sets its own."},
+        {"k": ["intake", "form", "prepare"], "a": "After booking, you’ll get a link to complete a short intake form before your first session."},
+        {"k": ["cancel", "reschedule"], "a": "You can reschedule from your confirmation email. Each practice sets its own cancellation policy."}
+      ]
+    }
+  },
+  "sample2": {
+    "kind": "booking",
+    "title": "Booking a first session",
+    "paras": ["The website’s Book button leads to the practice’s booking. This sample shows the experience a new client would have."],
+    "for_label": "Session type",
+    "button": "Book session",
+    "done": "Session booked",
+    "options": ["First consultation (video)", "First consultation (in person)", "Follow up session", "Not sure yet"]
+  },
+  "slot_hours": {"Mon": [[9, 17]], "Tue": [[9, 17]], "Wed": [[12, 19]], "Thu": [[9, 17]], "Fri": [[9, 13]]},
+  "gains": [
+    ["Practices that grow", "Practitioners who get more bookings stay longer on Healthie and grow into bigger plans."],
+    ["Less support load", "Website and marketing questions go to us, not your support team."],
+    ["A trusted partner to recommend", "One proven builder for practices that ask how to get more clients."],
+    ["Consistent experience", "Clients move smoothly from a practice’s website into Healthie booking and intake."]
+  ],
+  "offer_title": "Start with ten practices",
+  "offer_intro": "We would build websites for ten Healthie practices at a reduced pilot price, so both of us can see the effect on their bookings.",
+  "terms": [
+    ["Pilot", "Ten practice websites, each live within 72 hours of the practice form."],
+    ["Clinical boundaries", "The assistant only answers practical questions. Anything clinical is passed to the practitioner."],
+    ["Practitioner approval", "Nothing goes live until the practitioner signs off."],
+    ["Next step", "A 20 minute call with your partnerships or ecosystem team."]
+  ],
+  "sources": [["Healthie named best all-in-one platform in a 2026 white-label telehealth review", "https://www.blaze.tech/post/white-label-telehealth-platform"]],
+  "tour": {
+    "intro": {"title": "Welcome, Healthie", "text": "This page shows how Wrapid could help practices on Healthie get more clients from their website. As you scroll, I’ll explain each part in plain language."},
+    "steps": [
+      {"id": "headline", "label": "The idea", "title": "The idea in one line", "text": "Practitioners run their practice on Healthie, but many don’t have a website that brings in bookings. We would build one for each practice, quickly and to the same standard."},
+      {"id": "lede", "label": "Why it matters", "title": "Why this matters to Healthie", "text": "Practices that get more clients stay with Healthie longer and grow. A website that sends bookings straight into their Healthie calendar helps with that."},
+      {"id": "kit", "label": "The kit", "title": "What each practice gets", "text": "These six boxes are the kit: a practice website, booking that goes into Healthie, a question assistant, intake reminders, appointment reminders and review requests."},
+      {"id": "flow", "label": "How it works", "title": "How a launch works", "text": "Practitioners keep using Healthie as they do today. They fill in a short form, we build and test, they approve, and the site goes live within 72 hours."},
+      {"id": "sample", "label": "Sample assistant", "title": "A sample practice assistant", "text": "Next to this text is a working sample for a made-up nutrition practice. It answers practical questions and never gives clinical advice."},
+      {"id": "sample-widget", "label": "Try the chat", "title": "Try it yourself", "text": "Tap a suggestion or ask a question the way a new client would. If you ask something clinical, watch it pass the question to the practitioner.", "at": 0.45},
+      {"id": "sample2", "label": "Sample booking", "title": "Booking a first session", "text": "This shows how a new client books their first session from the website."},
+      {"id": "sample2-widget", "label": "Try booking", "title": "Try booking", "text": "Pick a session type, a day and a time, then press the button to see the confirmation.", "at": 0.45},
+      {"id": "gains", "label": "What you gain", "title": "What Healthie gets from this", "text": "These four points are the benefits for you: practices that grow, less support load, a trusted partner to recommend, and a smoother journey from website to Healthie."},
+      {"id": "offer", "label": "Next step", "title": "How we would start", "text": "We would start with ten practices at a reduced pilot price. The next step is a short call with your partnerships team."}
+    ]
+  }
+}

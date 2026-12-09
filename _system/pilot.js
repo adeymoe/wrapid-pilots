@@ -1,6 +1,6 @@
 
 (function(){
-  var C=JSON.parse(document.getElementById("cfg").textContent);
+  var C=JSON.parse(document.getElementById("cfg").textContent);C.demos=C.demos||[];
   var $=function(id){return document.getElementById(id)};
   var usd=function(n){return "$"+Math.round(n).toLocaleString("en-US")};
   var DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
@@ -89,7 +89,7 @@
       var v=dm.cost==="forms"?forms*lost*wk*conv*val:dm.cost==="calls"?calls*miss*lost*wk*conv*val:rev;el.textContent=usd(v)});
   }
   ids.forEach(function(id){if($(id))$(id).addEventListener("input",calc)});
-  calc();
+  if($("cCalls"))calc();
 
   /* Value rows */
   var vr=$("vRows");
