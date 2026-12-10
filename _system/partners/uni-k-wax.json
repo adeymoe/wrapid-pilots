@@ -1,0 +1,287 @@
+{
+ "slug": "partner-uni-k-wax",
+ "title": "Wrapid x Uni K Wax: bookings and rebooking for every center",
+ "partner": "Uni K Wax",
+ "headline": "Every Uni K Wax center fills its book, and keeps it full.",
+ "lede": "Uni K Wax operates a growing network of waxing centers. Each center lives on waxing services that come back every four to six weeks. Wrapid gives every location a ready made kit that answers questions, books new clients and reminds regulars to rebook on time, built once to your brand rules.",
+ "kit_title": "The kit each center receives",
+ "kit_intro": "Six pieces, built once to your brand standards, then set up for each location with its own details.",
+ "kit": [
+  [
+   "Local center page",
+   "Address, hours, team, services and a clear Book button, in your brand, ready for local search."
+  ],
+  [
+   "Chat assistant",
+   "Answers common questions day and night from brand approved answers. Anything about skin reactions goes to the team."
+  ],
+  [
+   "Rebooking reminders",
+   "Regulars get a friendly text when their next waxing is due, with a one tap booking link."
+  ],
+  [
+   "Missed call texts",
+   "Unanswered calls get a text with a booking link within seconds, so busy front desks lose fewer new clients."
+  ],
+  [
+   "Review requests",
+   "After each visit, happy clients are asked for a Google review, which helps each location rank locally."
+  ],
+  [
+   "Weekly owner report",
+   "Each owner gets a simple weekly summary: new clients, rebookings, missed calls followed up and new reviews."
+  ]
+ ],
+ "flow_intro": "Your team does one handover per spa. We do the rest.",
+ "flow": [
+  [
+   "Brand kit, once",
+   "You share brand rules and approved wording one time."
+  ],
+  [
+   "Short form per center",
+   "Each owner sends address, hours, team and booking link."
+  ],
+  [
+   "We build and test",
+   "The owner reviews a preview. Nothing goes live without approval."
+  ],
+  [
+   "Live in 72 hours",
+   "Everything works from day one, and we look after it monthly."
+  ]
+ ],
+ "sample": {
+  "kind": "assistant",
+  "title": "A center's assistant, answering at 10pm",
+  "paras": [
+   "This sample shows the assistant a Uni K Wax location would get. It uses example details. Try asking about prices, first visits or booking."
+  ],
+  "bot_name": "Sample Uni K Wax concierge",
+  "chat": {
+   "greeting": "Hi, welcome. I can answer questions about waxing services, first visits and booking.",
+   "chips": [
+    "How often should I wax?",
+    "First visit tips?",
+    "Book a first visit"
+   ],
+   "chips_after": [
+    "Book a first visit",
+    "How often should I wax?"
+   ],
+   "medical": "allerg|reaction|infect|pregnan|medication|rash|swell|irritat|burn",
+   "handoff": "That’s a question for our trained team, so I won’t guess. I’ve passed it on and they’ll reply on the next working day.",
+   "book_reply": "Great. Choose a time below and you’ll get a text confirmation straight away.",
+   "fallback": "I can help with services, opening hours, first visits and booking. For anything else, I’ll pass your question to the team.",
+   "faqs": [
+    {
+     "k": [
+      "often",
+      "weeks",
+      "how long between"
+     ],
+     "a": "Most clients come back every four to six weeks, which keeps hair growth in a regular cycle."
+    },
+    {
+     "k": [
+      "first",
+      "new",
+      "prepare",
+      "grow"
+     ],
+     "a": "For a first visit, let hair grow a little so the wax can grip. Your specialist will guide you."
+    },
+    {
+     "k": [
+      "price",
+      "cost",
+      "membership",
+      "package"
+     ],
+     "a": "Prices depend on the area and location. Ask about packages for regular visits."
+    },
+    {
+     "k": [
+      "hour",
+      "open",
+      "weekend"
+     ],
+     "a": "This sample center is open Monday to Saturday, and online booking is open any time."
+    },
+    {
+     "k": [
+      "men",
+      "male"
+     ],
+     "a": "Yes, we wax for both men and women."
+    }
+   ]
+  }
+ },
+ "sample2": {
+  "kind": "sms",
+  "title": "Bringing regulars back on time",
+  "paras": [
+   "Most of a center's income comes from regulars. When a client is due for their next visit, they get a friendly reminder with a booking link, so fewer slip away."
+  ],
+  "when": "Day 28 after last visit, 11:15 am",
+  "from": "Uni K Wax",
+  "from_line": "Sample location",
+  "event": "Rebook due",
+  "sms1": "Hi Dana, it’s about four weeks since your last wax, the perfect time to come back. Book here: unikwax.example/rebook",
+  "sms2": "Staying on schedule makes each visit quicker and smoother.",
+  "reply": "Booking now, thank you"
+ },
+ "slot_hours": {
+  "Mon": [
+   [
+    10,
+    19
+   ]
+  ],
+  "Tue": [
+   [
+    10,
+    19
+   ]
+  ],
+  "Wed": [
+   [
+    10,
+    19
+   ]
+  ],
+  "Thu": [
+   [
+    10,
+    19
+   ]
+  ],
+  "Fri": [
+   [
+    9,
+    18
+   ]
+  ],
+  "Sat": [
+   [
+    9,
+    16
+   ]
+  ]
+ },
+ "gains": [
+  [
+   "More rebookings per location",
+   "Automatic reminders bring regulars back on schedule, which is where most recurring revenue comes from."
+  ],
+  [
+   "Faster ramp for new owners",
+   "New locations capture bookings and reviews from opening day."
+  ],
+  [
+   "Brand consistency",
+   "Every location uses the same approved wording and flows, set once by your team."
+  ],
+  [
+   "Visibility",
+   "Weekly reports per location show who is converting and who needs support."
+  ]
+ ],
+ "offer_title": "Start with one location",
+ "offer_intro": "We would set up the full kit for one center at no cost, so you can judge the results before any wider rollout.",
+ "terms": [
+  [
+   "Free pilot",
+   "One center, full kit, live within 72 hours of handover."
+  ],
+  [
+   "Your approval at every step",
+   "Nothing goes live without sign off from your team and the owner."
+  ],
+  [
+   "Light on data",
+   "The kit uses names, contact details and appointment times only."
+  ],
+  [
+   "Next step",
+   "A 20 minute call with your operations or marketing lead."
+  ]
+ ],
+ "sources": [
+  [
+   "IFPG top beauty franchises list, April 2026 (Uni K Wax)",
+   "https://www.ifpg.org/top-franchises/hair-care-beauty-salons-franchise"
+  ]
+ ],
+ "tour": {
+  "intro": {
+   "title": "Welcome, Uni K Wax",
+   "text": "This page shows how Wrapid could help every Uni K Wax center book new clients and keep regulars coming back. As you scroll, I’ll explain each part in plain language."
+  },
+  "steps": [
+   {
+    "id": "headline",
+    "label": "The idea",
+    "title": "The idea in one line",
+    "text": "Every center depends on new clients finding it and regulars coming back on time. We would give each location the same ready made kit to do both, without extra work for your team."
+   },
+   {
+    "id": "lede",
+    "label": "Why now",
+    "title": "Why this matters",
+    "text": "Waxing services bring clients back every four to six weeks. When a regular forgets to rebook, that income quietly disappears. Automatic reminders fix that."
+   },
+   {
+    "id": "kit",
+    "label": "The kit",
+    "title": "What each center gets",
+    "text": "These six boxes are the kit: a local page, an assistant that answers questions, rebooking reminders, texts for missed calls, review requests and a weekly report for the owner."
+   },
+   {
+    "id": "flow",
+    "label": "How it works",
+    "title": "How a launch works",
+    "text": "You share your brand rules once. Each owner sends a short form, we build and test, the owner approves, and it goes live within 72 hours."
+   },
+   {
+    "id": "sample",
+    "label": "Sample assistant",
+    "title": "A sample of the assistant",
+    "text": "Next to this text is a working sample of the assistant. It uses made up details. Questions about reactions or sensitivities are always passed to the team."
+   },
+   {
+    "id": "sample-widget",
+    "label": "Try the chat",
+    "title": "Try it yourself",
+    "text": "Tap a suggestion or type a question, the way a client would late at night, and watch it answer in seconds.",
+    "at": 0.45
+   },
+   {
+    "id": "sample2",
+    "label": "Rebooking",
+    "title": "Bringing regulars back",
+    "text": "This shows the reminder a regular gets when their next visit is due. It is one of the simplest ways to protect recurring income."
+   },
+   {
+    "id": "sample2-widget",
+    "label": "The reminder",
+    "title": "What the client receives",
+    "text": "Press Replay to watch the reminder arrive and the client book.",
+    "at": 0.45
+   },
+   {
+    "id": "gains",
+    "label": "What you gain",
+    "title": "What Uni K Wax gets from this",
+    "text": "These four points are the benefits for you: more rebookings, faster ramp for new owners, consistent branding and clear reporting by location."
+   },
+   {
+    "id": "offer",
+    "label": "Next step",
+    "title": "How we would start",
+    "text": "We would start with one center for free, so you can see the results before deciding anything else. The next step is a short call."
+   }
+  ]
+ }
+}

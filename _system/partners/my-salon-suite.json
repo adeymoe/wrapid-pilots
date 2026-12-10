@@ -1,0 +1,280 @@
+{
+ "slug": "partner-my-salon-suite",
+ "title": "Wrapid x My Salon Suite: bookings and rebooking for every suite location",
+ "partner": "My Salon Suite",
+ "headline": "Every My Salon Suite suite location fills its book, and keeps it full.",
+ "lede": "My Salon Suite reached 365 locations as of 2025, up 49% over three years. Each suite location lives on hair, nail and beauty appointments that come back every few weeks. Wrapid gives every location a ready made kit that answers questions, books new clients and reminds regulars to rebook on time, built once to your brand rules.",
+ "kit_title": "The kit each suite location receives",
+ "kit_intro": "Six pieces, built once to your brand standards, then set up for each location with its own details.",
+ "kit": [
+  [
+   "Pro page for every suite owner",
+   "Each professional gets a simple branded page with services, prices and a Book button, set up in a day."
+  ],
+  [
+   "Chat assistant",
+   "Answers common questions day and night from brand approved answers. Anything about skin reactions goes to the team."
+  ],
+  [
+   "Rebooking reminders",
+   "Regulars get a friendly text when their next hair, is due, with a one tap booking link."
+  ],
+  [
+   "Missed call texts",
+   "Unanswered calls get a text with a booking link within seconds, so busy front desks lose fewer new clients."
+  ],
+  [
+   "Review requests",
+   "After each visit, happy clients are asked for a Google review, which helps each location rank locally."
+  ],
+  [
+   "Weekly owner report",
+   "Each owner gets a simple weekly summary: new clients, rebookings, missed calls followed up and new reviews."
+  ]
+ ],
+ "flow_intro": "Your team does one handover per spa. We do the rest.",
+ "flow": [
+  [
+   "Brand kit, once",
+   "You share brand rules and approved wording one time."
+  ],
+  [
+   "Short form per suite location",
+   "Each owner sends address, hours, team and booking link."
+  ],
+  [
+   "We build and test",
+   "The owner reviews a preview. Nothing goes live without approval."
+  ],
+  [
+   "Live in 72 hours",
+   "Everything works from day one, and we look after it monthly."
+  ]
+ ],
+ "sample": {
+  "kind": "assistant",
+  "title": "A suite location's assistant, answering at 10pm",
+  "paras": [
+   "This sample shows the assistant a My Salon Suite location would get. It uses example details. Try asking about prices, first visits or booking."
+  ],
+  "bot_name": "Sample My Salon Suite concierge",
+  "chat": {
+   "greeting": "Hi, welcome. I can answer questions about hair, nail and beauty appointments, first visits and booking.",
+   "chips": [
+    "Are any suites available?",
+    "What services are here?",
+    "Book an appointment"
+   ],
+   "chips_after": [
+    "Book an appointment",
+    "Are any suites available?"
+   ],
+   "medical": "allerg|reaction|infect|pregnan|medication|rash|swell|irritat|burn",
+   "handoff": "That’s a question for our trained team, so I won’t guess. I’ve passed it on and they’ll reply on the next working day.",
+   "book_reply": "Great. Choose a time below and you’ll get a text confirmation straight away.",
+   "fallback": "I can help with services, opening hours, first visits and booking. For anything else, I’ll pass your question to the team.",
+   "faqs": [
+    {
+     "k": [
+      "suite",
+      "rent",
+      "lease",
+      "own salon"
+     ],
+     "a": "Each suite is a private salon for an independent professional. Ask about available suites at this location."
+    },
+    {
+     "k": [
+      "price",
+      "cost"
+     ],
+     "a": "Each professional sets their own prices. Their booking page shows them."
+    },
+    {
+     "k": [
+      "hour",
+      "open",
+      "weekend"
+     ],
+     "a": "Professionals set their own hours, and online booking is open any time."
+    },
+    {
+     "k": [
+      "service",
+      "hair",
+      "nail",
+      "lash",
+      "brow"
+     ],
+     "a": "This location has professionals offering hair, nails, lashes, brows and more."
+    }
+   ]
+  }
+ },
+ "sample2": {
+  "kind": "sms",
+  "title": "Bringing regulars back on time",
+  "paras": [
+   "Most of a suite location's income comes from regulars. When a client is due for their next visit, they get a friendly reminder with a booking link, so fewer slip away."
+  ],
+  "when": "Five weeks after last visit, 6:20 pm",
+  "from": "My Salon Suite",
+  "from_line": "Sample location",
+  "event": "Rebook due",
+  "sms1": "Hi Lena, it’s been five weeks since your last colour with Ari. Want your usual Friday slot? suite.example/ari",
+  "sms2": "Reply STOP to opt out.",
+  "reply": "Yes please, Friday works"
+ },
+ "slot_hours": {
+  "Mon": [
+   [
+    10,
+    19
+   ]
+  ],
+  "Tue": [
+   [
+    10,
+    19
+   ]
+  ],
+  "Wed": [
+   [
+    10,
+    19
+   ]
+  ],
+  "Thu": [
+   [
+    10,
+    19
+   ]
+  ],
+  "Fri": [
+   [
+    9,
+    18
+   ]
+  ],
+  "Sat": [
+   [
+    9,
+    16
+   ]
+  ]
+ },
+ "gains": [
+  [
+   "More rebookings per location",
+   "Automatic reminders bring regulars back on schedule, which is where most recurring revenue comes from."
+  ],
+  [
+   "Faster ramp for new owners",
+   "New locations capture bookings and reviews from opening day."
+  ],
+  [
+   "Brand consistency",
+   "Every location uses the same approved wording and flows, set once by your team."
+  ],
+  [
+   "Visibility",
+   "Weekly reports per location show who is converting and who needs support."
+  ]
+ ],
+ "offer_title": "Start with one location",
+ "offer_intro": "We would set up the full kit for one suite location at no cost, so you can judge the results before any wider rollout.",
+ "terms": [
+  [
+   "Free pilot",
+   "One suite location, full kit, live within 72 hours of handover."
+  ],
+  [
+   "Your approval at every step",
+   "Nothing goes live without sign off from your team and the owner."
+  ],
+  [
+   "Light on data",
+   "The kit uses names, contact details and appointment times only."
+  ],
+  [
+   "Next step",
+   "A 20 minute call with your operations or marketing lead."
+  ]
+ ],
+ "sources": [
+  [
+   "Entrepreneur franchise directory, My Salon Suite (365 units, 2025)",
+   "https://entrepreneur.com/franchises/directory/my-salon-suite/334381"
+  ]
+ ],
+ "tour": {
+  "intro": {
+   "title": "Welcome, My Salon Suite",
+   "text": "This page shows how Wrapid could help every My Salon Suite suite location book new clients and keep regulars coming back. As you scroll, I’ll explain each part in plain language."
+  },
+  "steps": [
+   {
+    "id": "headline",
+    "label": "The idea",
+    "title": "The idea in one line",
+    "text": "Every suite location depends on new clients finding it and regulars coming back on time. We would give each location the same ready made kit to do both, without extra work for your team."
+   },
+   {
+    "id": "lede",
+    "label": "Why now",
+    "title": "Why this matters",
+    "text": "Hair, nail and beauty appointments bring clients back every few weeks. When a regular forgets to rebook, that income quietly disappears. Automatic reminders fix that."
+   },
+   {
+    "id": "kit",
+    "label": "The kit",
+    "title": "What each suite location gets",
+    "text": "These six boxes are the kit: a local page, an assistant that answers questions, rebooking reminders, texts for missed calls, review requests and a weekly report for the owner."
+   },
+   {
+    "id": "flow",
+    "label": "How it works",
+    "title": "How a launch works",
+    "text": "You share your brand rules once. Each owner sends a short form, we build and test, the owner approves, and it goes live within 72 hours."
+   },
+   {
+    "id": "sample",
+    "label": "Sample assistant",
+    "title": "A sample of the assistant",
+    "text": "Next to this text is a working sample of the assistant. It uses made up details. Questions about reactions or sensitivities are always passed to the team."
+   },
+   {
+    "id": "sample-widget",
+    "label": "Try the chat",
+    "title": "Try it yourself",
+    "text": "Tap a suggestion or type a question, the way a client would late at night, and watch it answer in seconds.",
+    "at": 0.45
+   },
+   {
+    "id": "sample2",
+    "label": "Rebooking",
+    "title": "Bringing regulars back",
+    "text": "This shows the reminder a regular gets when their next visit is due. It is one of the simplest ways to protect recurring income."
+   },
+   {
+    "id": "sample2-widget",
+    "label": "The reminder",
+    "title": "What the client receives",
+    "text": "Press Replay to watch the reminder arrive and the client book.",
+    "at": 0.45
+   },
+   {
+    "id": "gains",
+    "label": "What you gain",
+    "title": "What My Salon Suite gets from this",
+    "text": "These four points are the benefits for you: more rebookings, faster ramp for new owners, consistent branding and clear reporting by location."
+   },
+   {
+    "id": "offer",
+    "label": "Next step",
+    "title": "How we would start",
+    "text": "We would start with one suite location for free, so you can see the results before deciding anything else. The next step is a short call."
+   }
+  ]
+ }
+}

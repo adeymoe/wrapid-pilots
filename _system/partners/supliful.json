@@ -1,0 +1,214 @@
+{
+ "slug": "partner-supliful",
+ "title": "Wrapid x Supliful: launch ready stores for every new Supliful brand",
+ "partner": "Supliful",
+ "headline": "Every new Supliful brand launches with a store that looks trustworthy on day one.",
+ "lede": "Supliful lets founders start a supplement brand from 150+ US made products with no inventory. The slowest part of their launch is still the store itself. Wrapid gives each new brand a polished, ready to sell store and the follow up emails and texts that turn first orders into subscriptions.",
+ "kit_title": "The launch kit each new brand receives",
+ "kit_intro": "A store template designed for supplement brands, set up for each founder with their name, colours and chosen products.",
+ "kit": [
+  [
+   "Branded storefront",
+   "A clean home page and product pages using the founder’s brand and the Supliful products they choose."
+  ],
+  [
+   "Launch checklist done for them",
+   "Policies, shipping pages, contact details and payments set up, so the store is ready to sell."
+  ],
+  [
+   "Abandoned bag recovery",
+   "Shoppers who leave items in their bag get a friendly reminder email or text."
+  ],
+  [
+   "Reorder reminders",
+   "Customers are reminded to reorder before their bottle runs out, or offered a subscription."
+  ],
+  [
+   "Welcome series",
+   "New subscribers get a short series introducing the brand and its best sellers."
+  ],
+  [
+   "Monthly founder report",
+   "A simple summary of visits, orders, recovered bags and repeat customers."
+  ]
+ ],
+ "flow_intro": "Founders answer a short form. We do the rest.",
+ "flow": [
+  [
+   "Founder signs up with Supliful",
+   "They choose products and design labels as they do today."
+  ],
+  [
+   "Short brand form",
+   "Name, colours, logo, tone and which products to feature."
+  ],
+  [
+   "We build and test",
+   "The founder reviews a preview and approves it."
+  ],
+  [
+   "Store live in 72 hours",
+   "Ready to take orders, with automations switched on."
+  ]
+ ],
+ "sample": {
+  "kind": "store",
+  "title": "A sample brand store",
+  "paras": [
+   "This is a made up brand, built the way a new Supliful founder’s store would be. Add a product to the bag and open the bag to see the checkout step."
+  ],
+  "brand": "NORTHFIELD",
+  "tagline": "Everyday wellness, made simple.",
+  "sub": "A sample supplement brand for illustration only.",
+  "products": [
+   [
+    "Daily Greens",
+    "Sample product",
+    "linear-gradient(135deg,#BFD8B8,#6F9A6A)"
+   ],
+   [
+    "Magnesium Sleep",
+    "Sample product",
+    "linear-gradient(135deg,#C9C6E6,#7A74B8)"
+   ],
+   [
+    "Collagen Peptides",
+    "Sample product",
+    "linear-gradient(135deg,#F1DCC8,#C99A6E)"
+   ],
+   [
+    "Vitamin D3",
+    "Sample product",
+    "linear-gradient(135deg,#F6E7A8,#D8B640)"
+   ]
+  ]
+ },
+ "sample2": {
+  "kind": "sms",
+  "title": "Reorders before the bottle runs out",
+  "paras": [
+   "About 25 days after an order, customers get a friendly reminder to reorder, or switch to a subscription, so repeat sales happen without extra marketing."
+  ],
+  "when": "Day 25 after order, 8:30 am",
+  "from": "NORTHFIELD",
+  "from_line": "Sample brand",
+  "event": "Reorder due",
+  "sms1": "Hi Sam, your Daily Greens is probably running low. Reorder in one tap: northfield.example/reorder",
+  "sms2": "Switch to a subscription and save 10% on every order.",
+  "reply": "Subscribed, thanks"
+ },
+ "gains": [
+  [
+   "More active brands",
+   "Founders who launch with a strong store sell sooner, which means more product orders through Supliful."
+  ],
+  [
+   "Fewer stalled sign-ups",
+   "Founders who get stuck building a store often never launch. This removes that step."
+  ],
+  [
+   "A trustworthy image for your products",
+   "Supplements sell on trust. Your products are shown in clean, credible stores."
+  ],
+  [
+   "A partner you can refer",
+   "Point founders to one trusted builder instead of a marketplace of unknown freelancers."
+  ]
+ ],
+ "offer_title": "Start with five founders",
+ "offer_intro": "We would build stores for five new Supliful founders at a reduced pilot price, so you can see how quickly they launch and start ordering.",
+ "terms": [
+  [
+   "Pilot",
+   "Five founder stores, each live within 72 hours of the brand form."
+  ],
+  [
+   "Founder approval",
+   "Nothing goes live until the founder signs off."
+  ],
+  [
+   "Simple referral",
+   "A link or listing in your founder resources. We handle every build and question."
+  ],
+  [
+   "Next step",
+   "A 20 minute call with your partnerships team."
+  ]
+ ],
+ "sources": [
+  [
+   "Supliful on the Shopify App Store (150+ products, no minimums)",
+   "https://apps.shopify.com/reviews/2253340"
+  ]
+ ],
+ "tour": {
+  "intro": {
+   "title": "Welcome, Supliful",
+   "text": "This page shows how Wrapid could help every new Supliful founder launch a store that sells. As you scroll, I’ll explain each part in plain language."
+  },
+  "steps": [
+   {
+    "id": "headline",
+    "label": "The idea",
+    "title": "The idea in one line",
+    "text": "Founders can start a product line with you in minutes, but building a good store takes them much longer. We would build it for them, quickly and to a high standard."
+   },
+   {
+    "id": "lede",
+    "label": "Why it matters",
+    "title": "Why this matters to Supliful",
+    "text": "A founder who launches quickly starts ordering products from you sooner. A founder who gets stuck on the store may never order at all."
+   },
+   {
+    "id": "kit",
+    "label": "The kit",
+    "title": "What each new brand gets",
+    "text": "These six boxes are the launch kit: the store itself, all the setup done for them, reminders for abandoned bags, reorder reminders, a welcome series and a monthly report."
+   },
+   {
+    "id": "flow",
+    "label": "How it works",
+    "title": "How a launch works",
+    "text": "Founders keep using Supliful exactly as they do today. They fill in a short brand form, we build and test, they approve, and the store goes live within 72 hours."
+   },
+   {
+    "id": "sample",
+    "label": "Sample store",
+    "title": "A sample store",
+    "text": "Next to this text is a sample brand store. The brand and products are made up, but it works the same way a real store would."
+   },
+   {
+    "id": "sample-widget",
+    "label": "Try the store",
+    "title": "Try it yourself",
+    "text": "Add a product to the bag, then open the bag to see what happens after an order: Supliful fulfils it, and the customer gets updates.",
+    "at": 0.45
+   },
+   {
+    "id": "sample2",
+    "label": "Reorders",
+    "title": "Repeat orders",
+    "text": "This shows the reorder reminder a customer gets before their product runs out. Repeat orders are where supplement brands make their money."
+   },
+   {
+    "id": "sample2-widget",
+    "label": "The reminder",
+    "title": "What the shopper receives",
+    "text": "Press Replay to watch the reminder arrive and the shopper reply.",
+    "at": 0.45
+   },
+   {
+    "id": "gains",
+    "label": "What you gain",
+    "title": "What Supliful gets from this",
+    "text": "These four points are the benefits for you: more founders actually launching, fewer stalled sign-ups, your products shown in credible stores, and one trusted partner to refer."
+   },
+   {
+    "id": "offer",
+    "label": "Next step",
+    "title": "How we would start",
+    "text": "We would start with five founders at a reduced pilot price. The next step is a short call with your partnerships team."
+   }
+  ]
+ }
+}
