@@ -5,7 +5,7 @@ def franchise(slug, partner, unit, units_fact, src, service, cycle, chat_faqs, c
     c = copy.deepcopy(base)
     c.update(slug=slug, title=f"Wrapid x {partner}: bookings and rebooking for every {unit}", partner=partner)
     c["headline"] = f"Every {partner} {unit} fills its book, and keeps it full."
-    c["lede"] = f"{units_fact} Each {unit} lives on {service} that come back every {cycle}. Wrapid gives every location a ready made kit that answers questions, books new clients and reminds regulars to rebook on time, built once to your brand rules."
+    c["lede"] = f"{units_fact} Each {unit} relies on clients who come back for {service} every {cycle}. Wrapid gives every location a ready made kit that answers questions, books new clients and reminds regulars to rebook on time, built once to your brand rules."
     c["kit_title"] = f"The kit each {unit} receives"
     c["kit_intro"] = "Six pieces, built once to your brand standards, then set up for each location with its own details."
     kit = [
