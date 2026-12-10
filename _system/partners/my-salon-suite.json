@@ -47,8 +47,8 @@
    "The owner reviews a preview. Nothing goes live without approval."
   ],
   [
-   "Live in 72 hours",
-   "Everything works from day one, and we look after it monthly."
+   "Live in days, not months",
+   "Page and chat live within 72 hours. Texting switches on once US carrier approval clears, usually within two weeks."
   ]
  ],
  "sample": {
@@ -186,7 +186,7 @@
  "terms": [
   [
    "Free pilot",
-   "One suite location, full kit, live within 72 hours of handover."
+   "One suite location, page and chat live within 72 hours of handover, texting once carrier approval clears."
   ],
   [
    "Your approval at every step",
@@ -235,7 +235,7 @@
     "id": "flow",
     "label": "How it works",
     "title": "How a launch works",
-    "text": "You share your brand rules once. Each owner sends a short form, we build and test, the owner approves, and it goes live within 72 hours."
+    "text": "You share your brand rules once. Each owner sends a short form, we build and test, the owner approves, and the page goes live within 72 hours, with texting following once carrier approval clears."
    },
    {
     "id": "sample",

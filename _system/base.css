@@ -177,3 +177,4 @@ sup a{text-decoration:none;font-size:11px}
   .days{grid-template-columns:repeat(5,1fr)}
   .slots{grid-template-columns:repeat(3,1fr)}
 }
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}a.btn{display:inline-block;text-decoration:none}

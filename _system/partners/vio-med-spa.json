@@ -1,86 +1,294 @@
 {
-  "slug": "partner-vio-med-spa",
-  "title": "Wrapid x VIO Med Spa: a launch kit for every new spa",
-  "partner": "VIO Med Spa",
-  "headline": "Every new VIO Med Spa opens with bookings, answers and follow-up from day one.",
-  "lede": "VIO signed 19 new franchise owners in the first nine months of 2026. Each one opens into a market where clients research at night and expect instant answers. Wrapid gives every new spa a ready-made local launch kit, built to your brand rules and live within 72 hours of handover.",
-  "kit_title": "The launch kit each new spa receives",
-  "kit_intro": "Six pieces, built once to your brand standards, then set up for each new location with its own details.",
-  "kit": [
-    ["Local spa page", "Address, hours, team, services and a clear Book button, in VIO’s brand, ready for local search."],
-    ["Chat assistant", "Answers common questions day and night from brand-approved answers. Anything medical goes to the spa team."],
-    ["Booking connection", "Book buttons go straight to the spa’s scheduler, so nobody has to call back to arrange a consultation."],
-    ["Missed call texts", "Unanswered calls get a text with a booking link within seconds, so new spas don’t lose early enquiries."],
-    ["Review requests", "After each visit, clients are asked for a Google review, which helps a new location rank locally."],
-    ["Weekly owner report", "Each owner gets a simple weekly summary: enquiries, bookings, missed calls followed up and new reviews."]
+ "slug": "partner-vio-med-spa",
+ "title": "Wrapid x VIO Med Spa: a launch kit for every new spa",
+ "partner": "VIO Med Spa",
+ "headline": "Every new VIO Med Spa opens with bookings, answers and follow-up from day one.",
+ "lede": "VIO signed 19 new franchise owners in the first nine months of 2026. Each one opens into a market where clients research at night and expect instant answers. Wrapid gives every new spa a ready-made local launch kit, built to your brand rules and with the page live within 72 hours of handover.",
+ "kit_title": "The launch kit each new spa receives",
+ "kit_intro": "Six pieces, built once to your brand standards, then set up for each new location with its own details.",
+ "kit": [
+  [
+   "Local spa page",
+   "Address, hours, team, services and a clear Book button, in VIO’s brand, ready for local search."
   ],
-  "flow_intro": "Your team does one handover per spa. We do the rest.",
-  "flow": [
-    ["Brand kit, once", "You share brand rules and approved wording one time."],
-    ["Short form per spa", "Your opening team sends city, address, hours, team and phone."],
-    ["We build and test", "The owner reviews a preview. Nothing goes live without approval."],
-    ["Live in 72 hours", "The spa opens with everything working, and we look after it monthly."]
+  [
+   "Chat assistant",
+   "Answers common questions day and night from brand-approved answers. Anything medical goes to the spa team."
   ],
-  "sample": {
-    "kind": "assistant",
-    "title": "A new spa’s assistant, answering on opening week",
-    "paras": ["This sample shows the assistant a new location would get. It uses example services and hours. Try asking about Botox, opening hours or booking."],
-    "bot_name": "Sample VIO spa concierge",
-    "chat": {
-      "greeting": "Hi, welcome to our new spa. I can answer questions about treatments, opening hours and booking your first visit.",
-      "chips": ["Do you offer Botox?", "When are you open?", "Book a consultation"],
-      "chips_after": ["Book a consultation", "When are you open?"],
-      "medical": "pain|swell|bleed|infect|recover|side effect|safe|pregnan|medication|allerg|complication|bruis|numb|fever|reaction",
-      "handoff": "That’s a question for our clinical team, so I won’t guess. I’ve passed it to them and they’ll reply on the next working day.",
-      "book_reply": "Great. Choose a consultation time below and you’ll get a text confirmation straight away.",
-      "fallback": "I can help with treatments, opening hours, location and booking. For anything else, I’ll pass your question to the team.",
-      "faqs": [
-        {"k": ["botox", "tox", "wrinkle", "filler", "injectable"], "a": "Yes. We offer injectables including wrinkle relaxers and fillers, given under physician guidance. A consultation is the best first step."},
-        {"k": ["hour", "open", "weekend", "close"], "a": "This sample spa is open Monday to Saturday. Online booking is open any time, day or night."},
-        {"k": ["where", "address", "locat", "park"], "a": "Each spa’s assistant gives its own address, parking details and directions."},
-        {"k": ["price", "cost", "membership"], "a": "Pricing depends on your treatment plan and is confirmed at your consultation. Ask about memberships when you visit."},
-        {"k": ["laser", "hair removal", "skin", "facial"], "a": "We offer laser and skin treatments. Your provider will recommend the right one at your consultation."}
-      ]
+  [
+   "Booking connection",
+   "Book buttons go straight to the spa’s scheduler, so nobody has to call back to arrange a consultation."
+  ],
+  [
+   "Missed call texts",
+   "Unanswered calls get a text with a booking link within seconds, so new spas don’t lose early enquiries."
+  ],
+  [
+   "Review requests",
+   "After each visit, clients are asked for a Google review, which helps a new location rank locally."
+  ],
+  [
+   "Weekly owner report",
+   "Each owner gets a simple weekly summary: enquiries, bookings, missed calls followed up and new reviews."
+  ]
+ ],
+ "flow_intro": "Your team does one handover per spa. We do the rest.",
+ "flow": [
+  [
+   "Brand kit, once",
+   "You share brand rules and approved wording one time."
+  ],
+  [
+   "Short form per spa",
+   "Your opening team sends city, address, hours, team and phone."
+  ],
+  [
+   "We build and test",
+   "The owner reviews a preview. Nothing goes live without approval."
+  ],
+  [
+   "Live in days, not months",
+   "Page and chat live within 72 hours. Texting switches on once US carrier approval clears, usually within two weeks."
+  ]
+ ],
+ "sample": {
+  "kind": "assistant",
+  "title": "A new spa’s assistant, answering on opening week",
+  "paras": [
+   "This sample shows the assistant a new location would get. It uses example services and hours. Try asking about Botox, opening hours or booking."
+  ],
+  "bot_name": "Sample VIO spa concierge",
+  "chat": {
+   "greeting": "Hi, welcome to our new spa. I can answer questions about treatments, opening hours and booking your first visit.",
+   "chips": [
+    "Do you offer Botox?",
+    "When are you open?",
+    "Book a consultation"
+   ],
+   "chips_after": [
+    "Book a consultation",
+    "When are you open?"
+   ],
+   "medical": "pain|swell|bleed|infect|recover|side effect|safe|pregnan|medication|allerg|complication|bruis|numb|fever|reaction",
+   "handoff": "That’s a question for our clinical team, so I won’t guess. I’ve passed it to them and they’ll reply on the next working day.",
+   "book_reply": "Great. Choose a consultation time below and you’ll get a text confirmation straight away.",
+   "fallback": "I can help with treatments, opening hours, location and booking. For anything else, I’ll pass your question to the team.",
+   "faqs": [
+    {
+     "k": [
+      "botox",
+      "tox",
+      "wrinkle",
+      "filler",
+      "injectable"
+     ],
+     "a": "Yes. We offer injectables including wrinkle relaxers and fillers, given under physician guidance. A consultation is the best first step."
+    },
+    {
+     "k": [
+      "hour",
+      "open",
+      "weekend",
+      "close"
+     ],
+     "a": "This sample spa is open Monday to Saturday. Online booking is open any time, day or night."
+    },
+    {
+     "k": [
+      "where",
+      "address",
+      "locat",
+      "park"
+     ],
+     "a": "Each spa’s assistant gives its own address, parking details and directions."
+    },
+    {
+     "k": [
+      "price",
+      "cost",
+      "membership"
+     ],
+     "a": "Pricing depends on your treatment plan and is confirmed at your consultation. Ask about memberships when you visit."
+    },
+    {
+     "k": [
+      "laser",
+      "hair removal",
+      "skin",
+      "facial"
+     ],
+     "a": "We offer laser and skin treatments. Your provider will recommend the right one at your consultation."
     }
-  },
-  "sample2": {
-    "kind": "booking",
-    "title": "Booking a first consultation in under a minute",
-    "paras": ["Every Book button on the local page leads here. Pick a treatment, a day and a time to see what a new client experiences."],
-    "for_label": "Consultation for",
-    "button": "Book consultation",
-    "done": "Consultation booked",
-    "options": ["Injectables consultation", "Laser hair removal", "Skin rejuvenation", "Body contouring", "Not sure yet"]
-  },
-  "slot_hours": {"Mon": [[10, 19]], "Tue": [[10, 19]], "Wed": [[10, 19]], "Thu": [[10, 19]], "Fri": [[10, 18]], "Sat": [[9, 15]]},
-  "gains": [
-    ["Faster ramp for new owners", "New spas start capturing bookings and reviews from opening day, instead of building local marketing from scratch."],
-    ["Brand consistency", "Every location uses the same approved wording, design and flows, set once by your marketing team."],
-    ["Less work for your support team", "Owners get a tested kit, not a list of tools to set up. Your team handles one handover per spa."],
-    ["Visibility", "Weekly reports per location show which spas are converting enquiries and which need help."]
-  ],
-  "offer_title": "Start with one opening spa",
-  "offer_intro": "We would set up the full kit for one spa that is about to open, at no cost to that owner, so you can judge the results before any wider rollout.",
-  "terms": [
-    ["Free pilot", "One opening spa, full kit, live within 72 hours of handover."],
-    ["Your approval at every step", "Nothing goes live without sign off from your team and the owner."],
-    ["No health information handled", "The kit uses names, contact details and appointment times only. Medical questions always go to the spa’s clinical team."],
-    ["Next step", "A 20 minute call with your new store opening and marketing leads."]
-  ],
-  "sources": [["VIO Med Spa press release, 2026 Franchise Times Top 400 (19 new franchise owners in nine months)", "https://www.webull.com/news/15674146887500800"]],
-  "tour": {
-    "intro": {"title": "Welcome, VIO Med Spa", "text": "This page shows how Wrapid could help every new VIO spa open with bookings and follow-up already working. As you scroll, I’ll explain each part in plain language."},
-    "steps": [
-      {"id": "headline", "label": "The idea", "title": "The idea in one line", "text": "Every time you sign a new franchise owner, they need local marketing that works from opening day. We would give each one the same ready-made launch kit, so your team doesn’t have to build it every time."},
-      {"id": "lede", "label": "Why now", "title": "Why this matters now", "text": "You are signing new owners quickly. Each opening is a moment when a spa either captures its first clients online or loses them to competitors who answer faster."},
-      {"id": "kit", "label": "The kit", "title": "What each new spa gets", "text": "These six boxes are the launch kit. In short: a local page, an assistant that answers questions, booking that confirms instantly, texts for missed calls, review requests and a weekly report for the owner."},
-      {"id": "flow", "label": "How it works", "title": "How a launch works", "text": "These four steps show the process. You share your brand rules once. For each new spa, your opening team sends a short form. We build and test, the owner approves, and it goes live within 72 hours."},
-      {"id": "sample", "label": "Sample assistant", "title": "A sample of the assistant", "text": "Next to this text is a working sample of the assistant a new spa would get. It uses made-up details. Medical questions are always passed to the clinical team."},
-      {"id": "sample-widget", "label": "Try the chat", "title": "Try it yourself", "text": "Tap a suggestion or type a question, the way a new client would at 10pm, and watch it answer in seconds.", "at": 0.45},
-      {"id": "sample2", "label": "Sample booking", "title": "Booking a first visit", "text": "This shows how a new client books a consultation without calling. The spa gets the booking straight into its calendar."},
-      {"id": "sample2-widget", "label": "Try booking", "title": "Try booking", "text": "Choose a treatment, a day and a time, add a name, and press the button to see the confirmation a client would get.", "at": 0.45},
-      {"id": "gains", "label": "What you gain", "title": "What VIO gets from this", "text": "These four points are the benefits for you as the franchisor: faster ramp for new owners, consistent branding, less work for your support team, and clear reporting by location."},
-      {"id": "offer", "label": "Next step", "title": "How we would start", "text": "We would start with one spa that is about to open, for free, so you can see the results before deciding anything else. The next step is a short call with your opening and marketing leads."}
-    ]
+   ]
   }
+ },
+ "sample2": {
+  "kind": "booking",
+  "title": "Booking a first consultation in under a minute",
+  "paras": [
+   "Every Book button on the local page leads here. Pick a treatment, a day and a time to see what a new client experiences."
+  ],
+  "for_label": "Consultation for",
+  "button": "Book consultation",
+  "done": "Consultation booked",
+  "options": [
+   "Injectables consultation",
+   "Laser hair removal",
+   "Skin rejuvenation",
+   "Body contouring",
+   "Not sure yet"
+  ]
+ },
+ "slot_hours": {
+  "Mon": [
+   [
+    10,
+    19
+   ]
+  ],
+  "Tue": [
+   [
+    10,
+    19
+   ]
+  ],
+  "Wed": [
+   [
+    10,
+    19
+   ]
+  ],
+  "Thu": [
+   [
+    10,
+    19
+   ]
+  ],
+  "Fri": [
+   [
+    10,
+    18
+   ]
+  ],
+  "Sat": [
+   [
+    9,
+    15
+   ]
+  ]
+ },
+ "gains": [
+  [
+   "Faster ramp for new owners",
+   "New spas start capturing bookings and reviews from opening day, instead of building local marketing from scratch."
+  ],
+  [
+   "Brand consistency",
+   "Every location uses the same approved wording, design and flows, set once by your marketing team."
+  ],
+  [
+   "Less work for your support team",
+   "Owners get a tested kit, not a list of tools to set up. Your team handles one handover per spa."
+  ],
+  [
+   "Visibility",
+   "Weekly reports per location show which spas are converting enquiries and which need help."
+  ]
+ ],
+ "offer_title": "Start with one opening spa",
+ "offer_intro": "We would set up the full kit for one spa that is about to open, at no cost to that owner, so you can judge the results before any wider rollout.",
+ "terms": [
+  [
+   "Free pilot",
+   "One opening spa, page and chat live within 72 hours of handover, texting once carrier approval clears."
+  ],
+  [
+   "Your approval at every step",
+   "Nothing goes live without sign off from your team and the owner."
+  ],
+  [
+   "No health information handled",
+   "The kit uses names, contact details and appointment times only. Medical questions always go to the spa’s clinical team."
+  ],
+  [
+   "Next step",
+   "A 20 minute call with your new store opening and marketing leads."
+  ]
+ ],
+ "sources": [
+  [
+   "VIO Med Spa press release, 2026 Franchise Times Top 400 (19 new franchise owners in nine months)",
+   "https://www.webull.com/news/15674146887500800"
+  ]
+ ],
+ "tour": {
+  "intro": {
+   "title": "Welcome, VIO Med Spa",
+   "text": "This page shows how Wrapid could help every new VIO spa open with bookings and follow-up already working. As you scroll, I’ll explain each part in plain language."
+  },
+  "steps": [
+   {
+    "id": "headline",
+    "label": "The idea",
+    "title": "The idea in one line",
+    "text": "Every time you sign a new franchise owner, they need local marketing that works from opening day. We would give each one the same ready-made launch kit, so your team doesn’t have to build it every time."
+   },
+   {
+    "id": "lede",
+    "label": "Why now",
+    "title": "Why this matters now",
+    "text": "You are signing new owners quickly. Each opening is a moment when a spa either captures its first clients online or loses them to competitors who answer faster."
+   },
+   {
+    "id": "kit",
+    "label": "The kit",
+    "title": "What each new spa gets",
+    "text": "These six boxes are the launch kit. In short: a local page, an assistant that answers questions, booking that confirms instantly, texts for missed calls, review requests and a weekly report for the owner."
+   },
+   {
+    "id": "flow",
+    "label": "How it works",
+    "title": "How a launch works",
+    "text": "These four steps show the process. You share your brand rules once. For each new spa, your opening team sends a short form. We build and test, the owner approves, and the page goes live within 72 hours, with texting following once carrier approval clears."
+   },
+   {
+    "id": "sample",
+    "label": "Sample assistant",
+    "title": "A sample of the assistant",
+    "text": "Next to this text is a working sample of the assistant a new spa would get. It uses made-up details. Medical questions are always passed to the clinical team."
+   },
+   {
+    "id": "sample-widget",
+    "label": "Try the chat",
+    "title": "Try it yourself",
+    "text": "Tap a suggestion or type a question, the way a new client would at 10pm, and watch it answer in seconds.",
+    "at": 0.45
+   },
+   {
+    "id": "sample2",
+    "label": "Sample booking",
+    "title": "Booking a first visit",
+    "text": "This shows how a new client books a consultation without calling. The spa gets the booking straight into its calendar."
+   },
+   {
+    "id": "sample2-widget",
+    "label": "Try booking",
+    "title": "Try booking",
+    "text": "Choose a treatment, a day and a time, add a name, and press the button to see the confirmation a client would get.",
+    "at": 0.45
+   },
+   {
+    "id": "gains",
+    "label": "What you gain",
+    "title": "What VIO gets from this",
+    "text": "These four points are the benefits for you as the franchisor: faster ramp for new owners, consistent branding, less work for your support team, and clear reporting by location."
+   },
+   {
+    "id": "offer",
+    "label": "Next step",
+    "title": "How we would start",
+    "text": "We would start with one spa that is about to open, for free, so you can see the results before deciding anything else. The next step is a short call with your opening and marketing leads."
+   }
+  ]
+ }
 }

@@ -4,6 +4,8 @@
 Usage: python3 _system/build.py _system/configs/<slug>.json
 Writes <slug>/index.html at the repo root.
 """
+BOOKING = "https://calendly.com/jubileenelson/30min"
+LANDING = "https://wrapid-pilots.vercel.app/"
 import html, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -147,7 +149,7 @@ def build(cfg):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Concept preview for {e(name)}</title>
+<title>Revenue Leak Report for {e(name)}</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/400-italic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css">
@@ -156,7 +158,7 @@ def build(cfg):
 <style>{css}</style>
 </head>
 <body>
-<div class="notice" role="note"><strong>Concept preview</strong> prepared by Wrapid Solutions for {e(name)}. This is not your live site and nothing here sends data anywhere.</div>
+<div class="notice" role="note"><strong>Revenue Leak Report</strong> prepared by <a href="{LANDING}" style="color:inherit">Wrapid Solutions</a> for {e(name)}. This is a working preview, not your live site, and nothing here sends data anywhere.</div>
 <header class="hero"><div class="wrap">
 <p class="practice"><b>{e(name)}</b>, {e(cfg["address_short"])}</p>
 <h1 data-tour="headline">{e(cfg["headline"])}</h1>
@@ -282,13 +284,15 @@ def build(cfg):
     of = cfg["offer"]
     terms = "".join(f"<li><b>{e(a)}</b><span>{e(b)}</span></li>" for a, b in of["terms"])
     extra = f'<p style="max-width:46ch;margin-top:18px">{of["value_html"]}</p>' if of.get("value_html") else ""
+    loom = f'<a class="btn alt" href="{e(cfg["loom"])}" target="_blank" rel="noopener">Watch the 2 minute walkthrough</a>' if cfg.get("loom") else ""
+    cta = f'<div class="cta-row"><a class="btn" href="{BOOKING}" target="_blank" rel="noopener">Book a 15 minute walkthrough</a>{loom}</div>'
     for k in list(SOURCES) + list(cfg.get("extra_sources", {})):
         if f"[[{k}]]" in extra:
             extra = extra.replace(f"[[{k}]]", R.sup(k))
-    w(f'''<section class="offer" data-tour="offer" aria-labelledby="h-offer"><div class="wrap offer-grid"><div><h2 id="h-offer">{e(of.get("title", "A small pilot, live in about a week"))}</h2><p style="color:var(--ink-soft);max-width:46ch">{e(of["intro"])}</p>{extra}</div><ul class="terms">{terms}</ul></div></section>
+    w(f'''<section class="offer" data-tour="offer" aria-labelledby="h-offer"><div class="wrap offer-grid"><div><h2 id="h-offer">{e(of.get("title", "Start with a 60 day founding client pilot"))}</h2><p style="color:var(--ink-soft);max-width:46ch">{e(of["intro"])}</p>{extra}{cta}</div><ul class="terms">{terms}</ul></div></section>
 </main>''')
     src = "".join(f'<li id="s-{k}"><a href="{e(R.lookup(k)[1])}">{e(R.lookup(k)[0])}</a></li>' for k in R.order)
-    w(f'<footer><div class="wrap">Concept preview by Wrapid Solutions. Business details are taken from {e(cfg["domain"])}. Booking slots, messages and calculator defaults are examples only.<ol>{src}</ol></div></footer>')
+    w(f'<footer><div class="wrap">Revenue Leak Report by <a href="{LANDING}">Wrapid Solutions</a>, hello@wrapidsolutions.co.uk. Business details are taken from {e(cfg["domain"])}. Booking slots, messages and calculator defaults are examples only.<ol>{src}</ol></div></footer>')
 
     js_cfg = {
         "hours": hours if (hours and cfg.get("show_week", True)) else None,

@@ -1,0 +1,276 @@
+{
+ "slug": "sample-med-spa",
+ "name": "Juniper Aesthetics",
+ "domain": "juniper.example",
+ "address": "Sample City, USA",
+ "address_short": "a sample med spa, USA",
+ "phone": "(555) 010-0199",
+ "tel": "+15550100199",
+ "headline": "Clients book at 9pm. Most front desks stop at 5.",
+ "lede": "This is a sample Revenue Leak Report for a fictional med spa. Every real report is built for one business, using its own hours, treatments and booking link, and shows where enquiries slip away and what that may cost in dollars.",
+ "hours": {
+  "Mon": [
+   [
+    9,
+    17.5
+   ]
+  ],
+  "Tue": [
+   [
+    9,
+    17.5
+   ]
+  ],
+  "Wed": [
+   [
+    9,
+    17.5
+   ]
+  ],
+  "Thu": [
+   [
+    9,
+    17.5
+   ]
+  ],
+  "Fri": [
+   [
+    9,
+    17
+   ]
+  ]
+ },
+ "hours_text": "Mon to Thu 9 to 5:30, Fri 9 to 5",
+ "money_text": "a month in treatments that could be going to other med spas, using conservative industry figures.",
+ "figures_title": "What the closed hours are likely costing",
+ "facts": [
+  "zocdoc",
+  "medecon",
+  "realself",
+  "hbr"
+ ],
+ "calc": {
+  "calls": 35,
+  "miss": 20,
+  "forms": 5,
+  "lost": 30,
+  "conv": 50,
+  "val": 600,
+  "val_min": 100,
+  "val_max": 3000,
+  "val_step": 25,
+  "wage": 22,
+  "labels": {
+   "calls": "New client calls per week",
+   "miss": "Calls that go unanswered",
+   "forms": "Consultation requests and messages per week",
+   "lost": "Missed callers and late replies that go elsewhere",
+   "conv": "Enquiries that become paying clients",
+   "val": "Average first visit spend"
+  },
+  "miss_note": "Includes lunch, treatment time and weekends.",
+  "lost_note": "New callers rarely leave a message or call back.[[aafp]]",
+  "val_note": "See average injectable fees below.",
+  "outputs": {
+   "missed": "new client calls unanswered",
+   "lost": "potential clients lost to slow or no response",
+   "rev": "treatment revenue at risk per month"
+  },
+  "method": "missed calls plus enquiries, multiplied by the share that go elsewhere, then by your conversion and average first visit spend."
+ },
+ "values": {
+  "title": "What one recovered client can be worth",
+  "intro": "National average physician fees per treatment from the American Society of Plastic Surgeons, 2023. Injectable clients usually return several times a year, so their yearly value is a multiple of these figures.",
+  "source": "asps23",
+  "rows": [
+   [
+    "Non HA fillers (Radiesse, Sculptra)",
+    901,
+    901,
+    "per treatment"
+   ],
+   [
+    "Hyaluronic acid fillers",
+    715,
+    715,
+    "per treatment"
+   ],
+   [
+    "Neuromodulators (Botox, Dysport)",
+    435,
+    435,
+    "per treatment"
+   ]
+  ]
+ },
+ "demos": [
+  {
+   "type": "assistant",
+   "title": "An assistant that answers before people book",
+   "paras": [
+    "It knows your treatments, team, hours and booking link, and answers the questions that stop people booking at night. Anything medical goes to your team.",
+    "Try asking about Morpheus8, weight loss, Botox or weekend hours."
+   ],
+   "today": "there is no chat on the site, so questions after 5pm wait until the next working day.",
+   "today_ref": [
+    "Nearly half of online medical bookings happen between 5pm and 9am.",
+    "zocdoc"
+   ],
+   "bot_name": "Juniper concierge",
+   "chat": {
+    "greeting": "Good evening. I’m the Juniper concierge. The spa is closed right now, but I can answer questions or help you book.",
+    "chips": [
+     "Ask about Morpheus8",
+     "Weight loss options",
+     "Botox or Dysport?",
+     "Are you open weekends?"
+    ],
+    "chips_after": [
+     "Book an appointment",
+     "Opening hours",
+     "Where are you?"
+    ],
+    "medical": "pain|swell|bleed|infect|recover|side effect|safe|pregnan|medication|allerg|complication|bruis|numb|fever|reaction",
+    "handoff": "That’s a question for our clinical team, so I won’t guess. I’ve flagged it for them. If it’s urgent, please call (555) 010-0199, or 911 in an emergency.",
+    "book_reply": "Great. You can book any time with our online scheduler: juniper.example/book. Pick the treatment and a time that suits you.",
+    "fallback": "I can help with treatments, opening hours, location and booking. For anything else, I’ll pass your question to the team for a reply on the next working day.",
+    "faqs": [
+     {
+      "k": [
+       "hour",
+       "open",
+       "weekend",
+       "saturday",
+       "sunday",
+       "close"
+      ],
+      "a": "We’re open Monday to Thursday 9am to 5:30pm and Friday 9am to 5pm, and closed at weekends. Online booking is open any time."
+     },
+     {
+      "k": [
+       "where",
+       "address",
+       "locat",
+       "park",
+       "direction"
+      ],
+      "a": "You’ll find us at Sample City, USA."
+     },
+     {
+      "k": [
+       "weight",
+       "semaglutide",
+       "tirzepatide",
+       "glp"
+      ],
+      "a": "Our wellness programme includes semaglutide and tirzepatide, with semaglutide plans from $99 a month. A consultation confirms what suits you."
+     },
+     {
+      "k": [
+       "morpheus"
+      ],
+      "a": "Morpheus8 combines microneedling with radiofrequency to tighten and smooth skin. It’s one of our most popular skin treatments."
+     },
+     {
+      "k": [
+       "botox",
+       "dysport",
+       "wrinkle",
+       "tox"
+      ],
+      "a": "We offer both Botox and Dysport. Our injectors will recommend the right one for your goals at your appointment."
+     },
+     {
+      "k": [
+       "filler",
+       "restylane",
+       "radiesse",
+       "sculptra",
+       "lip"
+      ],
+      "a": "Filler options include Restylane, Radiesse and Sculptra, given by our certified aesthetic injectors."
+     },
+     {
+      "k": [
+       "laser",
+       "hair removal",
+       "vein"
+      ],
+      "a": "We offer laser hair removal and GentleMax Pro laser vein removal with our certified laser technician."
+     },
+     {
+      "k": [
+       "emsculpt",
+       "emsella",
+       "body"
+      ],
+      "a": "Body treatments include Emsculpt NEO for muscle and fat, and EMSELLA."
+     },
+     {
+      "k": [
+       "price",
+       "cost",
+       "how much",
+       "pay"
+      ],
+      "a": "Prices depend on your treatment plan, so they’re confirmed at your appointment. Payment options are listed on our website."
+     },
+     {
+      "k": [
+       "who",
+       "team",
+       "injector",
+       "nurse"
+      ],
+      "a": "Juniper was founded by Mary Bauer and Kathi Mezger. The team includes nurse practitioner Shelie Moore, MSN, FNP, injector Danielle O’Neill and laser technician Jordan Rajotte."
+     }
+    ]
+   }
+  },
+  {
+   "type": "missed",
+   "title": "Missed calls get a text within seconds",
+   "paras": [
+    "When a call goes unanswered, during a treatment, at lunch or at the weekend, the caller gets a text with your booking link straight away."
+   ],
+   "today": "unanswered callers reach voicemail, and new clients rarely call back.",
+   "cost": "calls",
+   "cost_text": "a month estimated lost from missed calls.",
+   "when": "Saturday, 10:05 am",
+   "short": "Juniper Aesthetics",
+   "sms1": "Hi, this is Juniper Aesthetics. Sorry we missed your call. You can book any time here: juniper.example/book",
+   "sms2": "Or reply with your question and our team will get back to you first thing Monday.",
+   "reply": "Do you have openings for Botox next week?"
+  }
+ ],
+ "offer": {
+  "intro": "Every report ends with a small, fixed scope pilot that works on top of the booking system you already use. Nothing changes until you approve it.",
+  "terms": [
+   [
+    "Start with one or all three",
+    "Most med spas begin with the assistant and missed call texts."
+   ],
+   [
+    "Works alongside your team",
+    "Your team stays in charge. Automation covers evenings, weekends and busy treatment times."
+   ],
+   [
+    "No health information handled",
+    "The pilot only uses names, contact details and appointment times. Medical questions always go to your staff."
+   ],
+   [
+    "Next step",
+    "A 15 minute video walkthrough using your real treatments and booking link."
+   ]
+  ]
+ },
+ "tour": {
+  "headline": "This is a sample report for a made up med spa. The chart shows the hours when clients can reach the front desk, and the hours when they can't."
+ },
+ "words": {
+  "client": "client",
+  "business": "med spa",
+  "rivals": "med spas",
+  "value": "treatment"
+ }
+}

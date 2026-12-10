@@ -70,7 +70,7 @@ def build(c):
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/400-italic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css">
 <style>{css}</style></head><body>
-<div class="notice" role="note"><strong>Partnership concept</strong> prepared by Wrapid Solutions for {e(P)}. The sample below uses made-up details and sends no data anywhere.</div>
+<div class="notice" role="note"><strong>Partnership concept</strong> prepared by <a href="https://wrapid-pilots.vercel.app/" style="color:inherit">Wrapid Solutions</a> for {e(P)}. The sample below uses made-up details and sends no data anywhere.</div>
 <header class="hero"><div class="wrap">
 <p class="practice"><b>Wrapid Solutions</b>, a proposal for {e(P)}</p>
 <h1 data-tour="headline">{e(c["headline"])}</h1>
@@ -123,9 +123,9 @@ def build(c):
         w(f"<div><b>{e(a)}</b><span>{e(b)}</span></div>")
     w("</div></div></section>")
     terms = "".join(f"<li><b>{e(a)}</b><span>{e(b)}</span></li>" for a, b in c["terms"])
-    w(f'<section class="offer" data-tour="offer"><div class="wrap offer-grid"><div><h2>{e(c["offer_title"])}</h2><p style="color:var(--ink-soft);max-width:46ch">{e(c["offer_intro"])}</p></div><ul class="terms">{terms}</ul></div></section></main>')
+    w(f'<section class="offer" data-tour="offer"><div class="wrap offer-grid"><div><h2>{e(c["offer_title"])}</h2><p style="color:var(--ink-soft);max-width:46ch">{e(c["offer_intro"])}</p><div class="cta-row"><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 20 minute call</a></div></div><ul class="terms">{terms}</ul></div></section></main>')
     src = "".join(f'<li><a href="{e(u)}">{e(t)}</a></li>' for t, u in c.get("sources", []))
-    w(f'<footer><div class="wrap">Partnership concept by Wrapid Solutions. The sample business, products and messages are made up for illustration.{"<ol>" + src + "</ol>" if src else ""}</div></footer>')
+    w(f'<footer><div class="wrap">Partnership concept by Wrapid Solutions, hello@wrapidsolutions.co.uk. The sample business, products and messages are made up for illustration.{"<ol>" + src + "</ol>" if src else ""}</div></footer>')
 
     js_cfg = {"hours": None, "slot_hours": c.get("slot_hours"), "calc": {}, "values": None, "values_max": None, "demos": [],
               "chat": s.get("chat") if kind == "assistant" else None}
