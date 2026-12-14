@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css">
+<title>Website redesign concept for Bare Necessities Spa + MedSpa</title><style>:root{--porcelain:#EDF0F2;--white:#fff;--ink:#18232F;--soft:#4A5866;--line:#CFD7DD;--mauve:#8E5E6E;--mauve-soft:#EBDDE1;--sage:#6F8C80;--sage-soft:#DDE7E2;
+--display:"Bodoni Moda",Didot,Georgia,serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--porcelain);color:var(--ink);font:16px/1.55 var(--body)}
+a{color:var(--mauve)}:focus-visible{outline:2px solid var(--mauve);outline-offset:3px}
+.notice{background:var(--ink);color:#DCE3E8;font-size:14px;padding:10px 20px;text-align:center}.notice b{color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header.hero{padding:44px 0 28px}h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,58px);line-height:1.05;margin:0 0 14px;max-width:18ch}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.15;margin:0 0 10px}
+h3{font-size:17px;margin:0 0 6px}.lede{color:var(--soft);font-size:18px;max-width:62ch;margin:0}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+section{padding:28px 0}.muted{color:var(--soft)}.small{font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--mauve)}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:11px 20px;font:600 15px var(--body)}
+.btn:hover{background:#26384A}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.big{font-family:var(--display);font-size:44px;line-height:1}.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--sage-soft);color:#2F4A40}
+.tag.no{background:var(--mauve-soft);color:#6A3D4C}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.what{border-top:1px solid var(--line);margin-top:34px;padding:28px 0 60px}.what ol{padding-left:20px}.what li{margin:6px 0}
+footer{font-size:14px;color:var(--soft);padding:24px 0 48px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+[hidden]{display:none!important}
+section.wrap+section.wrap{margin-top:20px}
+</style></head><body><div class="notice" role="note"><b>Redesign concept</b> prepared by Wrapid Solutions for Bare Necessities Spa + MedSpa. Prices and membership tiers are placeholders for the spa's own.</div><div style="background:#fff;border-bottom:1px solid var(--line)"><div class="wrap row" style="justify-content:space-between;padding:14px 24px"><b style="font-family:var(--display);font-size:22px;font-weight:400">Bare Necessities</b><nav class="row small" aria-label="Concept menu"><a href="#prices">Prices</a><a href="#members">Memberships</a><a href="#groups">Groups and events</a><a href="#locations">Locations</a><a class="btn" href="#locations" style="padding:8px 16px">Book</a></nav></div></div>
+<header class="hero wrap"><h1>Waxing, facials and aesthetics in Houston.</h1><p class="lede">Two locations, open until 9pm on weekdays. Clear prices, one way to book, and memberships you can join right here.</p></header>
+<section class="wrap" id="prices"><div class="panel"><h2>Prices</h2><div class="row" id="tabs" style="margin:6px 0 14px"></div><div id="plist"></div><p class="muted small">Placeholder prices for the concept. The live site would pull these from Mindbody.</p></div></section>
+<section class="wrap" id="members"><h2>Memberships</h2><div class="grid3" id="tiers"></div></section>
+<section class="wrap grid2" id="groups">
+<div class="panel"><h2>Groups and events</h2><p class="muted">Botox parties, bridal waxing, birthday spa days and corporate wellness, booked and paid for in one place.</p>
+<label for="ev">Event</label><select id="ev"><option value="Botox party">Botox party</option><option value="Bridal party">Bridal party</option><option value="Spa day for a group">Spa day for a group</option><option value="Corporate wellness">Corporate wellness</option></select>
+<label for="gs">Guests <span class="muted small" id="gsl">6</span></label><input id="gs" type="range" min="3" max="20" value="6">
+<label for="dt">Preferred date</label><input id="dt" type="date">
+<p style="margin:16px 0 4px" class="muted small">Deposit to hold the date</p><p class="big" id="dep"></p>
+<button class="btn" id="pay" style="margin-top:8px">Pay deposit and request date</button><p id="paid" class="tag" hidden style="margin-top:12px">Deposit received. The events coordinator confirms your date within one working day.</p></div>
+<div class="panel" id="locations"><h2>Locations</h2>
+<h3 style="margin-top:14px">Upper Kirby</h3><p class="small">3800 Southwest Freeway, Suite 108, Houston, TX 77027<br>(713) 522-6929, massage and spray tan here only</p>
+<h3 style="margin-top:14px">Tanglewood</h3><p class="small">1379 S Voss Rd, Suite C, Houston, TX 77057<br>(832) 668-5797</p>
+<p class="small muted">Monday to Friday 9am to 9pm, Saturday and Sunday 10am to 6pm</p>
+<button class="btn" onclick="this.outerHTML='<span class=tag>Opens Mindbody booking for the chosen location</span>'">Book at a location</button></div></section>
+<div class="wrap what"><h2>What changes from today's site</h2><ol>
+<li>One clean menu instead of a repeated one, no placeholder links or raw web addresses on the page.</li>
+<li>Prices shown up front, so clients don't need to call to find out.</li>
+<li>Memberships and gift cards sold on the site itself, not sent to an outside page.</li>
+<li>A groups and events page that takes deposits, turning Botox parties and spa packages into booked revenue.</li></ol>
+<p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const PR={"Waxing":[["Brow wax","$XX"],["Full face","$XX"],["Bikini","$XX"],["Brazilian","$XX"],["Full leg","$XX"]],"Facials":[["Signature facial, 60 min","$XX"],["Eminence organic facial","$XX"],["Dermaplaning","$XX"]],"Aesthetics":[["Botox or Dysport, per unit","$XX"],["Lip filler","$XX"],["Laser and skin treatments","Consultation"]],"Massage":[["Massage, 60 min","$XX"],["Massage, 90 min","$XX"]]};
+function show(k){$("plist").innerHTML=PR[k].map(([a,b])=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0"><span>${a}</span><b>${b}</b></div>`).join("");[...$("tabs").children].forEach(b=>b.className=b.textContent===k?"btn":"btn ghost")}
+Object.keys(PR).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.style.cssText="padding:7px 14px;font-size:14px";b.onclick=()=>show(k);$("tabs").appendChild(b)});show("Waxing");
+const T=[["Smooth","Monthly Brazilian or bikini wax, member pricing on add ons"],["Glow","One facial a month plus 10% off skincare"],["Total","Monthly wax and facial, priority booking, member events"]];
+$("tiers").innerHTML=T.map(([n,d])=>`<div class="panel"><h3>${n}</h3><p class="small muted">${d}</p><p class="big" style="font-size:32px">$XX<span class="small muted">/month</span></p><button class="btn ghost" onclick="this.outerHTML='<span class=tag>Joined. Membership created in Mindbody.</span>'">Join here</button></div>`).join("");
+function dep(){$("gsl").textContent=$("gs").value;$("dep").textContent="$"+(25*$("gs").value)}$("gs").oninput=dep;dep();
+$("pay").onclick=()=>$("paid").hidden=false;
+</script>
+<footer class="wrap">Concept by <a href="https://wrapid-pilots.vercel.app/">Wrapid Solutions</a>, hello@wrapidsolutions.co.uk</footer></body></html>

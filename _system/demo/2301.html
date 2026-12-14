@@ -1,0 +1,52 @@
+TITLE: Cost and financing estimator for 2301 Plastic Surgery
+NOTICE: <b>Concept demo</b> prepared by Wrapid Solutions for 2301 Plastic Surgery. Price ranges are illustrative; the practice would set its own.
+<header class="hero wrap"><h1>What will my procedure cost?</h1><p class="lede">The question most patients have before they ever call. This estimator answers it in under a minute, shows a monthly payment, and turns the answer into a booked consultation.</p></header>
+<section class="wrap grid2">
+<div class="panel">
+<label for="proc">Procedure</label>
+<select id="proc"></select>
+<label for="pos">Where in the range? <span class="muted small" id="posl">Typical</span></label>
+<input id="pos" type="range" min="0" max="100" value="50">
+<label for="term">Pay over</label>
+<select id="term"><option value="0">Pay in full</option><option value="12">12 months</option><option value="24" selected>24 months</option><option value="36">36 months</option><option value="60">60 months</option></select>
+<label for="apr">Interest rate (APR) <span class="muted small" id="aprl">9.99%</span></label>
+<input id="apr" type="range" min="0" max="2499" value="999">
+</div>
+<div class="panel" aria-live="polite">
+<p class="muted small" style="margin:0">Estimated total, including surgeon, facility and anaesthesia</p>
+<p class="big" id="range" style="margin:6px 0 4px"></p>
+<p class="muted small" id="what"></p>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<p class="muted small" style="margin:0">Estimated monthly payment</p>
+<p class="big" id="monthly" style="margin:6px 0 4px"></p>
+<p class="muted small">Example only. Final price is confirmed at your consultation.</p>
+<button class="btn" id="go" style="margin-top:10px">Book a consultation with this estimate</button>
+</div>
+</section>
+<section class="wrap" id="book" hidden>
+<div class="panel" style="max-width:620px">
+<h2>Request your consultation</h2><p class="muted">Four questions instead of a long form. Your estimate is attached automatically.</p>
+<div class="grid2" style="gap:12px"><div><label for="nm">Name</label><input id="nm" autocomplete="name"></div><div><label for="ph">Mobile</label><input id="ph" autocomplete="tel"></div></div>
+<label for="dr">Preferred surgeon</label><select id="dr"><option>No preference</option><option>Dr. Michael Bogdan</option><option>Dr. Roger Cason</option><option>Dr. Jay Xue</option></select>
+<label for="when">Best time</label><select id="when"><option>Weekday morning</option><option>Weekday afternoon</option><option>Virtual consultation</option></select>
+<button class="btn" id="send" style="margin-top:18px">Send request</button>
+<p id="done" class="tag" hidden style="margin-top:14px">Request sent. The practice receives your estimate and preferred time, and you get a text confirming the next step.</p>
+</div></section>
+<div class="wrap what"><h2>What 2301 would get</h2><ol>
+<li>An estimator on the website with the practice's own price ranges and financing partner.</li>
+<li>Every estimate arrives with the request, so the team knows the procedure, budget and surgeon preference before calling back.</li>
+<li>Evening and weekend visitors get an answer straight away instead of waiting until 9am.</li>
+<li>A weekly report: estimates viewed, consultations requested, procedures most asked about.</li></ol>
+<p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const P=[["Rhinoplasty",7000,12000],["Breast augmentation",7000,11000],["Breast lift",8000,13000],["Tummy tuck",9000,15000],["Liposuction (one area)",4000,8000],["Facelift",12000,20000],["Eyelid surgery",4000,7000],["Mommy makeover",15000,25000]];
+const $=id=>document.getElementById(id),f=n=>"$"+Math.round(n).toLocaleString("en-US");
+P.forEach((p,i)=>$("proc").add(new Option(p[0],i)));
+function calc(){const p=P[$("proc").value],t=$("pos").value/100,price=p[1]+(p[2]-p[1])*t,n=+$("term").value,r=$("apr").value/10000/12;
+$("posl").textContent=t<.34?"Lower end":t>.66?"Higher end":"Typical";$("aprl").textContent=($("apr").value/100).toFixed(2)+"%";
+$("range").textContent=f(p[1])+" to "+f(p[2]);$("what").textContent="This estimate: "+f(price);
+$("monthly").textContent=n?f(r?price*r/(1-Math.pow(1+r,-n)):price/n)+" a month":f(price)+" once";}
+["proc","pos","term","apr"].forEach(i=>$(i).addEventListener("input",calc));calc();
+$("go").onclick=()=>{$("book").hidden=false;$("book").scrollIntoView({behavior:"smooth"})};
+$("send").onclick=()=>{$("done").hidden=false};
+</script>

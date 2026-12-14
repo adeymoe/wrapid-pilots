@@ -1,0 +1,34 @@
+TITLE: Website redesign concept for Bare Necessities Spa + MedSpa
+NOTICE: <b>Redesign concept</b> prepared by Wrapid Solutions for Bare Necessities Spa + MedSpa. Prices and membership tiers are placeholders for the spa's own.
+<div style="background:#fff;border-bottom:1px solid var(--line)"><div class="wrap row" style="justify-content:space-between;padding:14px 24px"><b style="font-family:var(--display);font-size:22px;font-weight:400">Bare Necessities</b><nav class="row small" aria-label="Concept menu"><a href="#prices">Prices</a><a href="#members">Memberships</a><a href="#groups">Groups and events</a><a href="#locations">Locations</a><a class="btn" href="#locations" style="padding:8px 16px">Book</a></nav></div></div>
+<header class="hero wrap"><h1>Waxing, facials and aesthetics in Houston.</h1><p class="lede">Two locations, open until 9pm on weekdays. Clear prices, one way to book, and memberships you can join right here.</p></header>
+<section class="wrap" id="prices"><div class="panel"><h2>Prices</h2><div class="row" id="tabs" style="margin:6px 0 14px"></div><div id="plist"></div><p class="muted small">Placeholder prices for the concept. The live site would pull these from Mindbody.</p></div></section>
+<section class="wrap" id="members"><h2>Memberships</h2><div class="grid3" id="tiers"></div></section>
+<section class="wrap grid2" id="groups">
+<div class="panel"><h2>Groups and events</h2><p class="muted">Botox parties, bridal waxing, birthday spa days and corporate wellness, booked and paid for in one place.</p>
+<label for="ev">Event</label><select id="ev"><option value="Botox party">Botox party</option><option value="Bridal party">Bridal party</option><option value="Spa day for a group">Spa day for a group</option><option value="Corporate wellness">Corporate wellness</option></select>
+<label for="gs">Guests <span class="muted small" id="gsl">6</span></label><input id="gs" type="range" min="3" max="20" value="6">
+<label for="dt">Preferred date</label><input id="dt" type="date">
+<p style="margin:16px 0 4px" class="muted small">Deposit to hold the date</p><p class="big" id="dep"></p>
+<button class="btn" id="pay" style="margin-top:8px">Pay deposit and request date</button><p id="paid" class="tag" hidden style="margin-top:12px">Deposit received. The events coordinator confirms your date within one working day.</p></div>
+<div class="panel" id="locations"><h2>Locations</h2>
+<h3 style="margin-top:14px">Upper Kirby</h3><p class="small">3800 Southwest Freeway, Suite 108, Houston, TX 77027<br>(713) 522-6929, massage and spray tan here only</p>
+<h3 style="margin-top:14px">Tanglewood</h3><p class="small">1379 S Voss Rd, Suite C, Houston, TX 77057<br>(832) 668-5797</p>
+<p class="small muted">Monday to Friday 9am to 9pm, Saturday and Sunday 10am to 6pm</p>
+<button class="btn" onclick="this.outerHTML='<span class=tag>Opens Mindbody booking for the chosen location</span>'">Book at a location</button></div></section>
+<div class="wrap what"><h2>What changes from today's site</h2><ol>
+<li>One clean menu instead of a repeated one, no placeholder links or raw web addresses on the page.</li>
+<li>Prices shown up front, so clients don't need to call to find out.</li>
+<li>Memberships and gift cards sold on the site itself, not sent to an outside page.</li>
+<li>A groups and events page that takes deposits, turning Botox parties and spa packages into booked revenue.</li></ol>
+<p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const PR={"Waxing":[["Brow wax","$XX"],["Full face","$XX"],["Bikini","$XX"],["Brazilian","$XX"],["Full leg","$XX"]],"Facials":[["Signature facial, 60 min","$XX"],["Eminence organic facial","$XX"],["Dermaplaning","$XX"]],"Aesthetics":[["Botox or Dysport, per unit","$XX"],["Lip filler","$XX"],["Laser and skin treatments","Consultation"]],"Massage":[["Massage, 60 min","$XX"],["Massage, 90 min","$XX"]]};
+function show(k){$("plist").innerHTML=PR[k].map(([a,b])=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0"><span>${a}</span><b>${b}</b></div>`).join("");[...$("tabs").children].forEach(b=>b.className=b.textContent===k?"btn":"btn ghost")}
+Object.keys(PR).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.style.cssText="padding:7px 14px;font-size:14px";b.onclick=()=>show(k);$("tabs").appendChild(b)});show("Waxing");
+const T=[["Smooth","Monthly Brazilian or bikini wax, member pricing on add ons"],["Glow","One facial a month plus 10% off skincare"],["Total","Monthly wax and facial, priority booking, member events"]];
+$("tiers").innerHTML=T.map(([n,d])=>`<div class="panel"><h3>${n}</h3><p class="small muted">${d}</p><p class="big" style="font-size:32px">$XX<span class="small muted">/month</span></p><button class="btn ghost" onclick="this.outerHTML='<span class=tag>Joined. Membership created in Mindbody.</span>'">Join here</button></div>`).join("");
+function dep(){$("gsl").textContent=$("gs").value;$("dep").textContent="$"+(25*$("gs").value)}$("gs").oninput=dep;dep();
+$("pay").onclick=()=>$("paid").hidden=false;
+</script>

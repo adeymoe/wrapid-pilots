@@ -1,0 +1,44 @@
+TITLE: Lash artist recruiting and screening, a concept for studio owners
+NOTICE: <b>Concept demo</b> prepared by Wrapid Solutions for lash studio owners. All applicants shown are made up.
+<header class="hero wrap"><h1>Hire lash artists faster, without reading every application.</h1><p class="lede">A careers page for your studios, a two minute application, and an AI screener that interviews every applicant within minutes and books the best ones straight into your calendar.</p></header>
+<section class="wrap grid2">
+<div class="panel">
+<p class="tag" style="margin:0 0 10px">What applicants see</p>
+<h2>Join our lash team</h2><p class="muted">Steady clients, paid training and flexible shifts at our studios.</p>
+<label for="an">Your name</label><input id="an" value="Jasmine R.">
+<label for="lic">Do you hold a cosmetology or esthetician licence?</label><select id="lic"><option>Yes</option><option>In training</option><option>No</option></select>
+<label for="exp">Lash experience</label><select id="exp"><option>Under 1 year</option><option selected>1 to 3 years</option><option>3+ years</option></select>
+<label for="sty">Styles you're confident with</label><select id="sty"><option>Classic</option><option selected>Classic and volume</option><option>Classic, volume and mega volume</option></select>
+<label for="av">Availability</label><select id="av"><option>Weekdays</option><option selected>Evenings and weekends</option><option>Full time</option></select>
+<button class="btn" id="apply" style="margin-top:18px">Send application</button>
+</div>
+<div class="panel" aria-live="polite">
+<p class="tag" style="margin:0 0 10px">What happens next, automatically</p>
+<div id="chat" class="small" style="min-height:250px"><p class="muted">Send the application to watch the AI screener run. In the real system this is a short voice or text interview.</p></div>
+<div id="card" hidden style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px">
+<h3>Screening summary for the owner</h3>
+<div class="row small"><span class="tag" id="c1"></span><span class="tag" id="c2"></span><span class="tag" id="c3"></span></div>
+<p style="margin:12px 0 0"><span class="big" id="score"></span> <span class="muted">fit score out of 100</span></p>
+<p class="small" id="next"></p></div>
+</div></section>
+<section class="wrap"><div class="panel">
+<h2>Your hiring pipeline this month</h2><p class="muted small">Every applicant from Indeed, Instagram and your careers page lands in one place, already screened.</p>
+<div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:14px" id="board"></div></div></section>
+<div class="wrap what"><h2>What an owner gets</h2><ol>
+<li>A careers page for your studios with pay, perks and training, separate from the brand site.</li>
+<li>Every applicant screened within minutes, day or night, on licence, experience, styles and availability.</li>
+<li>Strong candidates booked straight into interview slots you choose; weak fits get a polite reply.</li>
+<li>Built on the AI voice screening Wrapid already runs for its own talent business.</li></ol>
+<p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const B=[["Applied",["Taylor M.","Priya S.","Dana K.","Leah W."]],["Screened",["Morgan F.","Ana G.","Chloe B."]],["Interview booked",["Sam T.","Bri L."]],["Offer made",["Kayla J."]]];
+$("board").innerHTML=B.map(([h,n])=>`<div style="background:var(--porcelain);border-radius:12px;padding:12px"><h3>${h} <span class="muted">(${n.length})</span></h3>${n.map(x=>`<div style="background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px" class="small">${x}</div>`).join("")}</div>`).join("");
+$("apply").onclick=()=>{const name=$("an").value||"Applicant",first=name.split(" ")[0];
+const Q=[["AI",`Hi ${first}, thanks for applying. I have three quick questions, it takes about two minutes.`],["AI","Which lash styles do you book most often?"],[first,$("sty").value+", mostly hybrid sets."],["AI","How many clients did you see in a typical week at your last studio?"],[first,"About 25 to 30."],["AI",`Great. You mentioned ${$("av").value.toLowerCase()}. Could you start within two weeks?`],[first,"Yes, I could start on the 2nd."]];
+$("chat").innerHTML="";$("card").hidden=true;let i=0;
+(function step(){if(i<Q.length){const [w,t]=Q[i++];const p=document.createElement("p");p.style.cssText="margin:8px 0;padding:8px 12px;border-radius:12px;max-width:85%;"+(w==="AI"?"background:var(--porcelain)":"background:var(--mauve-soft);margin-left:auto");p.textContent=t;$("chat").appendChild(p);setTimeout(step,650);}else{
+const lic=$("lic").value,exp=$("exp").selectedIndex;let s=55+exp*12+($("lic").value==="Yes"?15:0)+($("sty").selectedIndex*5);s=Math.min(97,s);
+$("c1").textContent="Licence: "+lic;$("c2").textContent=$("exp").value;$("c3").textContent=$("av").value;$("score").textContent=s;
+$("next").textContent=s>=75?"Interview booked for Tuesday 10:30am. You and the applicant both get a confirmation.":"Sent a friendly reply and added to your talent pool for later.";$("card").hidden=false;}})();};
+</script>

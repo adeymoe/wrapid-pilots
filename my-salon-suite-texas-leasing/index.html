@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css">
+<title>Live suite leasing, a concept for MY SALON Suite of Texas</title><style>:root{--porcelain:#EDF0F2;--white:#fff;--ink:#18232F;--soft:#4A5866;--line:#CFD7DD;--mauve:#8E5E6E;--mauve-soft:#EBDDE1;--sage:#6F8C80;--sage-soft:#DDE7E2;
+--display:"Bodoni Moda",Didot,Georgia,serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--porcelain);color:var(--ink);font:16px/1.55 var(--body)}
+a{color:var(--mauve)}:focus-visible{outline:2px solid var(--mauve);outline-offset:3px}
+.notice{background:var(--ink);color:#DCE3E8;font-size:14px;padding:10px 20px;text-align:center}.notice b{color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header.hero{padding:44px 0 28px}h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,58px);line-height:1.05;margin:0 0 14px;max-width:18ch}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.15;margin:0 0 10px}
+h3{font-size:17px;margin:0 0 6px}.lede{color:var(--soft);font-size:18px;max-width:62ch;margin:0}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+section{padding:28px 0}.muted{color:var(--soft)}.small{font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--mauve)}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:11px 20px;font:600 15px var(--body)}
+.btn:hover{background:#26384A}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.big{font-family:var(--display);font-size:44px;line-height:1}.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--sage-soft);color:#2F4A40}
+.tag.no{background:var(--mauve-soft);color:#6A3D4C}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.what{border-top:1px solid var(--line);margin-top:34px;padding:28px 0 60px}.what ol{padding-left:20px}.what li{margin:6px 0}
+footer{font-size:14px;color:var(--soft);padding:24px 0 48px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+[hidden]{display:none!important}
+section.wrap+section.wrap{margin-top:20px}
+</style></head><body><div class="notice" role="note"><b>Concept demo</b> prepared by Wrapid Solutions for MY SALON Suite of Texas. Suite availability and sizes are sample data.</div><header class="hero wrap"><h1>See which suites are open, then book a tour.</h1><p class="lede">Your leasing brochures are PDFs today. This turns each location into a live leasing page: open suites on a floor plan, a leasing assistant that answers stylists at night, and a suite designer that lets them picture their own space.</p></header>
+<section class="wrap"><div class="panel">
+<div class="row" style="justify-content:space-between"><div><label for="loc" style="margin-top:0">Location</label><select id="loc" style="width:auto"></select></div><div class="row small"><span class="tag">Available</span><span class="tag no">Leased</span></div></div>
+<div class="grid2" style="margin-top:18px">
+<div><div id="plan" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"></div><p class="muted small">Tap an open suite to see details.</p></div>
+<div id="info" aria-live="polite"><h3>Pick a suite</h3><p class="muted">Each open suite shows its size, type and features, with a button to tour it.</p></div>
+</div></div></section>
+<section class="wrap grid2">
+<div class="panel"><h2>Design your suite</h2><p class="muted small">Suite owners choose their own paint and decor. Let them see it before they sign.</p>
+<div id="room" style="height:200px;border-radius:12px;position:relative;overflow:hidden;transition:background .3s;background:#D9CFC7">
+<div style="position:absolute;left:12%;top:18%;width:30%;height:52%;border-radius:50% 50% 8px 8px;background:linear-gradient(160deg,#fff,#c9d2d8);border:6px solid #b59a6a"></div>
+<div style="position:absolute;right:14%;bottom:0;width:26%;height:46%;border-radius:12px 12px 0 0" id="chair"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:16%;background:#8b7766"></div></div>
+<label>Wall colour</label><div class="row" id="walls"></div>
+<label>Chair</label><div class="row" id="chairs"></div></div>
+<div class="panel"><h2>Leasing assistant</h2><p class="muted small">Answers stylists' questions at night and books tours.</p>
+<div id="ac" class="small" style="min-height:170px"></div><div class="row" id="chips"></div></div>
+</section>
+<div class="wrap what"><h2>What MY SALON Suite of Texas would get</h2><ol>
+<li>A fast leasing page per location with live availability, replacing the PDF brochures.</li>
+<li>A leasing assistant that answers questions any time and qualifies stylists (licence, client base, move in date) before a tour.</li>
+<li>Tour booking straight into each location manager's calendar, with reminders.</li>
+<li>A suite designer that makes the decision feel real, and a weekly report of enquiries and tours by location.</li></ol>
+<p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const L=["Deep Ellum, Dallas","Lakewood, Dallas","Austin Burnet","New Braunfels","The Woodlands","Heights West, Houston","West University, Houston","Memorial, Houston (coming soon)"];
+L.forEach((l,i)=>$("loc").add(new Option(l,i)));
+function rnd(s){return()=>{s=(s*9301+49297)%233280;return s/233280}}
+function plan(){const r=rnd(+$("loc").value+7);let h="";for(let i=1;i<=20;i++){const open=r()<.3||($("loc").value==7&&r()<.8);const t=i%4==0?"Spa suite":"Hair styling suite";const sz=[120,140,160,180][Math.floor(r()*4)];
+h+=`<button ${open?"":"disabled"} data-n="${i}" data-t="${t}" data-s="${sz}" style="aspect-ratio:1;border-radius:8px;border:1px solid var(--line);font:600 13px var(--body);cursor:${open?"pointer":"default"};background:${open?"var(--sage-soft)":"var(--mauve-soft)"};color:var(--ink)">${i}</button>`;}
+$("plan").innerHTML=h;$("plan").querySelectorAll("button:not([disabled])").forEach(b=>b.onclick=()=>{$("info").innerHTML=`<h3>Suite ${b.dataset.n}, ${b.dataset.t.toLowerCase()}</h3><p class="small">About ${b.dataset.s} sq ft, private door, ${b.dataset.t==="Spa suite"?"plumbed sink and abundant cabinetry":"shampoo station and colour bar"}, 24/7 access, video intercom.</p><p class="small muted">Weekly rent shared on the tour.</p><button class="btn" onclick="this.outerHTML='<span class=tag>Tour booked for Thursday 2pm. The location manager has been notified.</span>'">Book a tour of suite ${b.dataset.n}</button>`;});
+$("info").innerHTML='<h3>Pick a suite</h3><p class="muted">Each open suite shows its size, type and features, with a button to tour it.</p>';}
+$("loc").onchange=plan;plan();
+const W=["#D9CFC7","#C7D3CF","#2F3A45","#E8D9DE","#F4F1EC","#B9A28A"],C=["#1E1E1E","#C9A27E","#8E5E6E","#E9E4DD"];
+function sw(list,el,fn){list.forEach(c=>{const b=document.createElement("button");b.setAttribute("aria-label","Colour "+c);b.style.cssText=`width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);background:${c};cursor:pointer`;b.onclick=()=>fn(c);$(el).appendChild(b)})}
+sw(W,"walls",c=>$("room").style.background=c);sw(C,"chairs",c=>$("chair").style.background=c);$("chair").style.background=C[0];
+const A=[["Is there a suite available now?","Yes, open suites show in green on the floor plan above. Tap one to book a tour."],["What's included?","Your own private suite, 24/7 access, a video intercom and no hidden fees. You keep 100% of your retail profits."],["Can I paint my suite?","Yes. You can choose your own paint colours and decor. Try the suite designer."],["Book a tour","Great. Pick a suite on the floor plan or tell me a day, and I'll book you with the location manager."]];
+function say(w,t){const p=document.createElement("p");p.style.cssText="margin:8px 0;padding:8px 12px;border-radius:12px;max-width:88%;"+(w?"background:var(--porcelain)":"background:var(--mauve-soft);margin-left:auto");p.textContent=t;$("ac").appendChild(p)}
+say(1,"Hi, I'm the MY SALON Suite leasing assistant. Ask me anything about leasing a suite.");
+A.forEach(([q,a])=>{const b=document.createElement("button");b.className="btn ghost";b.style.cssText="padding:7px 12px;font-size:13px";b.textContent=q;b.onclick=()=>{say(0,q);setTimeout(()=>say(1,a),400)};$("chips").appendChild(b)});
+</script>
+<footer class="wrap">Concept by <a href="https://wrapid-pilots.vercel.app/">Wrapid Solutions</a>, hello@wrapidsolutions.co.uk</footer></body></html>
