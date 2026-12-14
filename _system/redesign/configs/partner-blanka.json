@@ -1,0 +1,42 @@
+{
+ "slug": "partner-blanka",
+ "name": "Blanka",
+ "site": "blankabrand.com",
+ "brand": {
+  "primary": "#D56F5B",
+  "bg": "#F9F6F1",
+  "ink": "#3A2018",
+  "soft": "#EEE9E0",
+  "alt": "#EEE9E0",
+  "head_font": "'Merriweather',serif",
+  "body_font": "'Nunito Sans',sans-serif",
+  "fontsource": [
+   "merriweather",
+   "nunito-sans"
+  ],
+  "radius": "40px",
+  "btn_case": "uppercase",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "Private Label",
+  "Wholesale",
+  "Custom Formulation",
+  "Products",
+  "How It Works",
+  "Pricing"
+ ],
+ "header_cta": "Get started",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>The modern way to build a wellness brand</h1><p class=\"lede\">Choose products, add your brand, launch and scale.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Get started</a><a class=\"btn o\" href=\"#feature\" data-new=\"founder store quiz\">Try it now</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Blanka</p><p style=\"margin:0 0 6px\">blankabrand.com</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Get started</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>What you get</h2><div class=\"grid\"><div class=\"card\"><h3>Choose products</h3><p style=\"margin:0\">Hundreds of vegan, cruelty-free products.</p></div><div class=\"card\"><h3>Add your brand</h3><p style=\"margin:0\">Your logo on every product.</p></div><div class=\"card\"><h3>Launch and scale</h3><p style=\"margin:0\">Sell through your store.</p></div><div class=\"card\"><h3>Blanka Labs</h3><p style=\"margin:0\">Custom formulation.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"founder store quiz\"><div class=\"wrap\"><h2>Every founder&#x27;s store, ready to sell from day one</h2><p class=\"lede\" style=\"margin-bottom:18px\">New founders get a skin quiz built from their own Blanka products that recommends a routine and a bundle. Shown for a made up brand.</p></div>\n<section class=\"wrap\"><div class=\"panel\" style=\"border-top:6px solid var(--mauve)\"><p class=\"small muted\" style=\"margin:0\">Lumi\u00e8re Studio</p><div id=\"q\"></div></div></section>\n\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Blanka</h2><p>blankabrand.com</p><p><a class=\"btn\" href=\"#\">Get started</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst Q=[[\"How does your skin feel by midday?\",[\"Tight or dry\",\"Shiny all over\",\"Shiny in places\",\"Comfortable\"]],[\"What's your main goal?\",[\"Glow\",\"Fewer breakouts\",\"Smoother texture\",\"Hydration\"]],[\"How many steps do you want?\",[\"Keep it simple\",\"I love a routine\"]]];\nconst R={\"Glow\":[\"Vitamin C Serum\",32],\"Fewer breakouts\":[\"Clarifying Gel Cleanser\",24],\"Smoother texture\":[\"Gentle AHA Toner\",26],\"Hydration\":[\"Hyaluronic Serum\",30]};\nlet i=0,a=[];\nfunction ask(){if(i>=Q.length)return res();const [t,o]=Q[i];$(\"q\").innerHTML=`<p class=\"muted small\">Question ${i+1} of 3</p><h2>${t}</h2><div class=\"row\" id=\"o\"></div>`;o.forEach(x=>{const b=document.createElement(\"button\");b.className=\"btn ghost\";b.textContent=x;b.onclick=()=>{a.push(x);i++;ask()};$(\"o\").appendChild(b)})}\nfunction res(){const base=a[0]==\"Tight or dry\"?[\"Rich Barrier Cream\",34]:[\"Daily Gel Moisturiser\",28];let items=[R[a[1]],base];if(a[2]==\"I love a routine\")items.push([\"Mineral SPF 30\",22]);const t=items.reduce((s,x)=>s+x[1],0);\n$(\"q\").innerHTML=`<h2>Your Lumi\u00e8re Studio routine</h2>${items.map(([n,p])=>`<div class=\"row\" style=\"justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0\"><span>${n}</span><b>$${p}</b></div>`).join(\"\")}<p>Routine total <b>$${t}</b>, or <b>$${Math.round(t*.85)}</b> as a bundle.</p><button class=\"btn\" onclick=\"this.outerHTML='<span class=tag>Bundle added to the Shopify cart</span>'\">Add my routine</button><button class=\"btn ghost\" style=\"margin-left:8px\" onclick=\"i=0;a=[];ask()\">Start again</button>`}\nask();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Blanka</b><p>Private Label, Wholesale, Custom Formulation, Products, How It Works, Pricing</p>",
+ "changes": [
+  "A ready to sell quiz for every founder's store, built from their Blanka products.",
+  "Bundles that raise order value for new brands.",
+  "Shown on the homepage as part of the founder journey."
+ ]
+}

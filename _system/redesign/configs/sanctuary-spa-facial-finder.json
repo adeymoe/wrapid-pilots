@@ -1,0 +1,42 @@
+{
+ "slug": "sanctuary-spa-facial-finder",
+ "name": "Sanctuary Spa",
+ "site": "besanctuary.com",
+ "brand": {
+  "primary": "#811280",
+  "bg": "#EEEEEE",
+  "ink": "#463939",
+  "soft": "#FFFFFF",
+  "alt": "#FFFFFF",
+  "head_font": "'Comfortaa',sans-serif",
+  "body_font": "'Source Sans 3',sans-serif",
+  "fontsource": [
+   "comfortaa",
+   "source-sans-3"
+  ],
+  "radius": "50px",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "Spa Services",
+  "Spa Packages",
+  "Memberships",
+  "Shop",
+  "Gift Cards",
+  "About"
+ ],
+ "header_cta": "Book now",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Relax, renew, and rejuvenate at Houston&#x27;s first day spa</h1><p class=\"lede\">Award-winning facials, massage, hydrotherapy and waxing since 1984.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book now</a><a class=\"btn o\" href=\"#feature\" data-new=\"facial finder\">Find the facial your skin needs</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Sanctuary Spa</p><p style=\"margin:0 0 6px\">1701 S. Shepherd, Suite C, Houston, TX 77019</p><p style='margin:0 0 6px'><b>713-622-7722</b></p><p style='margin:0'>guestcare@besanctuary.com</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book now</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Services</h2><div class=\"grid\"><div class=\"card\"><h3>Facials and skin care</h3><p style=\"margin:0\">Expert estheticians and natural, results-oriented products.</p></div><div class=\"card\"><h3>Massage and bodywork</h3><p style=\"margin:0\">Custom massage for your needs.</p></div><div class=\"card\"><h3>Hydrotherapy, wraps and scrubs</h3><p style=\"margin:0\">Restore and renew.</p></div><div class=\"card\"><h3>Hair removal and waxing</h3><p style=\"margin:0\">Brows and waxing.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"facial finder\"><div class=\"wrap\"><h2>Find the facial your skin needs</h2><p class=\"lede\" style=\"margin-bottom:18px\">Four questions lead to the facial an esthetician would recommend, booked in Meevo, with the products that go with it.</p></div>\n<section class=\"wrap\"><div class=\"panel\" id=\"q\"></div></section>\n\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Sanctuary Spa</h2><p>1701 S. Shepherd, Suite C, Houston, TX 77019</p><p><b>713-622-7722</b></p><p><a class=\"btn\" href=\"#\">Book now</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst Q=[[\"How does your skin feel by midday?\",[\"Tight or dry\",\"Shiny all over\",\"Shiny in places\",\"Comfortable\"]],[\"What's your main goal?\",[\"Calm redness\",\"Clear breakouts\",\"Soften fine lines\",\"Brighten dull skin\"]],[\"How sensitive is your skin?\",[\"Very sensitive\",\"A little\",\"Not at all\"]],[\"How long do you have?\",[\"50 minutes\",\"80 minutes\"]]];\nconst R={\"Calm redness\":[\"Calming facial\",\"Soothes and strengthens sensitive skin.\",[\"Calming cleanser\",\"Barrier repair cream\"]],\"Clear breakouts\":[\"Clarifying facial\",\"Deep cleanse, extractions and a balancing mask.\",[\"Clarifying wash\",\"Spot treatment\"]],\"Soften fine lines\":[\"Age-defying facial\",\"Peptides, massage and a firming mask.\",[\"Peptide serum\",\"Rich night cream\"]],\"Brighten dull skin\":[\"Brightening facial\",\"Gentle exfoliation and vitamin C for glow.\",[\"Vitamin C serum\",\"Daily SPF 30\"]]};\nlet i=0,a=[];\nfunction ask(){if(i>=Q.length)return res();const [t,o]=Q[i];$(\"q\").innerHTML=`<p class=\"muted small\">Question ${i+1} of 4</p><h2>${t}</h2><div class=\"row\" id=\"o\"></div>`;o.forEach(x=>{const b=document.createElement(\"button\");b.className=\"btn ghost\";b.textContent=x;b.onclick=()=>{a.push(x);i++;ask()};$(\"o\").appendChild(b)})}\nfunction res(){const [n,d,p]=R[a[1]];$(\"q\").innerHTML=`<div class=\"grid2\"><div><p class=\"muted small\">Recommended for you</p><h2>${n}, ${a[3]}</h2><p>${d}${a[2]==\"Very sensitive\"?\" Your esthetician will use the gentlest products.\":\"\"}</p><button class=\"btn\" onclick=\"this.outerHTML='<span class=tag>Opens Meevo with ${n} selected</span>'\">Book this facial</button></div><div><h3>Take it home</h3>${p.map(x=>`<div class=\"row\" style=\"justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0\"><span>${x}</span><button class=\"btn ghost\" style=\"padding:6px 12px;font-size:13px\" onclick=\"this.outerHTML='<span class=tag>Added</span>'\">Add to bag</button></div>`).join(\"\")}<button class=\"btn ghost\" style=\"margin-top:14px\" onclick=\"i=0;a=[];ask()\">Start again</button></div></div>`}\nask();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Sanctuary Spa</b><p>Spa Services, Spa Packages, Memberships, Shop, Gift Cards, About</p>",
+ "changes": [
+  "A facial finder that recommends the right facial in four questions.",
+  "Booking straight into Meevo.",
+  "Matching take-home products from your shop."
+ ]
+}

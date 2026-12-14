@@ -1,0 +1,41 @@
+{
+ "slug": "spa-sway-spa-day-builder",
+ "name": "Spa Sway",
+ "site": "spasway.com",
+ "brand": {
+  "primary": "#121212",
+  "bg": "#F7F8EE",
+  "ink": "#121212",
+  "soft": "#FFFFFF",
+  "alt": "#FFFFFF",
+  "head_font": "'Montserrat',sans-serif",
+  "body_font": "'Montserrat',sans-serif",
+  "fontsource": [
+   "montserrat"
+  ],
+  "radius": "6px",
+  "btn_case": "uppercase",
+  "btn_track": "0.6px",
+  "btnink": "#fff",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "Services",
+  "Spa Packages",
+  "Memberships",
+  "Gift Cards",
+  "Med Spa",
+  "Locations"
+ ],
+ "header_cta": "Book now",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Austin&#x27;s award-winning luxury day spa and med spa</h1><p class=\"lede\">Massage, facials and results-driven med spa treatments at The Domain and Westlake.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book now</a><a class=\"btn o\" href=\"#feature\" data-new=\"spa day builder\">Try it now</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Spa Sway</p><p style=\"margin:0 0 6px\">The Domain and Westlake, Austin</p><p style='margin:0 0 6px'><b>(512) 873-0999</b></p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book now</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Services</h2><div class=\"grid\"><div class=\"card\"><h3>Massage treatments</h3><p style=\"margin:0\">Signature Sway, deep tissue, hot stone and more.</p></div><div class=\"card\"><h3>Skin and facial enhancements</h3><p style=\"margin:0\">HydraFacial and signature facials.</p></div><div class=\"card\"><h3>Med spa treatments</h3><p style=\"margin:0\">Botox, filler, microneedling and laser.</p></div><div class=\"card\"><h3>Membership club</h3><p style=\"margin:0\">Austin&#x27;s number one spa membership.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"spa day builder\"><div class=\"wrap\"><h2>Plan a spa day for everyone, in one go</h2><p class=\"lede\" style=\"margin-bottom:18px\">Pick the occasion, add each guest&#x27;s treatments and see the total and schedule. Then pay a deposit or send it as a gift card.</p></div>\n<section class=\"wrap grid2\"><div class=\"panel\"><label for=\"oc\" style=\"margin-top:0\">Occasion</label><select id=\"oc\"><option>Couple's day</option><option>Bridal party</option><option>Birthday</option><option>Team day</option></select>\n<label for=\"loc\">Location</label><select id=\"loc\"><option>The Domain</option><option>Westlake</option></select>\n<div id=\"gs\"></div><button class=\"btn ghost\" id=\"add\" style=\"margin-top:12px\">Add a guest</button></div>\n<div class=\"panel\" aria-live=\"polite\"><h2>Your spa day</h2><div id=\"sum\" class=\"small\"></div><p class=\"big\" id=\"tot\"></p><p class=\"small muted\" id=\"dep\"></p><div class=\"row\"><button class=\"btn\" id=\"pay\">Pay deposit and book</button><button class=\"btn ghost\" id=\"gift\">Send as a gift card</button></div><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></section>\n\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Spa Sway</h2><p>The Domain and Westlake, Austin</p><p><b>(512) 873-0999</b></p><p><a class=\"btn\" href=\"#\">Book now</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst M={\"Signature Sway massage, 60 min\":[150,60],\"Deep tissue massage, 90 min\":[195,90],\"HydraFacial\":[199,60],\"Signature facial\":[165,60],\"Hot stone massage, 60 min\":[170,60],\"Brow wax\":[30,15]};\nlet G=[[\"Guest 1\",\"Signature Sway massage, 60 min\"],[\"Guest 2\",\"HydraFacial\"]];\nfunction draw(){$(\"gs\").innerHTML=G.map((g,i)=>`<label for=\"g${i}\">${g[0]}</label><select id=\"g${i}\" data-i=\"${i}\">${Object.keys(M).map(k=>`<option ${k==g[1]?\"selected\":\"\"}>${k}</option>`).join(\"\")}</select>`).join(\"\");\n$(\"gs\").querySelectorAll(\"select\").forEach(s=>s.onchange=()=>{G[s.dataset.i][1]=s.value;draw()});\nlet t=0,start=10*60;$(\"sum\").innerHTML=G.map((g,i)=>{const [p,m]=M[g[1]];t+=p;const h=Math.floor(start/60),mm=start%60;return `<div class=\"row\" style=\"justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0\"><span>${g[0]}: ${g[1]}<br><span class=\"muted\">${h>12?h-12:h}:${String(mm).padStart(2,\"0\")}${h>=12?\"pm\":\"am\"}, ${$(\"loc\").value}</span></span><b>$${p}</b></div>`}).join(\"\");\n$(\"tot\").textContent=\"$\"+t;$(\"dep\").textContent=`Deposit today: $${Math.round(t*.25)}. ${$(\"oc\").value}, ${G.length} guests, treatments side by side from 10am.`}\n$(\"add\").onclick=()=>{if(G.length<8){G.push([\"Guest \"+(G.length+1),\"Signature facial\"]);draw()}};$(\"oc\").onchange=draw;$(\"loc\").onchange=draw;\n$(\"pay\").onclick=()=>{$(\"ok\").hidden=false;$(\"ok\").textContent=\"Deposit taken. Booking created in Zenoti and confirmation sent to every guest.\"};\n$(\"gift\").onclick=()=>{$(\"ok\").hidden=false;$(\"ok\").textContent=\"Gift card created for this spa day and emailed to the recipient.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Spa Sway</b><p>Services, Spa Packages, Memberships, Gift Cards, Med Spa, Locations</p>",
+ "changes": [
+  "A spa day builder for couples, bridal parties, birthdays and teams, with a deposit or gift card at the end.",
+  "Group bookings that take several phone calls can be done online.",
+  "A clear main heading that Google can read. The current homepage has none."
+ ]
+}

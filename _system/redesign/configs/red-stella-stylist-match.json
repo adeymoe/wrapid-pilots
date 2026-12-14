@@ -1,0 +1,42 @@
+{
+ "slug": "red-stella-stylist-match",
+ "name": "Red Stella",
+ "site": "redstellasalonaustin.com",
+ "brand": {
+  "primary": "#DE2F44",
+  "bg": "#F6F6F6",
+  "ink": "#303030",
+  "soft": "#FFFFFF",
+  "alt": "#FFFFFF",
+  "head_font": "'Merriweather Sans',sans-serif",
+  "body_font": "'Merriweather Sans',sans-serif",
+  "fontsource": [
+   "merriweather-sans"
+  ],
+  "radius": "0px",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "About",
+  "The Team",
+  "Services",
+  "Bridal",
+  "Products",
+  "Careers"
+ ],
+ "header_cta": "Book now",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>High-end hair in Austin, by stylists handpicked for you</h1><p class=\"lede\">Personal attention for a fashion-forward clientele at 5117 N. Lamar Blvd.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book now</a><a class=\"btn o\" href=\"#feature\" data-new=\"stylist match\">Try it now</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Red Stella</p><p style=\"margin:0 0 6px\">5117 N. Lamar Blvd, Austin, TX 78751</p><p style='margin:0 0 6px'><b>(512) 433-6762</b></p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book now</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Services</h2><div class=\"grid\"><div class=\"card\"><h3>Hair</h3><p style=\"margin:0\">Cuts, color and styling that suit your face and skin tone.</p></div><div class=\"card\"><h3>Makeup</h3><p style=\"margin:0\">Professional application for events and photos.</p></div><div class=\"card\"><h3>Bridal</h3><p style=\"margin:0\">Hair and makeup for your wedding party.</p></div><div class=\"card\"><h3>Esthetics</h3><p style=\"margin:0\">Welcome our new esthetician.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"stylist match\"><div class=\"wrap\"><h2>Find the stylist who fits your hair</h2><p class=\"lede\" style=\"margin-bottom:18px\">Four quick questions match a new guest to the right person on the team, then book straight into their Boulevard calendar.</p></div>\n<section class=\"wrap\"><div class=\"panel\"><div id=\"q\"></div></div></section>\n\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Red Stella</h2><p>5117 N. Lamar Blvd, Austin, TX 78751</p><p><b>(512) 433-6762</b></p><p><a class=\"btn\" href=\"#\">Book now</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst Q=[[\"What's your hair like?\",[\"Straight\",\"Wavy\",\"Curly\",\"Coily\"]],[\"What are you looking for?\",[\"A great cut\",\"Blonde or balayage\",\"Bold colour\",\"Curly cut\"]],[\"What matters most?\",[\"The most experienced stylist\",\"Best value\",\"Soonest appointment\"]],[\"When suits you?\",[\"Weekday daytime\",\"Weekday evening\",\"Weekend\"]]];\nconst T=[{n:\"Maya\",r:\"Senior stylist, 14 years\",tags:[\"Blonde or balayage\",\"The most experienced stylist\",\"Wavy\",\"Straight\"],next:\"Thursday 6:30pm\"},{n:\"Jordan\",r:\"Curl specialist\",tags:[\"Curly\",\"Coily\",\"Curly cut\",\"Wavy\"],next:\"Saturday 11:00am\"},{n:\"Sam\",r:\"Colourist, vivids\",tags:[\"Bold colour\",\"Blonde or balayage\",\"Weekend\"],next:\"Friday 2:00pm\"},{n:\"Alex\",r:\"Stylist, 2 years\",tags:[\"A great cut\",\"Best value\",\"Soonest appointment\",\"Weekday daytime\",\"Straight\"],next:\"Tomorrow 10:00am\"}];\nlet i=0,a=[];\nfunction ask(){if(i>=Q.length)return res();const [t,o]=Q[i];$(\"q\").innerHTML=`<p class=\"muted small\">Question ${i+1} of 4</p><h2>${t}</h2><div class=\"row\" id=\"o\"></div>`;o.forEach(x=>{const b=document.createElement(\"button\");b.className=\"btn ghost\";b.textContent=x;b.onclick=()=>{a.push(x);i++;ask()};$(\"o\").appendChild(b)})}\nfunction res(){const s=T.map(t=>({...t,s:t.tags.filter(x=>a.includes(x)).length})).sort((x,y)=>y.s-x.s).slice(0,2);\n$(\"q\").innerHTML=`<h2>Your best matches</h2><div class=\"grid2\">${s.map((t,k)=>`<div class=\"panel\"><h3>${t.n}${k==0?' <span class=\"tag\">Best match</span>':''}</h3><p class=\"small muted\">${t.r}</p><p class=\"small\">Matches: ${t.tags.filter(x=>a.includes(x)).join(\", \")||\"your availability\"}</p><p class=\"small\">Next opening: <b>${t.next}</b></p><button class=\"btn\" onclick=\"this.outerHTML='<span class=tag>Opens ${t.n}\\\\'s Boulevard calendar</span>'\">Book with ${t.n}</button></div>`).join(\"\")}</div><button class=\"btn ghost\" style=\"margin-top:14px\" onclick=\"i=0;a=[];ask()\">Start again</button>`}\nask();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Red Stella</b><p>About, The Team, Services, Bridal, Products, Careers</p>",
+ "changes": [
+  "A stylist match for new guests, booking straight into Boulevard.",
+  "The typo in the homepage pitch is fixed ('event if it is just a trim').",
+  "A clear main heading that Google can read. The current homepage has none.",
+  "Faster, mobile first layout with booking always one tap away."
+ ]
+}

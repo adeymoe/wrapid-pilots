@@ -1,0 +1,42 @@
+{
+ "slug": "creative-dentistry-smile-plan",
+ "name": "Creative Dentistry & Medspa",
+ "site": "creativedentistryofatlanta.com",
+ "brand": {
+  "primary": "#383838",
+  "bg": "#FFFFFF",
+  "ink": "#212529",
+  "soft": "#F4F7F5",
+  "alt": "#F4F7F5",
+  "head_font": "'Lato',sans-serif",
+  "body_font": "'Lato',sans-serif",
+  "fontsource": [
+   "lato"
+  ],
+  "radius": "0px",
+  "btn_case": "uppercase",
+  "btn_track": "1px",
+  "btnink": "#fff",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "About Us",
+  "Cosmetic",
+  "Invisalign",
+  "Implants",
+  "Med Spa",
+  "Offices"
+ ],
+ "header_cta": "Book now",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Welcome to Creative Dentistry &amp; Medspa</h1><p class=\"lede\">General, cosmetic, implant and restorative dentistry for the whole family, in a spa-like setting in Alpharetta and Covington.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book now</a><a class=\"btn o\" href=\"#feature\" data-new=\"smile plan\">Try it now</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Creative Dentistry &amp; Medspa</p><p style=\"margin:0 0 6px\">5755 North Point Pkwy, Ste 102, Alpharetta, GA 30022</p><p style='margin:0 0 6px'><b>770-676-2476</b></p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book now</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Services</h2><div class=\"grid\"><div class=\"card\"><h3>Cosmetic dentistry</h3><p style=\"margin:0\">Veneers, bonding and smile makeovers.</p></div><div class=\"card\"><h3>Invisalign</h3><p style=\"margin:0\">Clear aligners for adults and teens.</p></div><div class=\"card\"><h3>Dental implants</h3><p style=\"margin:0\">Single implants to All-on-4.</p></div><div class=\"card\"><h3>Med spa</h3><p style=\"margin:0\">Gummy smile and smile line treatments.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"smile plan\"><div class=\"wrap\"><h2>What would it take to fix my smile?</h2><p class=\"lede\" style=\"margin-bottom:18px\">A patient answers a few questions and sees the likely treatment, a cost range and a monthly payment, then books at the right office.</p></div>\n<section class=\"wrap\"><div class=\"panel\" id=\"q\"></div></section>\n\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Creative Dentistry &amp; Medspa</h2><p>5755 North Point Pkwy, Ste 102, Alpharetta, GA 30022</p><p><b>770-676-2476</b></p><p><a class=\"btn\" href=\"#\">Book now</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst Q=[[\"What would you most like to change?\",[\"Missing teeth\",\"Crooked or gapped teeth\",\"Stained or chipped teeth\",\"A gummy smile\"]],[\"How many teeth are affected?\",[\"One or two\",\"Several\",\"Most or all\"]],[\"Which office is closest?\",[\"Alpharetta\",\"Covington\"]]];\nconst R={\"Missing teeth\":{\"One or two\":[\"Single dental implant\",3500,5500],\"Several\":[\"Implant bridge\",8000,15000],\"Most or all\":[\"All-on-4 implants\",18000,28000]},\"Crooked or gapped teeth\":{\"One or two\":[\"Invisalign Lite\",3000,4500],\"Several\":[\"Invisalign\",4500,6500],\"Most or all\":[\"Invisalign Comprehensive\",5500,7500]},\"Stained or chipped teeth\":{\"One or two\":[\"Bonding or veneers\",800,2500],\"Several\":[\"Porcelain veneers\",6000,12000],\"Most or all\":[\"Smile makeover\",12000,25000]},\"A gummy smile\":{\"One or two\":[\"Gummy smile treatment\",500,1500],\"Several\":[\"Gum contouring\",1500,3500],\"Most or all\":[\"Gum contouring\",1500,3500]}};\nlet i=0,a=[];\nfunction ask(){if(i>=Q.length)return res();const [t,o]=Q[i];$(\"q\").innerHTML=`<p class=\"muted small\">Step ${i+1} of 3</p><h2>${t}</h2><div class=\"row\" id=\"o\"></div>`;o.forEach(x=>{const b=document.createElement(\"button\");b.className=\"btn ghost\";b.textContent=x;b.onclick=()=>{a.push(x);i++;ask()};$(\"o\").appendChild(b)})}\nfunction res(){const [t,lo,hi]=R[a[0]][a[1]],mo=Math.round(((lo+hi)/2)*.0999/12/(1-Math.pow(1+.0999/12,-36)));\n$(\"q\").innerHTML=`<div class=\"grid2\"><div><p class=\"muted small\">Your likely treatment</p><h2>${t}</h2><p class=\"big\" style=\"font-size:34px\">$${lo.toLocaleString()} to $${hi.toLocaleString()}</p><p>About <b>$${mo}</b> a month over 36 months</p><p class=\"small muted\">Your dentist confirms the plan at your consultation. Many insurance plans cover part of the cost.</p></div><div><h3>Book your consultation at ${a[2]}</h3><label for=\"n\">Name</label><input id=\"n\"><label for=\"p\">Phone</label><input id=\"p\"><button class=\"btn\" style=\"margin-top:12px\" onclick=\"this.outerHTML='<span class=tag>Consultation requested at ${a[2]}. The office will call to confirm a time.</span>'\">Request consultation</button><p><button class=\"btn ghost\" style=\"margin-top:12px\" onclick=\"i=0;a=[];ask()\">Start again</button></p></div></div>`}\nask();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Creative Dentistry &amp; Medspa</b><p>About Us, Cosmetic, Invisalign, Implants, Med Spa, Offices</p>",
+ "changes": [
+  "A smile plan tool that turns a concern into a likely treatment, cost and monthly payment.",
+  "Bookings go to the right office.",
+  "The Atlanta office block no longer repeats the Alpharetta address.",
+  "A clear main heading that Google can read."
+ ]
+}

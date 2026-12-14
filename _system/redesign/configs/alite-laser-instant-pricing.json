@@ -1,0 +1,41 @@
+{
+ "slug": "alite-laser-instant-pricing",
+ "name": "Alite Laser",
+ "site": "alitelaser.com",
+ "brand": {
+  "primary": "#2C6279",
+  "bg": "#FFFFFF",
+  "ink": "#1C1C1C",
+  "soft": "#F3F5F6",
+  "alt": "#F3F5F6",
+  "head_font": "'Roboto',sans-serif",
+  "body_font": "'Roboto',sans-serif",
+  "fontsource": [
+   "roboto"
+  ],
+  "radius": "6px",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "About",
+  "Pricing",
+  "Services",
+  "Specials",
+  "Locations",
+  "Contact"
+ ],
+ "header_cta": "Book a free consultation",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Laser hair removal in Austin at Alite Laser</h1><p class=\"lede\">Over 30 years serving Austin. Free consultations, pay per treatment, five clinics.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book a free consultation</a><a class=\"btn o\" href=\"#feature\" data-new=\"instant pricing\">Try it now</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Alite Laser</p><p style=\"margin:0 0 6px\">Central Austin, Mueller, South Austin, Cedar Park, Round Rock</p><p style='margin:0 0 6px'><b>512-610-0145</b></p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book a free consultation</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Services</h2><div class=\"grid\"><div class=\"card\"><h3>Laser hair removal</h3><p style=\"margin:0\">Candela GentleMax Pro for all skin types.</p></div><div class=\"card\"><h3>Electrolysis</h3><p style=\"margin:0\">Permanent removal for fine or light hair.</p></div><div class=\"card\"><h3>Microneedling</h3><p style=\"margin:0\">Including Vivace RF microneedling.</p></div><div class=\"card\"><h3>Peels and dermaplaning</h3><p style=\"margin:0\">Brighter, smoother skin.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"instant pricing\"><div class=\"wrap\"><h2>See your price, then pick your clinic</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose the areas to treat and see the price per session, a typical number of sessions and the next free consultation nearby.</p></div>\n<section class=\"wrap grid2\"><div class=\"panel\"><h2>Choose your areas</h2><div class=\"grid2\" id=\"ar\" style=\"gap:8px\"></div></div>\n<div class=\"panel\" aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Price per session</p><p class=\"big\" id=\"pp\"></p><p class=\"small\" id=\"ses\"></p><p class=\"small muted\">Pay per treatment. No contracts or upfront costs.</p>\n<label for=\"cl\">Nearest clinic</label><select id=\"cl\"><option>Central Austin</option><option>Mueller</option><option>South Austin</option><option>Cedar Park</option><option>Round Rock</option></select>\n<p class=\"small\" id=\"nx\"></p><button class=\"btn\" id=\"bk\">Book my free consultation</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></section>\n\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Alite Laser</h2><p>Central Austin, Mueller, South Austin, Cedar Park, Round Rock</p><p><b>512-610-0145</b></p><p><a class=\"btn\" href=\"#\">Book a free consultation</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst A={\"Upper lip\":35,\"Chin\":40,\"Full face\":95,\"Underarms\":59,\"Bikini line\":75,\"Brazilian\":119,\"Half legs\":149,\"Full legs\":249,\"Half arms\":99,\"Back\":179,\"Chest\":129,\"Neck\":69};\nconst sel=new Set([\"Underarms\"]);\nObject.keys(A).forEach(k=>{const b=document.createElement(\"button\");b.textContent=k;b.style.cssText=\"padding:9px 10px;font-size:14px\";b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);draw()};$(\"ar\").appendChild(b)});\nconst N={\"Central Austin\":\"Tomorrow 11:30am\",\"Mueller\":\"Wednesday 4:00pm\",\"South Austin\":\"Tomorrow 2:15pm\",\"Cedar Park\":\"Thursday 10:00am\",\"Round Rock\":\"Wednesday 6:00pm\"};\nfunction draw(){[...$(\"ar\").children].forEach(b=>b.className=sel.has(b.textContent)?\"btn\":\"btn ghost\");let t=[...sel].reduce((s,k)=>s+A[k],0);if(sel.size>1)t=Math.round(t*.85);\n$(\"pp\").textContent=sel.size?\"$\"+t:\"Pick an area\";$(\"ses\").textContent=sel.size?`Most clients need 6 to 8 sessions${sel.size>1?\", with 15% off for combining areas\":\"\"}.`:\"\";$(\"nx\").innerHTML=`Next free consultation: <b>${N[$(\"cl\").value]}</b>`;$(\"ok\").hidden=true}\n$(\"cl\").onchange=draw;$(\"bk\").onclick=()=>{$(\"ok\").hidden=false;$(\"ok\").textContent=`Consultation booked at ${$(\"cl\").value}, ${N[$(\"cl\").value]}, for ${[...sel].join(\", \").toLowerCase()||\"a general consultation\"}.`};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Alite Laser</b><p>About, Pricing, Services, Specials, Locations, Contact</p>",
+ "changes": [
+  "Instant pricing by body area, replacing 'call or text about pricing'.",
+  "Free consultations booked at the nearest of your five clinics.",
+  "Combined area savings shown up front."
+ ]
+}

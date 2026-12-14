@@ -1,0 +1,41 @@
+{
+ "slug": "spa-by-sheena-tattoo-removal",
+ "name": "The Spa by Sheena",
+ "site": "thespalubbock.com",
+ "brand": {
+  "primary": "#2A2A28",
+  "bg": "#FAF7F0",
+  "ink": "#2A2A28",
+  "soft": "#F2EDE0",
+  "alt": "#F2EDE0",
+  "head_font": "'Lato',sans-serif",
+  "body_font": "'Lato',sans-serif",
+  "fontsource": [
+   "lato"
+  ],
+  "radius": "0px",
+  "btn_case": "uppercase",
+  "btn_track": "1.76px",
+  "btnink": "#fff",
+  "hw": "300",
+  "dark": false
+ },
+ "nav": [
+  "Services",
+  "Memberships",
+  "Products",
+  "Gift Cards",
+  "Financing",
+  "About"
+ ],
+ "header_cta": "Book now",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Lubbock&#x27;s trusted med spa, since 2016</h1><p class=\"lede\">Physician-supervised medical aesthetics. Seven licensed providers. One standard of care.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book now</a><a class=\"btn o\" href=\"#feature\" data-new=\"tattoo removal estimator\">Try it now</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">The Spa by Sheena</p><p style=\"margin:0 0 6px\">Lubbock, TX</p><p style='margin:0 0 6px'><b>(806) 701-5840</b></p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book now</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Services</h2><div class=\"grid\"><div class=\"card\"><h3>Injectables</h3><p style=\"margin:0\">Botox, Daxxify, RHA and Sculptra.</p></div><div class=\"card\"><h3>Lasers</h3><p style=\"margin:0\">Hair removal, pigment and tattoo removal.</p></div><div class=\"card\"><h3>Advanced skin</h3><p style=\"margin:0\">Microneedling and peels.</p></div><div class=\"card\"><h3>Wellness and BHRT</h3><p style=\"margin:0\">Hormone therapy and energy.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"tattoo removal estimator\"><div class=\"wrap\"><h2>How many sessions will my tattoo take?</h2><p class=\"lede\" style=\"margin-bottom:18px\">Size, colours and age decide the cost of tattoo removal. This gives a likely number of sessions and a cost range before a consultation.</p></div>\n<section class=\"wrap grid2\"><div class=\"panel\"><label for=\"sz\" style=\"margin-top:0\">Size <span class=\"muted small\" id=\"szl\"></span></label><input id=\"sz\" type=\"range\" min=\"1\" max=\"60\" value=\"9\">\n<label>Colours</label><div class=\"row\" id=\"col\"></div>\n<label for=\"ag\">How old is it?</label><select id=\"ag\"><option value=\"0\">Under 3 years</option><option value=\"1\" selected>3 to 10 years</option><option value=\"2\">Over 10 years</option></select>\n<label for=\"ty\">Who did it?</label><select id=\"ty\"><option value=\"0\">Professional artist</option><option value=\"1\">Amateur or home-made</option></select>\n<label for=\"gl\">Goal</label><select id=\"gl\"><option value=\"0\">Remove completely</option><option value=\"1\">Fade for a cover-up</option></select>\n<p style=\"margin-top:14px\"><button class=\"btn ghost\" onclick=\"this.outerHTML='<span class=tag>Photo added for your provider</span>'\">Add a photo</button></p></div>\n<div class=\"panel\" aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Likely sessions</p><p class=\"big\" id=\"ss\"></p><p class=\"muted small\">Per session</p><p class=\"big\" id=\"ps\" style=\"font-size:32px\"></p><p class=\"small\" id=\"tt\"></p><p class=\"small muted\">Sessions are 6 to 8 weeks apart. Your provider confirms the plan at a 30-minute consultation.</p><button class=\"btn\" onclick=\"this.outerHTML='<span class=tag>Consultation requested with your estimate and photo attached</span>'\">Book a consultation</button></div></section>\n\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit The Spa by Sheena</h2><p>Lubbock, TX</p><p><b>(806) 701-5840</b></p><p><a class=\"btn\" href=\"#\">Book now</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst C={\"Black\":0,\"Red\":1,\"Green or blue\":2,\"Yellow or white\":3};const sel=new Set([\"Black\"]);\nObject.keys(C).forEach(k=>{const b=document.createElement(\"button\");b.textContent=k;b.style.cssText=\"padding:7px 12px;font-size:14px\";b.onclick=()=>{sel.has(k)?sel.size>1&&sel.delete(k):sel.add(k);draw()};$(\"col\").appendChild(b)});\nfunction draw(){[...$(\"col\").children].forEach(b=>b.className=sel.has(b.textContent)?\"btn\":\"btn ghost\");const sz=+$(\"sz\").value;$(\"szl\").textContent=sz+\" square inches\";\nlet lo=5,hi=8;const hard=Math.max(...[...sel].map(k=>C[k]));lo+=hard;hi+=hard*2;lo-=+$(\"ag\").value;hi-=+$(\"ag\").value;lo-=+$(\"ty\").value*2;hi-=+$(\"ty\").value*2;if(+$(\"gl\").value){lo=Math.ceil(lo/2);hi=Math.ceil(hi/2)}lo=Math.max(lo,2);hi=Math.max(hi,lo+1);\nconst p=sz<=4?99:sz<=16?149:sz<=36?229:299;$(\"ss\").textContent=`${lo} to ${hi}`;$(\"ps\").textContent=\"$\"+p;$(\"tt\").innerHTML=`Total about <b>$${(p*lo).toLocaleString()} to $${(p*hi).toLocaleString()}</b>`}\n[\"sz\",\"ag\",\"ty\",\"gl\"].forEach(i=>$(i).oninput=draw);draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>The Spa by Sheena</b><p>Services, Memberships, Products, Gift Cards, Financing, About</p>",
+ "changes": [
+  "A tattoo removal estimator, the one treatment your price list can't answer.",
+  "Consultations arrive with size, colours and a photo.",
+  "A 'fade for a cover-up' option for tattoo artists' clients."
+ ]
+}

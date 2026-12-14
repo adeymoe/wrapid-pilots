@@ -1,0 +1,42 @@
+{
+ "slug": "uni-k-wax-network-dashboard",
+ "name": "Uni K Wax",
+ "site": "unikwax.com",
+ "brand": {
+  "primary": "#246826",
+  "bg": "#F7FAFC",
+  "ink": "#171717",
+  "soft": "#EEF5E9",
+  "alt": "#EEF5E9",
+  "head_font": "'Lora',serif",
+  "body_font": "'Open Sans',sans-serif",
+  "fontsource": [
+   "lora",
+   "open-sans"
+  ],
+  "radius": "8px",
+  "btn_case": "uppercase",
+  "btn_track": "0.5px",
+  "btnink": "#fff",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "Locations",
+  "Services",
+  "Memberships",
+  "Products",
+  "Careers",
+  "Franchise"
+ ],
+ "header_cta": "Book now",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Natural wax studio. Better wax. Less pain.</h1><p class=\"lede\">Trusted for 9.7 million waxes, with certified waxing specialists and a higher standard of hygiene.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book now</a><a class=\"btn o\" href=\"#feature\" data-new=\"franchise network dashboard\">Try it now</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Uni K Wax</p><p style=\"margin:0 0 6px\">Centers nationwide</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book now</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Services</h2><div class=\"grid\"><div class=\"card\"><h3>Bikini and Brazilian</h3><p style=\"margin:0\">Natural wax, less pain.</p></div><div class=\"card\"><h3>Face waxing</h3><p style=\"margin:0\">Brows, lip and more.</p></div><div class=\"card\"><h3>Body waxing</h3><p style=\"margin:0\">Smooth, with more comfort.</p></div><div class=\"card\"><h3>Men&#x27;s waxing</h3><p style=\"margin:0\">Services for everyone.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"franchise network dashboard\"><div class=\"wrap\"><h2>For franchise owners: every center&#x27;s week, on one screen</h2><p class=\"lede\" style=\"margin-bottom:18px\">A private view for the franchise team showing visits, retail per visit, return rate and open shifts for each center, with the ones that need support flagged.</p></div>\n<section class=\"wrap\"><div class=\"panel\"><div class=\"row\" style=\"justify-content:space-between\"><h2 style=\"margin:0\">This week</h2><div class=\"row\" id=\"sort\"></div></div><div class=\"grid3\" id=\"kpi\" style=\"margin:16px 0\"></div><div id=\"tbl\" class=\"small\"></div></div></section>\n<section class=\"wrap grid2\"><div class=\"panel\"><h2>Flagged this week</h2><div id=\"flags\" class=\"small\"></div></div><div class=\"panel\"><h2>Ask the network</h2><p class=\"small muted\">Plain-English questions answered from center data.</p><div class=\"row\" id=\"asks\"></div><p id=\"ans\" class=\"small\" style=\"margin-top:12px\"></p></div></section>\n\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Uni K Wax</h2><p>Centers nationwide</p><p><a class=\"btn\" href=\"#\">Book now</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst D=[[\"Center A, Texas\",612,9.4,58,0],[\"Center B, Florida\",488,6.1,51,2],[\"Center C, New York\",701,11.2,63,0],[\"Center D, Arizona\",355,4.8,44,3],[\"Center E, Illinois\",530,8.7,60,1],[\"Center F, New Jersey\",598,7.9,55,0]];\nlet key=1;\nfunction draw(){const r=[...D].sort((a,b)=>b[key]-a[key]);const v=D.reduce((s,x)=>s+x[1],0),ret=(D.reduce((s,x)=>s+x[1]*x[2],0)/v).toFixed(2);\n$(\"kpi\").innerHTML=[[\"Visits\",v.toLocaleString()],[\"Retail per visit\",\"$\"+ret],[\"Open shifts\",D.reduce((s,x)=>s+x[4],0)]].map(([l,n])=>`<div><p class=\"muted small\" style=\"margin:0\">${l}</p><p class=\"big\" style=\"font-size:34px;margin:0\">${n}</p></div>`).join(\"\");\n$(\"tbl\").innerHTML=`<div class=\"row\" style=\"justify-content:space-between;font-weight:600;border-bottom:1px solid var(--line);padding:8px 0\"><span style=\"flex:2\">Center</span><span style=\"flex:1\">Visits</span><span style=\"flex:1\">Retail/visit</span><span style=\"flex:1\">First visit return</span><span style=\"flex:1\">Open shifts</span></div>`+r.map(x=>`<div class=\"row\" style=\"justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0\"><span style=\"flex:2\">${x[0]}</span><span style=\"flex:1\">${x[1]}</span><span style=\"flex:1\">$${x[2].toFixed(2)}</span><span style=\"flex:1\">${x[3]}%</span><span style=\"flex:1\">${x[4]?`<span class=\"tag no\">${x[4]}</span>`:\"0\"}</span></div>`).join(\"\")}\n[[\"Visits\",1],[\"Retail\",2],[\"Return rate\",3]].forEach(([l,k])=>{const b=document.createElement(\"button\");b.textContent=\"Sort by \"+l.toLowerCase();b.style.cssText=\"padding:6px 12px;font-size:13px\";b.onclick=()=>{key=k;[...$(\"sort\").children].forEach(x=>x.className=\"btn ghost\");b.className=\"btn\";draw()};b.className=k==1?\"btn\":\"btn ghost\";$(\"sort\").appendChild(b)});\n$(\"flags\").innerHTML=D.filter(x=>x[2]<6.5||x[3]<50||x[4]>1).map(x=>`<p><b>${x[0]}</b>: ${[x[2]<6.5?\"retail per visit below network average\":\"\",x[3]<50?\"first visit return rate under 50%\":\"\",x[4]>1?x[4]+\" open shifts\":\"\"].filter(Boolean).join(\", \")}.</p>`).join(\"\");\nconst A=[[\"Which center sells the most aftercare?\",\"Center C, New York, at $11.20 per visit, about 40% above the network average.\"],[\"Where are we short of staff?\",\"Center D, Arizona has 3 open shifts and Center B, Florida has 2.\"],[\"How did this week compare to last?\",\"Visits are up 4% on last week across the network. Retail per visit is flat.\"]];\nA.forEach(([q,r])=>{const b=document.createElement(\"button\");b.className=\"btn ghost\";b.style.cssText=\"padding:7px 12px;font-size:13px\";b.textContent=q;b.onclick=()=>$(\"ans\").textContent=r;$(\"asks\").appendChild(b)});draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Uni K Wax</b><p>Locations, Services, Memberships, Products, Careers, Franchise</p>",
+ "changes": [
+  "A private network view for the franchise team, linked from the site.",
+  "Centers that need support flagged automatically each week.",
+  "Retail sales per visit tracked by center."
+ ]
+}

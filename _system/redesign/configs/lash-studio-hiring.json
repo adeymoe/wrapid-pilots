@@ -1,0 +1,42 @@
+{
+ "slug": "lash-studio-hiring",
+ "name": "Deka Lash",
+ "site": "dekalash.com",
+ "brand": {
+  "primary": "#C800A1",
+  "bg": "#FFFFFF",
+  "ink": "#212121",
+  "soft": "#FBF0F9",
+  "alt": "#FBF0F9",
+  "head_font": "'Poppins',sans-serif",
+  "body_font": "'Nunito Sans',sans-serif",
+  "fontsource": [
+   "poppins",
+   "nunito-sans"
+  ],
+  "radius": "3px",
+  "btn_case": "uppercase",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "Services",
+  "Memberships",
+  "Gift Cards",
+  "About",
+  "Find a Studio",
+  "Careers"
+ ],
+ "header_cta": "Book now",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Signature lash extensions, lash lifts, brows, facials and more</h1><p class=\"lede\">Customized lash and brow services at a Deka Lash studio near you.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book now</a><a class=\"btn o\" href=\"#feature\" data-new=\"studio hiring system\">Try it now</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Deka Lash</p><p style=\"margin:0 0 6px\">100+ studios nationwide</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book now</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Services</h2><div class=\"grid\"><div class=\"card\"><h3>Lash extensions</h3><p style=\"margin:0\">Classic, hybrid and volume.</p></div><div class=\"card\"><h3>Lash lift and tint</h3><p style=\"margin:0\">Low-maintenance lift.</p></div><div class=\"card\"><h3>Brow services</h3><p style=\"margin:0\">Shaping, tinting and lamination.</p></div><div class=\"card\"><h3>Membership</h3><p style=\"margin:0\">Members always get 10% off in studio.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"studio hiring system\"><div class=\"wrap\"><h2>Every studio&#x27;s next great lash artist, in one place</h2><p class=\"lede\" style=\"margin-bottom:18px\">Applicants apply once, an AI screening chat asks what a studio owner would, and the best are booked straight into an interview. Owners see everyone on one board.</p></div>\n<section class=\"wrap grid2\">\n<div class=\"panel\">\n<p class=\"tag\" style=\"margin:0 0 10px\">What applicants see</p>\n<h2>Join our lash team</h2><p class=\"muted\">Steady clients, paid training and flexible shifts at our studios.</p>\n<label for=\"an\">Your name</label><input id=\"an\" value=\"Jasmine R.\">\n<label for=\"lic\">Do you hold a cosmetology or esthetician licence?</label><select id=\"lic\"><option>Yes</option><option>In training</option><option>No</option></select>\n<label for=\"exp\">Lash experience</label><select id=\"exp\"><option>Under 1 year</option><option selected>1 to 3 years</option><option>3+ years</option></select>\n<label for=\"sty\">Styles you're confident with</label><select id=\"sty\"><option>Classic</option><option selected>Classic and volume</option><option>Classic, volume and mega volume</option></select>\n<label for=\"av\">Availability</label><select id=\"av\"><option>Weekdays</option><option selected>Evenings and weekends</option><option>Full time</option></select>\n<button class=\"btn\" id=\"apply\" style=\"margin-top:18px\">Send application</button>\n</div>\n<div class=\"panel\" aria-live=\"polite\">\n<p class=\"tag\" style=\"margin:0 0 10px\">What happens next, automatically</p>\n<div id=\"chat\" class=\"small\" style=\"min-height:250px\"><p class=\"muted\">Send the application to watch the AI screener run. In the real system this is a short voice or text interview.</p></div>\n<div id=\"card\" hidden style=\"border-top:1px solid var(--line);margin-top:12px;padding-top:12px\">\n<h3>Screening summary for the owner</h3>\n<div class=\"row small\"><span class=\"tag\" id=\"c1\"></span><span class=\"tag\" id=\"c2\"></span><span class=\"tag\" id=\"c3\"></span></div>\n<p style=\"margin:12px 0 0\"><span class=\"big\" id=\"score\"></span> <span class=\"muted\">fit score out of 100</span></p>\n<p class=\"small\" id=\"next\"></p></div>\n</div></section>\n<section class=\"wrap\"><div class=\"panel\">\n<h2>Your hiring pipeline this month</h2><p class=\"muted small\">Every applicant from Indeed, Instagram and your careers page lands in one place, already screened.</p>\n<div class=\"grid3\" style=\"grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:14px\" id=\"board\"></div></div></section>\n\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Deka Lash</h2><p>100+ studios nationwide</p><p><a class=\"btn\" href=\"#\">Book now</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst B=[[\"Applied\",[\"Taylor M.\",\"Priya S.\",\"Dana K.\",\"Leah W.\"]],[\"Screened\",[\"Morgan F.\",\"Ana G.\",\"Chloe B.\"]],[\"Interview booked\",[\"Sam T.\",\"Bri L.\"]],[\"Offer made\",[\"Kayla J.\"]]];\n$(\"board\").innerHTML=B.map(([h,n])=>`<div style=\"background:var(--porcelain);border-radius:12px;padding:12px\"><h3>${h} <span class=\"muted\">(${n.length})</span></h3>${n.map(x=>`<div style=\"background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px\" class=\"small\">${x}</div>`).join(\"\")}</div>`).join(\"\");\n$(\"apply\").onclick=()=>{const name=$(\"an\").value||\"Applicant\",first=name.split(\" \")[0];\nconst Q=[[\"AI\",`Hi ${first}, thanks for applying. I have three quick questions, it takes about two minutes.`],[\"AI\",\"Which lash styles do you book most often?\"],[first,$(\"sty\").value+\", mostly hybrid sets.\"],[\"AI\",\"How many clients did you see in a typical week at your last studio?\"],[first,\"About 25 to 30.\"],[\"AI\",`Great. You mentioned ${$(\"av\").value.toLowerCase()}. Could you start within two weeks?`],[first,\"Yes, I could start on the 2nd.\"]];\n$(\"chat\").innerHTML=\"\";$(\"card\").hidden=true;let i=0;\n(function step(){if(i<Q.length){const [w,t]=Q[i++];const p=document.createElement(\"p\");p.style.cssText=\"margin:8px 0;padding:8px 12px;border-radius:12px;max-width:85%;\"+(w===\"AI\"?\"background:var(--porcelain)\":\"background:var(--mauve-soft);margin-left:auto\");p.textContent=t;$(\"chat\").appendChild(p);setTimeout(step,650);}else{\nconst lic=$(\"lic\").value,exp=$(\"exp\").selectedIndex;let s=55+exp*12+($(\"lic\").value===\"Yes\"?15:0)+($(\"sty\").selectedIndex*5);s=Math.min(97,s);\n$(\"c1\").textContent=\"Licence: \"+lic;$(\"c2\").textContent=$(\"exp\").value;$(\"c3\").textContent=$(\"av\").value;$(\"score\").textContent=s;\n$(\"next\").textContent=s>=75?\"Interview booked for Tuesday 10:30am. You and the applicant both get a confirmation.\":\"Sent a friendly reply and added to your talent pool for later.\";$(\"card\").hidden=false;}})();};\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Deka Lash</b><p>Services, Memberships, Gift Cards, About, Find a Studio, Careers</p>",
+ "changes": [
+  "A careers flow every studio can use to find, screen and interview lash artists.",
+  "An applicant board for each studio owner.",
+  "The same brand look, with booking always one tap away."
+ ]
+}

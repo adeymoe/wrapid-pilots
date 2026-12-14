@@ -1,0 +1,39 @@
+{
+ "slug": "dallure-medspa-website",
+ "name": "D'Allure Medspa",
+ "site": "dalluremedspa.com",
+ "brand": {
+  "primary": "#3A2E39",
+  "bg": "#FFFFFF",
+  "ink": "#2B2228",
+  "soft": "#F6F1EE",
+  "alt": "#F6F1EE",
+  "head_font": "'Playfair Display',serif",
+  "body_font": "'Lato',sans-serif",
+  "fontsource": [
+   "playfair-display",
+   "lato"
+  ],
+  "radius": "999px",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "Laser Pricing",
+  "Treatments",
+  "Visit"
+ ],
+ "header_cta": "Book now",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Laser hair removal and aesthetics in North Dallas, for women and men</h1><p class=\"lede\">Physician-led care with experienced nurse practitioners.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book now</a><a class=\"btn o\" href=\"#feature\" data-new=\"redesign\">See what&#x27;s new</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">D&#x27;Allure Medspa</p><p style=\"margin:0 0 6px\">12655 N Central Expressway, Suite 650, Dallas, TX</p><p style='margin:0 0 6px'><b>(214) 442-0011</b></p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book now</a></p></div></div></section><div id=\"feature\"></div>\n\n<section class=\"wrap\" id=\"laser\" data-new=\"laser\"><div class=\"panel\"><h2>Laser hair removal pricing</h2><div class=\"row\" id=\"who\" style=\"margin:8px 0 14px\"></div><div class=\"grid2\"><div class=\"grid2\" id=\"ar\" style=\"gap:8px\"></div><div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Price per session</p><p class=\"big\" id=\"pp\"></p><p class=\"small\" id=\"pk\"></p><button class=\"btn\" onclick=\"this.outerHTML='<span class=tag>Opens booking with these areas noted</span>'\">Book a consultation</button></div></div></div></section>\n<section class=\"wrap\" id=\"treat\"><h2>Treatments</h2><div class=\"grid3\"><div class=\"panel\"><h3>Injectables</h3><p class=\"small muted\">Botox, dermal fillers</p></div><div class=\"panel\"><h3>Skin</h3><p class=\"small muted\">Microneedling, facials, peels</p></div><div class=\"panel\"><h3>Hair restoration</h3><p class=\"small muted\">Treatments for thinning hair</p></div></div></section>\n<section class=\"wrap\" id=\"visit\"><div class=\"panel\"><h2>Visit</h2><p>12655 N Central Expressway, Suite 650, Dallas, TX</p><p>(214) 442-0011</p><button class=\"btn\" onclick=\"this.outerHTML='<span class=tag>Opens online booking</span>'\">Book online</button></div></section>\n\n",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst A={Women:{\"Underarms\":60,\"Bikini\":80,\"Brazilian\":120,\"Full legs\":260,\"Upper lip\":40,\"Full face\":100},Men:{\"Back\":200,\"Chest\":150,\"Brazilian\":160,\"Neck\":80,\"Shoulders\":120,\"Beard line\":90}};\nlet w=\"Women\",sel=new Set();\n[\"Women\",\"Men\"].forEach(k=>{const b=document.createElement(\"button\");b.textContent=k;b.onclick=()=>{w=k;sel.clear();draw()};$(\"who\").appendChild(b)});\nfunction draw(){[...$(\"who\").children].forEach(b=>b.className=b.textContent==w?\"btn\":\"btn ghost\");$(\"ar\").innerHTML=\"\";Object.keys(A[w]).forEach(k=>{const b=document.createElement(\"button\");b.textContent=k;b.className=sel.has(k)?\"btn\":\"btn ghost\";b.style.cssText=\"padding:9px 10px;font-size:14px\";b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);draw()};$(\"ar\").appendChild(b)});\nconst t=[...sel].reduce((s,k)=>s+A[w][k],0);$(\"pp\").textContent=t?\"$\"+t:\"Pick an area\";$(\"pk\").textContent=t?`Package of 6 sessions: $${Math.round(t*6*.8)}, save 20%`:\"\"}\ndraw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>D&#x27;Allure Medspa</b><p>Laser Pricing, Treatments, Visit</p>",
+ "changes": [
+  "A fast, working site. dalluremedspa.com did not load when we tried it.",
+  "Laser pricing for women and men shown up front.",
+  "Package savings made clear."
+ ]
+}

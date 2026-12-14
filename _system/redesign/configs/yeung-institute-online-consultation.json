@@ -1,0 +1,42 @@
+{
+ "slug": "yeung-institute-online-consultation",
+ "name": "The Yeung Institute",
+ "site": "yeunginstitute.com",
+ "brand": {
+  "primary": "#212222",
+  "bg": "#FFFFFF",
+  "ink": "#111111",
+  "soft": "#F3F6F6",
+  "alt": "#F3F6F6",
+  "head_font": "'Manrope',sans-serif",
+  "body_font": "'Manrope',sans-serif",
+  "fontsource": [
+   "manrope"
+  ],
+  "radius": "0px",
+  "btn_case": "uppercase",
+  "btn_track": "1px",
+  "btnink": "#fff",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "Our Practice",
+  "Face",
+  "Nose",
+  "Skin",
+  "Before and After",
+  "Contact"
+ ],
+ "header_cta": "Book an appointment",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Compassionate and expert care at the Yeung Institute</h1><p class=\"lede\">Deep plane facelift and rhinoplasty by Cecil Yeung, M.D., F.A.C.S., double board-certified facial plastic surgeon in Houston.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book an appointment</a><a class=\"btn o\" href=\"#feature\" data-new=\"online pre-consultation\">Start your consultation from home</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">The Yeung Institute</p><p style=\"margin:0 0 6px\">Houston, TX</p><p style='margin:0 0 6px'><b>(713) 795-4885</b></p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book an appointment</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Services</h2><div class=\"grid\"><div class=\"card\"><h3>Deep plane facelift</h3><p style=\"margin:0\">Natural, lasting results.</p></div><div class=\"card\"><h3>Rhinoplasty</h3><p style=\"margin:0\">Including sinus and nasal surgery.</p></div><div class=\"card\"><h3>Fat transfer</h3><p style=\"margin:0\">Restore volume naturally.</p></div><div class=\"card\"><h3>CO2 resurfacing</h3><p style=\"margin:0\">The non-surgical lift.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"online pre-consultation\"><div class=\"wrap\"><h2>Start your consultation from home</h2><p class=\"lede\" style=\"margin-bottom:18px\">Patients choose their procedure, add photos from set angles and answer a few questions. The team reviews it before offering a consultation.</p></div>\n<section class=\"wrap\"><div class=\"panel\"><div class=\"row\" id=\"steps\" style=\"margin-bottom:16px\"></div><div id=\"body\"></div></div></section>\n\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit The Yeung Institute</h2><p>Houston, TX</p><p><b>(713) 795-4885</b></p><p><a class=\"btn\" href=\"#\">Book an appointment</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst S=[\"Procedure\",\"Photos\",\"Questions\",\"Done\"];let s=0,proc=\"\";\nconst PH={\"Deep plane facelift\":[\"Front, relaxed\",\"Left side\",\"Right side\",\"Looking down\"],\"Rhinoplasty\":[\"Front\",\"Left profile\",\"Right profile\",\"From below\"],\"Fat transfer and CO2 resurfacing\":[\"Front, natural light\",\"Left side\",\"Right side\"]};\nfunction nav(){$(\"steps\").innerHTML=S.map((x,i)=>`<span class=\"tag ${i>s?\"no\":\"\"}\">${i+1}. ${x}</span>`).join(\"\")}\nfunction go(){nav();if(s==0){$(\"body\").innerHTML=`<h2>Which procedure are you considering?</h2><div class=\"row\">${Object.keys(PH).map(k=>`<button class=\"btn ghost\" data-k=\"${k}\">${k}</button>`).join(\"\")}</div>`;$(\"body\").querySelectorAll(\"button\").forEach(b=>b.onclick=()=>{proc=b.dataset.k;s=1;go()})}\nelse if(s==1){$(\"body\").innerHTML=`<h2>Add your photos</h2><p class=\"muted small\">Plain background, no makeup, hair off the face.</p><div class=\"grid3\" style=\"grid-template-columns:repeat(auto-fit,minmax(140px,1fr))\">${PH[proc].map(x=>`<button class=\"panel\" style=\"text-align:center;cursor:pointer;border-style:dashed\" onclick=\"this.innerHTML='<b>Added</b><br><span class=small>${x}</span>';this.style.borderStyle='solid'\"><b>+</b><br><span class=\"small\">${x}</span></button>`).join(\"\")}</div><button class=\"btn\" style=\"margin-top:14px\" onclick=\"s=2;go()\">Continue</button>`}\nelse if(s==2){$(\"body\").innerHTML=`<h2>A few questions</h2><label for=\"a1\">What would you most like to change?</label><textarea id=\"a1\" rows=\"3\"></textarea><label for=\"a2\">Any previous surgery on this area?</label><select id=\"a2\"><option>No</option><option>Yes</option></select><label for=\"a3\">Where are you travelling from?</label><input id=\"a3\" placeholder=\"City\"><label for=\"a4\">Preferred consultation</label><select id=\"a4\"><option>In person in Houston</option><option>Video call first</option></select><button class=\"btn\" style=\"margin-top:14px\" onclick=\"s=3;go()\">Send to Dr. Yeung's team</button>`}\nelse{$(\"body\").innerHTML=`<h2>Thank you</h2><p>Your ${proc.toLowerCase()} pre-consultation is with Dr. Yeung's team. A patient coordinator will review it and contact you within two working days to arrange your consultation.</p><button class=\"btn ghost\" onclick=\"s=0;go()\">Start again</button>`}}\ngo();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>The Yeung Institute</b><p>Our Practice, Face, Nose, Skin, Before and After, Contact</p>",
+ "changes": [
+  "An online pre-consultation for patients who are travelling or still researching.",
+  "Photos and history in hand before the visit.",
+  "Built on HIPAA-compliant tools in a live version.",
+  "A faster, mobile first layout."
+ ]
+}

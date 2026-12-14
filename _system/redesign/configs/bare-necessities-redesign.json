@@ -1,0 +1,42 @@
+{
+ "slug": "bare-necessities-redesign",
+ "name": "Bare Necessities Spa + MedSpa",
+ "site": "bnwax.com",
+ "brand": {
+  "primary": "#3B2061",
+  "bg": "#FFFFFF",
+  "ink": "#33373D",
+  "soft": "#F4F0F8",
+  "alt": "#F4F0F8",
+  "head_font": "'Montserrat',sans-serif",
+  "body_font": "'Lato',sans-serif",
+  "fontsource": [
+   "montserrat",
+   "lato"
+  ],
+  "radius": "10px 10px 0 0",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "Spa Treatments",
+  "Waxing",
+  "Facials",
+  "Med Spa",
+  "Spa Packages",
+  "Locations"
+ ],
+ "header_cta": "Book now",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Med spa in Houston, TX</h1><p class=\"lede\">Botox, fillers and skincare, plus expert facials and waxing since 2011. Two locations, open until 9pm on weekdays.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book now</a><a class=\"btn o\" href=\"#feature\" data-new=\"redesign\">See what&#x27;s new</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Bare Necessities Spa + MedSpa</p><p style=\"margin:0 0 6px\">Upper Kirby and Tanglewood, Houston</p><p style='margin:0 0 6px'><b>(713) 522 6929</b></p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book now</a></p></div></div></section><div id=\"feature\"></div>\n\n<section class=\"wrap\" id=\"prices\" data-new=\"prices\"><div class=\"panel\"><h2>Prices</h2><div class=\"row\" id=\"tabs\" style=\"margin:6px 0 14px\"></div><div id=\"plist\"></div><p class=\"muted small\">Placeholder prices for the concept. The live site would pull these from Mindbody.</p></div></section>\n<section class=\"wrap\" id=\"members\" data-new=\"members\"><h2>Memberships</h2><div class=\"grid3\" id=\"tiers\"></div></section>\n<section class=\"wrap grid2\" id=\"groups\" data-new=\"groups\">\n<div class=\"panel\"><h2>Groups and events</h2><p class=\"muted\">Botox parties, bridal waxing, birthday spa days and corporate wellness, booked and paid for in one place.</p>\n<label for=\"ev\">Event</label><select id=\"ev\"><option value=\"Botox party\">Botox party</option><option value=\"Bridal party\">Bridal party</option><option value=\"Spa day for a group\">Spa day for a group</option><option value=\"Corporate wellness\">Corporate wellness</option></select>\n<label for=\"gs\">Guests <span class=\"muted small\" id=\"gsl\">6</span></label><input id=\"gs\" type=\"range\" min=\"3\" max=\"20\" value=\"6\">\n<label for=\"dt\">Preferred date</label><input id=\"dt\" type=\"date\">\n<p style=\"margin:16px 0 4px\" class=\"muted small\">Deposit to hold the date</p><p class=\"big\" id=\"dep\"></p>\n<button class=\"btn\" id=\"pay\" style=\"margin-top:8px\">Pay deposit and request date</button><p id=\"paid\" class=\"tag\" hidden style=\"margin-top:12px\">Deposit received. The events coordinator confirms your date within one working day.</p></div>\n<div class=\"panel\" id=\"locations\"><h2>Locations</h2>\n<h3 style=\"margin-top:14px\">Upper Kirby</h3><p class=\"small\">3800 Southwest Freeway, Suite 108, Houston, TX 77027<br>(713) 522-6929, massage and spray tan here only</p>\n<h3 style=\"margin-top:14px\">Tanglewood</h3><p class=\"small\">1379 S Voss Rd, Suite C, Houston, TX 77057<br>(832) 668-5797</p>\n<p class=\"small muted\">Monday to Friday 9am to 9pm, Saturday and Sunday 10am to 6pm</p>\n<button class=\"btn\" onclick=\"this.outerHTML='<span class=tag>Opens Mindbody booking for the chosen location</span>'\">Book at a location</button></div></section>\n\n",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst PR={\"Waxing\":[[\"Brow wax\",\"$XX\"],[\"Full face\",\"$XX\"],[\"Bikini\",\"$XX\"],[\"Brazilian\",\"$XX\"],[\"Full leg\",\"$XX\"]],\"Facials\":[[\"Signature facial, 60 min\",\"$XX\"],[\"Eminence organic facial\",\"$XX\"],[\"Dermaplaning\",\"$XX\"]],\"Aesthetics\":[[\"Botox or Dysport, per unit\",\"$XX\"],[\"Lip filler\",\"$XX\"],[\"Laser and skin treatments\",\"Consultation\"]],\"Massage\":[[\"Massage, 60 min\",\"$XX\"],[\"Massage, 90 min\",\"$XX\"]]};\nfunction show(k){$(\"plist\").innerHTML=PR[k].map(([a,b])=>`<div class=\"row\" style=\"justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0\"><span>${a}</span><b>${b}</b></div>`).join(\"\");[...$(\"tabs\").children].forEach(b=>b.className=b.textContent===k?\"btn\":\"btn ghost\")}\nObject.keys(PR).forEach(k=>{const b=document.createElement(\"button\");b.textContent=k;b.style.cssText=\"padding:7px 14px;font-size:14px\";b.onclick=()=>show(k);$(\"tabs\").appendChild(b)});show(\"Waxing\");\nconst T=[[\"Smooth\",\"Monthly Brazilian or bikini wax, member pricing on add ons\"],[\"Glow\",\"One facial a month plus 10% off skincare\"],[\"Total\",\"Monthly wax and facial, priority booking, member events\"]];\n$(\"tiers\").innerHTML=T.map(([n,d])=>`<div class=\"panel\"><h3>${n}</h3><p class=\"small muted\">${d}</p><p class=\"big\" style=\"font-size:32px\">$XX<span class=\"small muted\">/month</span></p><button class=\"btn ghost\" onclick=\"this.outerHTML='<span class=tag>Joined. Membership created in Mindbody.</span>'\">Join here</button></div>`).join(\"\");\nfunction dep(){$(\"gsl\").textContent=$(\"gs\").value;$(\"dep\").textContent=\"$\"+(25*$(\"gs\").value)}$(\"gs\").oninput=dep;dep();\n$(\"pay\").onclick=()=>$(\"paid\").hidden=false;\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Bare Necessities Spa + MedSpa</b><p>Spa Treatments, Waxing, Facials, Med Spa, Spa Packages, Locations</p>",
+ "changes": [
+  "A price list by category, so clients don't need to call.",
+  "Memberships joined on the site itself.",
+  "A groups and events page that takes a deposit."
+ ]
+}

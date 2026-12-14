@@ -1,0 +1,41 @@
+{
+ "slug": "laser-lounge-client-progress",
+ "name": "Laser Lounge Med Spa",
+ "site": "laserloungemedspa.com",
+ "brand": {
+  "primary": "#333333",
+  "bg": "#FFFFFF",
+  "ink": "#212121",
+  "soft": "#F4F4F2",
+  "alt": "#F4F4F2",
+  "head_font": "'Give You Glory',cursive",
+  "body_font": "'Helvetica Neue',Arial,sans-serif",
+  "fontsource": [
+   "give-you-glory"
+  ],
+  "radius": "200px",
+  "btn_case": "uppercase",
+  "btn_track": "1px",
+  "btnink": "#fff",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "About Us",
+  "Our Team",
+  "Treatments",
+  "Gift Cards",
+  "Happy Clients"
+ ],
+ "header_cta": "Book today",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Smooth never looked so good</h1><p class=\"lede\">Locally owned Georgetown med spa on Williams Drive. Laser hair removal, Botox, fillers, Morpheus8, HydraFacial and medical weight loss.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book today</a><a class=\"btn o\" href=\"#feature\" data-new=\"client progress page\">Every client can see their plan</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Laser Lounge Med Spa</p><p style=\"margin:0 0 6px\">Williams Drive, Georgetown, TX</p><p style='margin:0 0 6px'><b>(512) 863-2118</b></p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book today</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Services</h2><div class=\"grid\"><div class=\"card\"><h3>Laser hair removal</h3><p style=\"margin:0\">GentleMax Pro for all skin types.</p></div><div class=\"card\"><h3>Injectables</h3><p style=\"margin:0\">Botox, Dysport, Restylane and Radiesse.</p></div><div class=\"card\"><h3>Skin</h3><p style=\"margin:0\">Morpheus8, HydraFacial and VI Peel.</p></div><div class=\"card\"><h3>Weight loss</h3><p style=\"margin:0\">Semaglutide and tirzepatide plans.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"client progress page\"><div class=\"wrap\"><h2>Every client can see their plan</h2><p class=\"lede\" style=\"margin-bottom:18px\">A private page for each client showing sessions done, what&#x27;s next and when, with one tap to book. Shown for a sample client.</p></div>\n<section class=\"wrap\"><div class=\"row\" id=\"pl\" style=\"margin-bottom:14px\"></div><div class=\"grid2\"><div class=\"panel\" id=\"main\"></div><div class=\"panel\"><h2>Next session</h2><p id=\"due\" class=\"big\" style=\"font-size:30px\"></p><p class=\"small muted\" id=\"why\"></p><button class=\"btn\" id=\"bk\">Book my next session</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\">Booked for the date shown. Your reminder is set.</p><h3 style=\"margin-top:22px\">Before your visit</h3><ul class=\"small\" id=\"prep\"></ul></div></div></section>\n\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Laser Lounge Med Spa</h2><p>Williams Drive, Georgetown, TX</p><p><b>(512) 863-2118</b></p><p><a class=\"btn\" href=\"#\">Book today</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst P={\"Laser hair removal, underarms\":{n:8,d:4,gap:\"Every 4 to 6 weeks\",due:\"Tue 12 Jan\",prep:[\"Shave the area the day before\",\"No waxing or plucking\",\"Avoid sun on the area\"]},\"Morpheus8, face\":{n:3,d:2,gap:\"Every 4 to 6 weeks\",due:\"Thu 7 Jan\",prep:[\"No retinol for 5 days before\",\"Arrive with clean skin\"]},\"Emsculpt NEO, abdomen\":{n:4,d:3,gap:\"Weekly\",due:\"Mon 21 Dec\",prep:[\"Wear comfortable clothes\",\"Drink plenty of water\"]}};\nlet cur=Object.keys(P)[0];\nObject.keys(P).forEach(k=>{const b=document.createElement(\"button\");b.textContent=k;b.style.cssText=\"padding:7px 14px;font-size:14px\";b.onclick=()=>{cur=k;draw()};$(\"pl\").appendChild(b)});\nfunction draw(){const p=P[cur];[...$(\"pl\").children].forEach(b=>b.className=b.textContent==cur?\"btn\":\"btn ghost\");\n$(\"main\").innerHTML=`<h2>Hi Jessica</h2><p class=\"muted\">${cur}</p><p class=\"big\" style=\"font-size:40px\">${p.d} of ${p.n}</p><p class=\"small muted\">sessions complete</p><div style=\"display:flex;gap:6px;margin:14px 0\">${Array.from({length:p.n},(_,i)=>`<span style=\"flex:1;height:12px;border-radius:6px;background:${i<p.d?\"var(--sage)\":\"var(--line)\"}\"></span>`).join(\"\")}</div><p class=\"small\">${p.gap} works best for this treatment. You're on track.</p>`;\n$(\"due\").textContent=p.due;$(\"why\").textContent=`Session ${p.d+1} of ${p.n}. ${p.gap}.`;$(\"prep\").innerHTML=p.prep.map(x=>`<li>${x}</li>`).join(\"\");$(\"ok\").hidden=true}\n$(\"bk\").onclick=()=>$(\"ok\").hidden=false;draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Laser Lounge Med Spa</b><p>About Us, Our Team, Treatments, Gift Cards, Happy Clients</p>",
+ "changes": [
+  "A private progress page for every client on a multi-session plan, with one tap rebooking.",
+  "Prep and aftercare shown at the right moment.",
+  "A clear main heading that Google can read. The current homepage has none.",
+  "A faster, mobile first layout."
+ ]
+}

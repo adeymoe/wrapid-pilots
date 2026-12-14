@@ -1,0 +1,42 @@
+{
+ "slug": "2301-plastic-surgery-estimator",
+ "name": "2301 Plastic Surgery",
+ "site": "2301plasticsurgery.com",
+ "brand": {
+  "primary": "#1F2A44",
+  "bg": "#FAF8F4",
+  "ink": "#1F2A44",
+  "soft": "#F0ECE4",
+  "alt": "#F0ECE4",
+  "head_font": "'Cormorant Garamond',serif",
+  "body_font": "'Lato',sans-serif",
+  "fontsource": [
+   "cormorant-garamond",
+   "lato"
+  ],
+  "radius": "2px",
+  "btn_case": "uppercase",
+  "btn_track": "1.5px",
+  "btnink": "#fff",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "Face",
+  "Breast",
+  "Body",
+  "Our Surgeons",
+  "Financing",
+  "Contact"
+ ],
+ "header_cta": "Request a consultation",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Plastic surgery in Grapevine, by three board-certified surgeons</h1><p class=\"lede\">Face, breast and body procedures with Dr. Bogdan, Dr. Cason and Dr. Xue.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Request a consultation</a><a class=\"btn o\" href=\"#feature\" data-new=\"cost and financing estimator\">What will my procedure cost?</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">2301 Plastic Surgery</p><p style=\"margin:0 0 6px\">Grapevine, TX</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Request a consultation</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Services</h2><div class=\"grid\"><div class=\"card\"><h3>Face</h3><p style=\"margin:0\">Rhinoplasty, facelift and eyelid surgery.</p></div><div class=\"card\"><h3>Breast</h3><p style=\"margin:0\">Augmentation and lift.</p></div><div class=\"card\"><h3>Body</h3><p style=\"margin:0\">Tummy tuck, liposuction and mommy makeover.</p></div><div class=\"card\"><h3>Financing</h3><p style=\"margin:0\">Monthly payment options.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"cost and financing estimator\"><div class=\"wrap\"><h2>What will my procedure cost?</h2><p class=\"lede\" style=\"margin-bottom:18px\">Patients choose a procedure, see a typical range and a monthly payment, and request a consultation with the surgeon they prefer.</p></div>\n<section class=\"wrap grid2\">\n<div class=\"panel\">\n<label for=\"proc\">Procedure</label>\n<select id=\"proc\"></select>\n<label for=\"pos\">Where in the range? <span class=\"muted small\" id=\"posl\">Typical</span></label>\n<input id=\"pos\" type=\"range\" min=\"0\" max=\"100\" value=\"50\">\n<label for=\"term\">Pay over</label>\n<select id=\"term\"><option value=\"0\">Pay in full</option><option value=\"12\">12 months</option><option value=\"24\" selected>24 months</option><option value=\"36\">36 months</option><option value=\"60\">60 months</option></select>\n<label for=\"apr\">Interest rate (APR) <span class=\"muted small\" id=\"aprl\">9.99%</span></label>\n<input id=\"apr\" type=\"range\" min=\"0\" max=\"2499\" value=\"999\">\n</div>\n<div class=\"panel\" aria-live=\"polite\">\n<p class=\"muted small\" style=\"margin:0\">Estimated total, including surgeon, facility and anaesthesia</p>\n<p class=\"big\" id=\"range\" style=\"margin:6px 0 4px\"></p>\n<p class=\"muted small\" id=\"what\"></p>\n<hr style=\"border:0;border-top:1px solid var(--line);margin:18px 0\">\n<p class=\"muted small\" style=\"margin:0\">Estimated monthly payment</p>\n<p class=\"big\" id=\"monthly\" style=\"margin:6px 0 4px\"></p>\n<p class=\"muted small\">Example only. Final price is confirmed at your consultation.</p>\n<button class=\"btn\" id=\"go\" style=\"margin-top:10px\">Book a consultation with this estimate</button>\n</div>\n</section>\n<section class=\"wrap\" id=\"book\" hidden>\n<div class=\"panel\" style=\"max-width:620px\">\n<h2>Request your consultation</h2><p class=\"muted\">Four questions instead of a long form. Your estimate is attached automatically.</p>\n<div class=\"grid2\" style=\"gap:12px\"><div><label for=\"nm\">Name</label><input id=\"nm\" autocomplete=\"name\"></div><div><label for=\"ph\">Mobile</label><input id=\"ph\" autocomplete=\"tel\"></div></div>\n<label for=\"dr\">Preferred surgeon</label><select id=\"dr\"><option>No preference</option><option>Dr. Michael Bogdan</option><option>Dr. Roger Cason</option><option>Dr. Jay Xue</option></select>\n<label for=\"when\">Best time</label><select id=\"when\"><option>Weekday morning</option><option>Weekday afternoon</option><option>Virtual consultation</option></select>\n<button class=\"btn\" id=\"send\" style=\"margin-top:18px\">Send request</button>\n<p id=\"done\" class=\"tag\" hidden style=\"margin-top:14px\">Request sent. The practice receives your estimate and preferred time, and you get a text confirming the next step.</p>\n</div></section>\n\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit 2301 Plastic Surgery</h2><p>Grapevine, TX</p><p><a class=\"btn\" href=\"#\">Request a consultation</a></p></div></section>",
+ "js": "\nconst P=[[\"Rhinoplasty\",7000,12000],[\"Breast augmentation\",7000,11000],[\"Breast lift\",8000,13000],[\"Tummy tuck\",9000,15000],[\"Liposuction (one area)\",4000,8000],[\"Facelift\",12000,20000],[\"Eyelid surgery\",4000,7000],[\"Mommy makeover\",15000,25000]];\nconst $=id=>document.getElementById(id),f=n=>\"$\"+Math.round(n).toLocaleString(\"en-US\");\nP.forEach((p,i)=>$(\"proc\").add(new Option(p[0],i)));\nfunction calc(){const p=P[$(\"proc\").value],t=$(\"pos\").value/100,price=p[1]+(p[2]-p[1])*t,n=+$(\"term\").value,r=$(\"apr\").value/10000/12;\n$(\"posl\").textContent=t<.34?\"Lower end\":t>.66?\"Higher end\":\"Typical\";$(\"aprl\").textContent=($(\"apr\").value/100).toFixed(2)+\"%\";\n$(\"range\").textContent=f(p[1])+\" to \"+f(p[2]);$(\"what\").textContent=\"This estimate: \"+f(price);\n$(\"monthly\").textContent=n?f(r?price*r/(1-Math.pow(1+r,-n)):price/n)+\" a month\":f(price)+\" once\";}\n[\"proc\",\"pos\",\"term\",\"apr\"].forEach(i=>$(i).addEventListener(\"input\",calc));calc();\n$(\"go\").onclick=()=>{$(\"book\").hidden=false;$(\"book\").scrollIntoView({behavior:\"smooth\"})};\n$(\"send\").onclick=()=>{$(\"done\").hidden=false};\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>2301 Plastic Surgery</b><p>Face, Breast, Body, Our Surgeons, Financing, Contact</p>",
+ "changes": [
+  "A cost and monthly payment estimate for each procedure.",
+  "Consultation requests that go to the surgeon the patient chooses.",
+  "A faster, mobile first layout."
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "slug": "lure-salon-price-guide",
+ "name": "Lure Salon",
+ "site": "luresalondallas.com",
+ "brand": {
+  "primary": "#1D1D22",
+  "bg": "#FFFFFF",
+  "ink": "#1D1D22",
+  "soft": "#F1F1F1",
+  "alt": "#F1F1F1",
+  "head_font": "'DM Sans',sans-serif",
+  "body_font": "'DM Sans',sans-serif",
+  "fontsource": [
+   "dm-sans"
+  ],
+  "radius": "0px",
+  "btn_case": "uppercase",
+  "btn_track": "2px",
+  "btnink": "#fff",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "Services",
+  "Sustainable Beauty",
+  "Products",
+  "Careers",
+  "Contact"
+ ],
+ "header_cta": "Book now",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>A personalized, eco-friendly salon experience in Dallas</h1><p class=\"lede\">Cuts, color, extensions and the Japanese Head Spa, by Dallas stylists who care about your hair and the planet.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book now</a><a class=\"btn o\" href=\"#feature\" data-new=\"price and time guide\">Know your price before you book</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Lure Salon</p><p style=\"margin:0 0 6px\">Lure Salon, Dallas</p><p style='margin:0 0 6px'><b>214.919.5873</b></p><p style='margin:0'>lure@luresalondallas.com</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book now</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Services</h2><div class=\"grid\"><div class=\"card\"><h3>Cuts and styling</h3><p style=\"margin:0\">Precision cuts and blowouts for every hair type.</p></div><div class=\"card\"><h3>Color and balayage</h3><p style=\"margin:0\">Lived-in color, highlights and vivids.</p></div><div class=\"card\"><h3>Extensions</h3><p style=\"margin:0\">Seamless extensions, matched and installed by specialists.</p></div><div class=\"card\"><h3>Japanese Head Spa</h3><p style=\"margin:0\">A deeply relaxing scalp ritual.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"price and time guide\"><div class=\"wrap\"><h2>Know your price before you book</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose a service, your hair and the look you want to see a price range and the right appointment length.</p></div>\n<section class=\"wrap grid2\"><div class=\"panel\"><h2>Build your look</h2>\n<label for=\"sv\">Service</label><select id=\"sv\"></select>\n<label>Hair length</label><div class=\"row\" id=\"len\"></div>\n<label>Hair thickness</label><div class=\"row\" id=\"thk\"></div>\n<label>Have you been to Lure before?</label><div class=\"row\" id=\"new\"></div></div>\n<div class=\"panel\" aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Estimated price</p><p class=\"big\" id=\"pr\"></p><p id=\"tm\" class=\"small\"></p><p id=\"nt\" class=\"small muted\"></p>\n<button class=\"btn\" id=\"bk\">Book this in Zenoti</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\">Opens Zenoti with the right service and appointment length already chosen.</p></div></section>\n\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Lure Salon</h2><p>Lure Salon, Dallas</p><p><b>214.919.5873</b></p><p><a class=\"btn\" href=\"#\">Book now</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst S={\"Balayage\":[220,90,180],\"Full colour\":[140,60,120],\"Haircut and style\":[85,35,60],\"Hair extensions\":[600,400,240],\"Vivids\":[260,120,210],\"Japanese Head Spa\":[120,0,75],\"Brazilian blowout\":[300,80,150]};\nObject.keys(S).forEach(k=>$(\"sv\").add(new Option(k,k)));\nlet st={len:1,thk:1,nw:0};\nfunction chips(el,opts,key){opts.forEach((o,i)=>{const b=document.createElement(\"button\");b.textContent=o;b.onclick=()=>{st[key]=i;draw()};b.dataset.i=i;$(el).appendChild(b)})}\nchips(\"len\",[\"Short\",\"Shoulder\",\"Long\",\"Very long\"],\"len\");chips(\"thk\",[\"Fine\",\"Medium\",\"Thick\"],\"thk\");chips(\"new\",[\"Yes\",\"No, I'm new\"],\"nw\");\nfunction draw(){[[\"len\",\"len\"],[\"thk\",\"thk\"],[\"new\",\"nw\"]].forEach(([e,k])=>[...$(e).children].forEach(b=>b.className=+b.dataset.i===st[k]?\"btn\":\"btn ghost\"));\nconst [b,v,m]=S[$(\"sv\").value];const f=1+st.len*.15+st.thk*.1;const lo=Math.round(b*f/5)*5,hi=Math.round((b+v)*f/5)*5;\n$(\"pr\").textContent=v?`$${lo} to $${hi}`:`$${lo}`;$(\"tm\").textContent=`About ${Math.round(m*f/15)*15} minutes in the chair`;\n$(\"nt\").textContent=(st.nw&&/extensions|Vivids/.test($(\"sv\").value))?\"New guests start with a free consultation for this service, so we can match your colour and plan the install.\":\"\";$(\"ok\").hidden=true}\n$(\"sv\").onchange=draw;$(\"bk\").onclick=()=>$(\"ok\").hidden=false;draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Lure Salon</b><p>Services, Sustainable Beauty, Products, Careers, Contact</p>",
+ "changes": [
+  "Price ranges for every service, so guests no longer need to call to ask.",
+  "Bookings made at the right appointment length, so long services land in the right slot.",
+  "New extension and vivid guests are steered to a consultation first.",
+  "A clear main heading that Google can read. The current homepage has none."
+ ]
+}

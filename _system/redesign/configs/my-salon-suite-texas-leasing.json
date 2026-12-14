@@ -1,0 +1,40 @@
+{
+ "slug": "my-salon-suite-texas-leasing",
+ "name": "My Salon Suite",
+ "site": "mysalonsuite.com",
+ "brand": {
+  "primary": "#78CDD1",
+  "bg": "#FFFFFF",
+  "ink": "#080001",
+  "soft": "#F9E3B2",
+  "alt": "#F9E3B2",
+  "head_font": "'DM Sans',sans-serif",
+  "body_font": "'DM Sans',sans-serif",
+  "fontsource": [
+   "dm-sans"
+  ],
+  "radius": "0px",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#080001",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "Find Your Pro",
+  "Find Your Suite",
+  "Why My Salon Suite",
+  "The Community",
+  "Take a Tour"
+ ],
+ "header_cta": "Request suite info",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Creative space. Creative people.</h1><p class=\"lede\">Private salon suites for beauty and wellness pros who are ready to run their own business.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Request suite info</a><a class=\"btn o\" href=\"#feature\" data-new=\"live suite leasing\">Try it now</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">My Salon Suite</p><p style=\"margin:0 0 6px\">Texas locations</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Request suite info</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Services</h2><div class=\"grid\"><div class=\"card\"><h3>The suites</h3><p style=\"margin:0\">Private, lockable and yours to design.</p></div><div class=\"card\"><h3>The community</h3><p style=\"margin:0\">Pros supporting pros.</p></div><div class=\"card\"><h3>Book your service</h3><p style=\"margin:0\">Find a pro near you.</p></div><div class=\"card\"><h3>Take a tour</h3><p style=\"margin:0\">See a location in person.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"live suite leasing\"><div class=\"wrap\"><h2>See which suites are open, then book a tour</h2><p class=\"lede\" style=\"margin-bottom:18px\">Each location gets a live leasing page: open suites on a floor plan, a leasing assistant for stylists at night, and a suite designer.</p></div>\n<section class=\"wrap\"><div class=\"panel\">\n<div class=\"row\" style=\"justify-content:space-between\"><div><label for=\"loc\" style=\"margin-top:0\">Location</label><select id=\"loc\" style=\"width:auto\"></select></div><div class=\"row small\"><span class=\"tag\">Available</span><span class=\"tag no\">Leased</span></div></div>\n<div class=\"grid2\" style=\"margin-top:18px\">\n<div><div id=\"plan\" style=\"display:grid;grid-template-columns:repeat(5,1fr);gap:6px\"></div><p class=\"muted small\">Tap an open suite to see details.</p></div>\n<div id=\"info\" aria-live=\"polite\"><h3>Pick a suite</h3><p class=\"muted\">Each open suite shows its size, type and features, with a button to tour it.</p></div>\n</div></div></section>\n<section class=\"wrap grid2\">\n<div class=\"panel\"><h2>Design your suite</h2><p class=\"muted small\">Suite owners choose their own paint and decor. Let them see it before they sign.</p>\n<div id=\"room\" style=\"height:200px;border-radius:12px;position:relative;overflow:hidden;transition:background .3s;background:#D9CFC7\">\n<div style=\"position:absolute;left:12%;top:18%;width:30%;height:52%;border-radius:50% 50% 8px 8px;background:linear-gradient(160deg,#fff,#c9d2d8);border:6px solid #b59a6a\"></div>\n<div style=\"position:absolute;right:14%;bottom:0;width:26%;height:46%;border-radius:12px 12px 0 0\" id=\"chair\"></div>\n<div style=\"position:absolute;left:0;right:0;bottom:0;height:16%;background:#8b7766\"></div></div>\n<label>Wall colour</label><div class=\"row\" id=\"walls\"></div>\n<label>Chair</label><div class=\"row\" id=\"chairs\"></div></div>\n<div class=\"panel\"><h2>Leasing assistant</h2><p class=\"muted small\">Answers stylists' questions at night and books tours.</p>\n<div id=\"ac\" class=\"small\" style=\"min-height:170px\"></div><div class=\"row\" id=\"chips\"></div></div>\n</section>\n\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit My Salon Suite</h2><p>Texas locations</p><p><a class=\"btn\" href=\"#\">Request suite info</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst L=[\"Deep Ellum, Dallas\",\"Lakewood, Dallas\",\"Austin Burnet\",\"New Braunfels\",\"The Woodlands\",\"Heights West, Houston\",\"West University, Houston\",\"Memorial, Houston (coming soon)\"];\nL.forEach((l,i)=>$(\"loc\").add(new Option(l,i)));\nfunction rnd(s){return()=>{s=(s*9301+49297)%233280;return s/233280}}\nfunction plan(){const r=rnd(+$(\"loc\").value+7);let h=\"\";for(let i=1;i<=20;i++){const open=r()<.3||($(\"loc\").value==7&&r()<.8);const t=i%4==0?\"Spa suite\":\"Hair styling suite\";const sz=[120,140,160,180][Math.floor(r()*4)];\nh+=`<button ${open?\"\":\"disabled\"} data-n=\"${i}\" data-t=\"${t}\" data-s=\"${sz}\" style=\"aspect-ratio:1;border-radius:8px;border:1px solid var(--line);font:600 13px var(--body);cursor:${open?\"pointer\":\"default\"};background:${open?\"var(--sage-soft)\":\"var(--mauve-soft)\"};color:var(--ink)\">${i}</button>`;}\n$(\"plan\").innerHTML=h;$(\"plan\").querySelectorAll(\"button:not([disabled])\").forEach(b=>b.onclick=()=>{$(\"info\").innerHTML=`<h3>Suite ${b.dataset.n}, ${b.dataset.t.toLowerCase()}</h3><p class=\"small\">About ${b.dataset.s} sq ft, private door, ${b.dataset.t===\"Spa suite\"?\"plumbed sink and abundant cabinetry\":\"shampoo station and colour bar\"}, 24/7 access, video intercom.</p><p class=\"small muted\">Weekly rent shared on the tour.</p><button class=\"btn\" onclick=\"this.outerHTML='<span class=tag>Tour booked for Thursday 2pm. The location manager has been notified.</span>'\">Book a tour of suite ${b.dataset.n}</button>`;});\n$(\"info\").innerHTML='<h3>Pick a suite</h3><p class=\"muted\">Each open suite shows its size, type and features, with a button to tour it.</p>';}\n$(\"loc\").onchange=plan;plan();\nconst W=[\"#D9CFC7\",\"#C7D3CF\",\"#2F3A45\",\"#E8D9DE\",\"#F4F1EC\",\"#B9A28A\"],C=[\"#1E1E1E\",\"#C9A27E\",\"#8E5E6E\",\"#E9E4DD\"];\nfunction sw(list,el,fn){list.forEach(c=>{const b=document.createElement(\"button\");b.setAttribute(\"aria-label\",\"Colour \"+c);b.style.cssText=`width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);background:${c};cursor:pointer`;b.onclick=()=>fn(c);$(el).appendChild(b)})}\nsw(W,\"walls\",c=>$(\"room\").style.background=c);sw(C,\"chairs\",c=>$(\"chair\").style.background=c);$(\"chair\").style.background=C[0];\nconst A=[[\"Is there a suite available now?\",\"Yes, open suites show in green on the floor plan above. Tap one to book a tour.\"],[\"What's included?\",\"Your own private suite, 24/7 access, a video intercom and no hidden fees. You keep 100% of your retail profits.\"],[\"Can I paint my suite?\",\"Yes. You can choose your own paint colours and decor. Try the suite designer.\"],[\"Book a tour\",\"Great. Pick a suite on the floor plan or tell me a day, and I'll book you with the location manager.\"]];\nfunction say(w,t){const p=document.createElement(\"p\");p.style.cssText=\"margin:8px 0;padding:8px 12px;border-radius:12px;max-width:88%;\"+(w?\"background:var(--porcelain)\":\"background:var(--mauve-soft);margin-left:auto\");p.textContent=t;$(\"ac\").appendChild(p)}\nsay(1,\"Hi, I'm the MY SALON Suite leasing assistant. Ask me anything about leasing a suite.\");\nA.forEach(([q,a])=>{const b=document.createElement(\"button\");b.className=\"btn ghost\";b.style.cssText=\"padding:7px 12px;font-size:13px\";b.textContent=q;b.onclick=()=>{say(0,q);setTimeout(()=>say(1,a),400)};$(\"chips\").appendChild(b)});\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>My Salon Suite</b><p>Find Your Pro, Find Your Suite, Why My Salon Suite, The Community, Take a Tour</p>",
+ "changes": [
+  "Live suite availability on a floor plan for each location.",
+  "A leasing assistant that answers stylists at night and books tours.",
+  "A suite designer that lets stylists picture their space."
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "slug": "beautyboss-skin-quiz-storefront",
+ "name": "BeautyBoss",
+ "site": "beautyboss.com",
+ "brand": {
+  "primary": "#9141DC",
+  "bg": "#F9F8F3",
+  "ink": "#050505",
+  "soft": "#F0C3FF",
+  "alt": "#F0C3FF",
+  "head_font": "'Space Grotesk',sans-serif",
+  "body_font": "'Inter',sans-serif",
+  "fontsource": [
+   "space-grotesk",
+   "inter"
+  ],
+  "radius": "999px",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "How It Works",
+  "Products",
+  "Pricing",
+  "Success Stories",
+  "App"
+ ],
+ "header_cta": "Start your brand",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>The beauty entrepreneurship company</h1><p class=\"lede\">Create custom beauty products with AI and start selling immediately. We ship to your customers, never pre-buy inventory.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Start your brand</a><a class=\"btn o\" href=\"#feature\" data-new=\"founder store quiz\">Try it now</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">BeautyBoss</p><p style=\"margin:0 0 6px\">beautyboss.com</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Start your brand</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>What you get</h2><div class=\"grid\"><div class=\"card\"><h3>Create with AI</h3><p style=\"margin:0\">From idea to brand in under 5 minutes.</p></div><div class=\"card\"><h3>Viral products</h3><p style=\"margin:0\">Data-driven product research.</p></div><div class=\"card\"><h3>No inventory</h3><p style=\"margin:0\">1 sale, 1 print.</p></div><div class=\"card\"><h3>1 app</h3><p style=\"margin:0\">Everything in Shopify.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"founder store quiz\"><div class=\"wrap\"><h2>Help every founder make their first sales</h2><p class=\"lede\" style=\"margin-bottom:18px\">A skin quiz added to each founder&#x27;s store that recommends their own BeautyBoss products as a routine. Shown for a made up brand.</p></div>\n<section class=\"wrap\"><div class=\"panel\" style=\"border-top:6px solid var(--mauve)\"><p class=\"small muted\" style=\"margin:0\">Glow Theory</p><div id=\"q\"></div></div></section>\n\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit BeautyBoss</h2><p>beautyboss.com</p><p><a class=\"btn\" href=\"#\">Start your brand</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst Q=[[\"How does your skin feel by midday?\",[\"Tight or dry\",\"Shiny all over\",\"Shiny in places\",\"Comfortable\"]],[\"What's your main goal?\",[\"Glow\",\"Fewer breakouts\",\"Smoother texture\",\"Hydration\"]],[\"How many steps do you want?\",[\"Keep it simple\",\"I love a routine\"]]];\nconst R={\"Glow\":[\"Vitamin C Serum\",32],\"Fewer breakouts\":[\"Clarifying Gel Cleanser\",24],\"Smoother texture\":[\"Gentle AHA Toner\",26],\"Hydration\":[\"Hyaluronic Serum\",30]};\nlet i=0,a=[];\nfunction ask(){if(i>=Q.length)return res();const [t,o]=Q[i];$(\"q\").innerHTML=`<p class=\"muted small\">Question ${i+1} of 3</p><h2>${t}</h2><div class=\"row\" id=\"o\"></div>`;o.forEach(x=>{const b=document.createElement(\"button\");b.className=\"btn ghost\";b.textContent=x;b.onclick=()=>{a.push(x);i++;ask()};$(\"o\").appendChild(b)})}\nfunction res(){const base=a[0]==\"Tight or dry\"?[\"Rich Barrier Cream\",34]:[\"Daily Gel Moisturiser\",28];let items=[R[a[1]],base];if(a[2]==\"I love a routine\")items.push([\"Mineral SPF 30\",22]);const t=items.reduce((s,x)=>s+x[1],0);\n$(\"q\").innerHTML=`<h2>Your Glow Theory routine</h2>${items.map(([n,p])=>`<div class=\"row\" style=\"justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0\"><span>${n}</span><b>$${p}</b></div>`).join(\"\")}<p>Routine total <b>$${t}</b>, or <b>$${Math.round(t*.85)}</b> as a bundle.</p><button class=\"btn\" onclick=\"this.outerHTML='<span class=tag>Bundle added to the Shopify cart</span>'\">Add my routine</button><button class=\"btn ghost\" style=\"margin-left:8px\" onclick=\"i=0;a=[];ask()\">Start again</button>`}\nask();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>BeautyBoss</b><p>How It Works, Products, Pricing, Success Stories, App</p>",
+ "changes": [
+  "A skin quiz for every founder's store, built from the products they picked.",
+  "Bundles that raise first order value.",
+  "Part of the founder journey on the homepage."
+ ]
+}
