@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css">
+<title>Skin quiz storefront, a concept for BeautyBoss</title><style>:root{--porcelain:#EDF0F2;--white:#fff;--ink:#18232F;--soft:#4A5866;--line:#CFD7DD;--mauve:#8E5E6E;--mauve-soft:#EBDDE1;--sage:#6F8C80;--sage-soft:#DDE7E2;
+--display:"Bodoni Moda",Didot,Georgia,serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--porcelain);color:var(--ink);font:16px/1.55 var(--body)}
+a{color:var(--mauve)}:focus-visible{outline:2px solid var(--mauve);outline-offset:3px}
+.notice{background:var(--ink);color:#DCE3E8;font-size:14px;padding:10px 20px;text-align:center}.notice b{color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header.hero{padding:44px 0 28px}h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,58px);line-height:1.05;margin:0 0 14px;max-width:18ch}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.15;margin:0 0 10px}
+h3{font-size:17px;margin:0 0 6px}.lede{color:var(--soft);font-size:18px;max-width:62ch;margin:0}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+section{padding:28px 0}.muted{color:var(--soft)}.small{font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--mauve)}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:11px 20px;font:600 15px var(--body)}
+.btn:hover{background:#26384A}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.big{font-family:var(--display);font-size:44px;line-height:1}.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--sage-soft);color:#2F4A40}
+.tag.no{background:var(--mauve-soft);color:#6A3D4C}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.what{border-top:1px solid var(--line);margin-top:34px;padding:28px 0 60px}.what ol{padding-left:20px}.what li{margin:6px 0}
+footer{font-size:14px;color:var(--soft);padding:24px 0 48px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+[hidden]{display:none!important}
+section.wrap+section.wrap{margin-top:20px}
+</style></head><body><div class="notice" role="note"><b>Concept demo</b> prepared by Wrapid Solutions for BeautyBoss. "Glow Theory" is a made-up BeautyBoss brand and the products and prices are samples.</div><header class="hero wrap"><h1>Help every BeautyBoss founder make their first sales.</h1><p class="lede">BeautyBoss AI now handles the setup. The next hard step is getting customers to buy from a brand they've never heard of. This adds a skin quiz to each founder's store that recommends their own products. Below is a sample for a made-up brand.</p></header>
+<section class="wrap"><div class="panel" style="border-top:6px solid var(--mauve)"><p class="small muted" style="margin:0">Glow Theory</p><div id="q"></div></div></section>
+<div class="wrap what"><h2>Why this suits BeautyBoss</h2><ol><li>Founders who make early sales keep going, which means less churn.</li><li>The quiz is built from each founder's own BeautyBoss products, so it can be set up automatically.</li><li>Quiz results recommend a full routine rather than one product, which raises order value.</li><li>It can be a paid add-on or part of an upgraded plan, with Wrapid doing the build.</li></ol><p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const Q=[["How does your skin feel by midday?",["Tight or dry","Shiny all over","Shiny in places","Comfortable"]],["What's your main goal?",["Glow","Fewer breakouts","Smoother texture","Hydration"]],["How many steps do you want?",["Keep it simple","I love a routine"]]];
+const R={"Glow":["Vitamin C Serum",32],"Fewer breakouts":["Clarifying Gel Cleanser",24],"Smoother texture":["Gentle AHA Toner",26],"Hydration":["Hyaluronic Serum",30]};
+let i=0,a=[];
+function ask(){if(i>=Q.length)return res();const [t,o]=Q[i];$("q").innerHTML=`<p class="muted small">Question ${i+1} of 3</p><h2>${t}</h2><div class="row" id="o"></div>`;o.forEach(x=>{const b=document.createElement("button");b.className="btn ghost";b.textContent=x;b.onclick=()=>{a.push(x);i++;ask()};$("o").appendChild(b)})}
+function res(){const base=a[0]=="Tight or dry"?["Rich Barrier Cream",34]:["Daily Gel Moisturiser",28];let items=[R[a[1]],base];if(a[2]=="I love a routine")items.push(["Mineral SPF 30",22]);const t=items.reduce((s,x)=>s+x[1],0);
+$("q").innerHTML=`<h2>Your Glow Theory routine</h2>${items.map(([n,p])=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0"><span>${n}</span><b>$${p}</b></div>`).join("")}<p>Routine total <b>$${t}</b>, or <b>$${Math.round(t*.85)}</b> as a bundle.</p><button class="btn" onclick="this.outerHTML='<span class=tag>Bundle added to the Shopify cart</span>'">Add my routine</button><button class="btn ghost" style="margin-left:8px" onclick="i=0;a=[];ask()">Start again</button>`}
+ask();
+</script>
+<footer class="wrap">Concept by <a href="https://wrapid-pilots.vercel.app/">Wrapid Solutions</a>, hello@wrapidsolutions.co.uk</footer></body></html>

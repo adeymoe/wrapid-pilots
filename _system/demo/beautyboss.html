@@ -1,0 +1,15 @@
+TITLE: Skin quiz storefront, a concept for BeautyBoss
+NOTICE: <b>Concept demo</b> prepared by Wrapid Solutions for BeautyBoss. "Glow Theory" is a made-up BeautyBoss brand and the products and prices are samples.
+<header class="hero wrap"><h1>Help every BeautyBoss founder make their first sales.</h1><p class="lede">BeautyBoss AI now handles the setup. The next hard step is getting customers to buy from a brand they've never heard of. This adds a skin quiz to each founder's store that recommends their own products. Below is a sample for a made-up brand.</p></header>
+<section class="wrap"><div class="panel" style="border-top:6px solid var(--mauve)"><p class="small muted" style="margin:0">Glow Theory</p><div id="q"></div></div></section>
+<div class="wrap what"><h2>Why this suits BeautyBoss</h2><ol><li>Founders who make early sales keep going, which means less churn.</li><li>The quiz is built from each founder's own BeautyBoss products, so it can be set up automatically.</li><li>Quiz results recommend a full routine rather than one product, which raises order value.</li><li>It can be a paid add-on or part of an upgraded plan, with Wrapid doing the build.</li></ol><p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const Q=[["How does your skin feel by midday?",["Tight or dry","Shiny all over","Shiny in places","Comfortable"]],["What's your main goal?",["Glow","Fewer breakouts","Smoother texture","Hydration"]],["How many steps do you want?",["Keep it simple","I love a routine"]]];
+const R={"Glow":["Vitamin C Serum",32],"Fewer breakouts":["Clarifying Gel Cleanser",24],"Smoother texture":["Gentle AHA Toner",26],"Hydration":["Hyaluronic Serum",30]};
+let i=0,a=[];
+function ask(){if(i>=Q.length)return res();const [t,o]=Q[i];$("q").innerHTML=`<p class="muted small">Question ${i+1} of 3</p><h2>${t}</h2><div class="row" id="o"></div>`;o.forEach(x=>{const b=document.createElement("button");b.className="btn ghost";b.textContent=x;b.onclick=()=>{a.push(x);i++;ask()};$("o").appendChild(b)})}
+function res(){const base=a[0]=="Tight or dry"?["Rich Barrier Cream",34]:["Daily Gel Moisturiser",28];let items=[R[a[1]],base];if(a[2]=="I love a routine")items.push(["Mineral SPF 30",22]);const t=items.reduce((s,x)=>s+x[1],0);
+$("q").innerHTML=`<h2>Your Glow Theory routine</h2>${items.map(([n,p])=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0"><span>${n}</span><b>$${p}</b></div>`).join("")}<p>Routine total <b>$${t}</b>, or <b>$${Math.round(t*.85)}</b> as a bundle.</p><button class="btn" onclick="this.outerHTML='<span class=tag>Bundle added to the Shopify cart</span>'">Add my routine</button><button class="btn ghost" style="margin-left:8px" onclick="i=0;a=[];ask()">Start again</button>`}
+ask();
+</script>

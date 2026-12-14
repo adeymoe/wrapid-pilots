@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css">
+<title>Network dashboard, a concept for Uni K Wax</title><style>:root{--porcelain:#EDF0F2;--white:#fff;--ink:#18232F;--soft:#4A5866;--line:#CFD7DD;--mauve:#8E5E6E;--mauve-soft:#EBDDE1;--sage:#6F8C80;--sage-soft:#DDE7E2;
+--display:"Bodoni Moda",Didot,Georgia,serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--porcelain);color:var(--ink);font:16px/1.55 var(--body)}
+a{color:var(--mauve)}:focus-visible{outline:2px solid var(--mauve);outline-offset:3px}
+.notice{background:var(--ink);color:#DCE3E8;font-size:14px;padding:10px 20px;text-align:center}.notice b{color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header.hero{padding:44px 0 28px}h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,58px);line-height:1.05;margin:0 0 14px;max-width:18ch}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.15;margin:0 0 10px}
+h3{font-size:17px;margin:0 0 6px}.lede{color:var(--soft);font-size:18px;max-width:62ch;margin:0}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+section{padding:28px 0}.muted{color:var(--soft)}.small{font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--mauve)}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:11px 20px;font:600 15px var(--body)}
+.btn:hover{background:#26384A}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.big{font-family:var(--display);font-size:44px;line-height:1}.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--sage-soft);color:#2F4A40}
+.tag.no{background:var(--mauve-soft);color:#6A3D4C}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.what{border-top:1px solid var(--line);margin-top:34px;padding:28px 0 60px}.what ol{padding-left:20px}.what li{margin:6px 0}
+footer{font-size:14px;color:var(--soft);padding:24px 0 48px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+[hidden]{display:none!important}
+section.wrap+section.wrap{margin-top:20px}
+</style></head><body><div class="notice" role="note"><b>Concept demo</b> prepared by Wrapid Solutions for Uni K Wax Franchising. Center names and every figure are made up for the demo.</div><header class="hero wrap"><h1>Every center's week, on one screen.</h1><p class="lede">A view for the franchise team: visits, retail sales per visit, first-visit return rate and open shifts for each center, with the ones that need support flagged automatically.</p></header>
+<section class="wrap"><div class="panel"><div class="row" style="justify-content:space-between"><h2 style="margin:0">This week</h2><div class="row" id="sort"></div></div><div class="grid3" id="kpi" style="margin:16px 0"></div><div id="tbl" class="small"></div></div></section>
+<section class="wrap grid2"><div class="panel"><h2>Flagged this week</h2><div id="flags" class="small"></div></div><div class="panel"><h2>Ask the network</h2><p class="small muted">Plain-English questions answered from center data.</p><div class="row" id="asks"></div><p id="ans" class="small" style="margin-top:12px"></p></div></section>
+<div class="wrap what"><h2>What Uni K Wax would get</h2><ol><li>One weekly view of every center, pulled from the booking and sales system the centers already use.</li><li>Retail sales per visit tracked by center, since aftercare products are part of the Uni K Wax offer.</li><li>Centers that need help flagged early, before the month closes.</li><li>A short weekly summary emailed to operations and finance.</li></ol><p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const D=[["Center A, Texas",612,9.4,58,0],["Center B, Florida",488,6.1,51,2],["Center C, New York",701,11.2,63,0],["Center D, Arizona",355,4.8,44,3],["Center E, Illinois",530,8.7,60,1],["Center F, New Jersey",598,7.9,55,0]];
+let key=1;
+function draw(){const r=[...D].sort((a,b)=>b[key]-a[key]);const v=D.reduce((s,x)=>s+x[1],0),ret=(D.reduce((s,x)=>s+x[1]*x[2],0)/v).toFixed(2);
+$("kpi").innerHTML=[["Visits",v.toLocaleString()],["Retail per visit","$"+ret],["Open shifts",D.reduce((s,x)=>s+x[4],0)]].map(([l,n])=>`<div><p class="muted small" style="margin:0">${l}</p><p class="big" style="font-size:34px;margin:0">${n}</p></div>`).join("");
+$("tbl").innerHTML=`<div class="row" style="justify-content:space-between;font-weight:600;border-bottom:1px solid var(--line);padding:8px 0"><span style="flex:2">Center</span><span style="flex:1">Visits</span><span style="flex:1">Retail/visit</span><span style="flex:1">First visit return</span><span style="flex:1">Open shifts</span></div>`+r.map(x=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span style="flex:2">${x[0]}</span><span style="flex:1">${x[1]}</span><span style="flex:1">$${x[2].toFixed(2)}</span><span style="flex:1">${x[3]}%</span><span style="flex:1">${x[4]?`<span class="tag no">${x[4]}</span>`:"0"}</span></div>`).join("")}
+[["Visits",1],["Retail",2],["Return rate",3]].forEach(([l,k])=>{const b=document.createElement("button");b.textContent="Sort by "+l.toLowerCase();b.style.cssText="padding:6px 12px;font-size:13px";b.onclick=()=>{key=k;[...$("sort").children].forEach(x=>x.className="btn ghost");b.className="btn";draw()};b.className=k==1?"btn":"btn ghost";$("sort").appendChild(b)});
+$("flags").innerHTML=D.filter(x=>x[2]<6.5||x[3]<50||x[4]>1).map(x=>`<p><b>${x[0]}</b>: ${[x[2]<6.5?"retail per visit below network average":"",x[3]<50?"first visit return rate under 50%":"",x[4]>1?x[4]+" open shifts":""].filter(Boolean).join(", ")}.</p>`).join("");
+const A=[["Which center sells the most aftercare?","Center C, New York, at $11.20 per visit, about 40% above the network average."],["Where are we short of staff?","Center D, Arizona has 3 open shifts and Center B, Florida has 2."],["How did this week compare to last?","Visits are up 4% on last week across the network. Retail per visit is flat."]];
+A.forEach(([q,r])=>{const b=document.createElement("button");b.className="btn ghost";b.style.cssText="padding:7px 12px;font-size:13px";b.textContent=q;b.onclick=()=>$("ans").textContent=r;$("asks").appendChild(b)});draw();
+</script>
+<footer class="wrap">Concept by <a href="https://wrapid-pilots.vercel.app/">Wrapid Solutions</a>, hello@wrapidsolutions.co.uk</footer></body></html>
