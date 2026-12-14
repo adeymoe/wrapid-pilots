@@ -1,0 +1,20 @@
+TITLE: Tattoo removal estimator, a concept for The Spa by Sheena
+NOTICE: <b>Concept demo</b> prepared by Wrapid Solutions for The Spa by Sheena. Prices and session counts are sample figures and would be set by the spa.
+<header class="hero wrap"><h1>How many sessions will my tattoo take?</h1><p class="lede">Tattoo removal is the one treatment a price list can't answer. This asks about the tattoo, then gives a likely number of sessions and a cost range before a consultation.</p></header>
+<section class="wrap grid2"><div class="panel"><label for="sz" style="margin-top:0">Size <span class="muted small" id="szl"></span></label><input id="sz" type="range" min="1" max="60" value="9">
+<label>Colours</label><div class="row" id="col"></div>
+<label for="ag">How old is it?</label><select id="ag"><option value="0">Under 3 years</option><option value="1" selected>3 to 10 years</option><option value="2">Over 10 years</option></select>
+<label for="ty">Who did it?</label><select id="ty"><option value="0">Professional artist</option><option value="1">Amateur or home-made</option></select>
+<label for="gl">Goal</label><select id="gl"><option value="0">Remove completely</option><option value="1">Fade for a cover-up</option></select>
+<p style="margin-top:14px"><button class="btn ghost" onclick="this.outerHTML='<span class=tag>Photo added for your provider</span>'">Add a photo</button></p></div>
+<div class="panel" aria-live="polite"><p class="muted small" style="margin:0">Likely sessions</p><p class="big" id="ss"></p><p class="muted small">Per session</p><p class="big" id="ps" style="font-size:32px"></p><p class="small" id="tt"></p><p class="small muted">Sessions are 6 to 8 weeks apart. Your provider confirms the plan at a 30-minute consultation.</p><button class="btn" onclick="this.outerHTML='<span class=tag>Consultation requested with your estimate and photo attached</span>'">Book a consultation</button></div></section>
+<div class="wrap what"><h2>What The Spa by Sheena would get</h2><ol><li>Tattoo removal questions answered online, the same way your other prices already are.</li><li>Consultations that arrive with the size, colours and a photo, so they're quicker.</li><li>A clear "fade for a cover-up" option that brings in tattoo artists' clients.</li><li>Clients who understand from the start that removal takes several sessions.</li></ol><p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const C={"Black":0,"Red":1,"Green or blue":2,"Yellow or white":3};const sel=new Set(["Black"]);
+Object.keys(C).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.style.cssText="padding:7px 12px;font-size:14px";b.onclick=()=>{sel.has(k)?sel.size>1&&sel.delete(k):sel.add(k);draw()};$("col").appendChild(b)});
+function draw(){[...$("col").children].forEach(b=>b.className=sel.has(b.textContent)?"btn":"btn ghost");const sz=+$("sz").value;$("szl").textContent=sz+" square inches";
+let lo=5,hi=8;const hard=Math.max(...[...sel].map(k=>C[k]));lo+=hard;hi+=hard*2;lo-=+$("ag").value;hi-=+$("ag").value;lo-=+$("ty").value*2;hi-=+$("ty").value*2;if(+$("gl").value){lo=Math.ceil(lo/2);hi=Math.ceil(hi/2)}lo=Math.max(lo,2);hi=Math.max(hi,lo+1);
+const p=sz<=4?99:sz<=16?149:sz<=36?229:299;$("ss").textContent=`${lo} to ${hi}`;$("ps").textContent="$"+p;$("tt").innerHTML=`Total about <b>$${(p*lo).toLocaleString()} to $${(p*hi).toLocaleString()}</b>`}
+["sz","ag","ty","gl"].forEach(i=>$(i).oninput=draw);draw();
+</script>

@@ -1,0 +1,15 @@
+TITLE: Find your stylist, a concept for Red Stella Salon
+NOTICE: <b>Concept demo</b> prepared by Wrapid Solutions for Red Stella Salon. Stylist names and specialties are made up for the demo.
+<header class="hero wrap"><h1>Find the stylist who fits your hair.</h1><p class="lede">Four quick questions match a new guest to the right person on the team, then book straight into that stylist's Boulevard calendar.</p></header>
+<section class="wrap"><div class="panel"><div id="q"></div></div></section>
+<div class="wrap what"><h2>What Red Stella would get</h2><ol><li>New guests matched to the right stylist on their first visit, so they come back.</li><li>Newer stylists and your new esthetician filled faster, because matches can favour open calendars.</li><li>Bookings straight into Boulevard, no extra system for the team.</li><li>A monthly view of what new guests are asking for.</li></ol><p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const Q=[["What's your hair like?",["Straight","Wavy","Curly","Coily"]],["What are you looking for?",["A great cut","Blonde or balayage","Bold colour","Curly cut"]],["What matters most?",["The most experienced stylist","Best value","Soonest appointment"]],["When suits you?",["Weekday daytime","Weekday evening","Weekend"]]];
+const T=[{n:"Maya",r:"Senior stylist, 14 years",tags:["Blonde or balayage","The most experienced stylist","Wavy","Straight"],next:"Thursday 6:30pm"},{n:"Jordan",r:"Curl specialist",tags:["Curly","Coily","Curly cut","Wavy"],next:"Saturday 11:00am"},{n:"Sam",r:"Colourist, vivids",tags:["Bold colour","Blonde or balayage","Weekend"],next:"Friday 2:00pm"},{n:"Alex",r:"Stylist, 2 years",tags:["A great cut","Best value","Soonest appointment","Weekday daytime","Straight"],next:"Tomorrow 10:00am"}];
+let i=0,a=[];
+function ask(){if(i>=Q.length)return res();const [t,o]=Q[i];$("q").innerHTML=`<p class="muted small">Question ${i+1} of 4</p><h2>${t}</h2><div class="row" id="o"></div>`;o.forEach(x=>{const b=document.createElement("button");b.className="btn ghost";b.textContent=x;b.onclick=()=>{a.push(x);i++;ask()};$("o").appendChild(b)})}
+function res(){const s=T.map(t=>({...t,s:t.tags.filter(x=>a.includes(x)).length})).sort((x,y)=>y.s-x.s).slice(0,2);
+$("q").innerHTML=`<h2>Your best matches</h2><div class="grid2">${s.map((t,k)=>`<div class="panel"><h3>${t.n}${k==0?' <span class="tag">Best match</span>':''}</h3><p class="small muted">${t.r}</p><p class="small">Matches: ${t.tags.filter(x=>a.includes(x)).join(", ")||"your availability"}</p><p class="small">Next opening: <b>${t.next}</b></p><button class="btn" onclick="this.outerHTML='<span class=tag>Opens ${t.n}\\'s Boulevard calendar</span>'">Book with ${t.n}</button></div>`).join("")}</div><button class="btn ghost" style="margin-top:14px" onclick="i=0;a=[];ask()">Start again</button>`}
+ask();
+</script>

@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css">
+<title>Online check-in, a concept for Austin Skin</title><style>:root{--porcelain:#EDF0F2;--white:#fff;--ink:#18232F;--soft:#4A5866;--line:#CFD7DD;--mauve:#8E5E6E;--mauve-soft:#EBDDE1;--sage:#6F8C80;--sage-soft:#DDE7E2;
+--display:"Bodoni Moda",Didot,Georgia,serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--porcelain);color:var(--ink);font:16px/1.55 var(--body)}
+a{color:var(--mauve)}:focus-visible{outline:2px solid var(--mauve);outline-offset:3px}
+.notice{background:var(--ink);color:#DCE3E8;font-size:14px;padding:10px 20px;text-align:center}.notice b{color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header.hero{padding:44px 0 28px}h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,58px);line-height:1.05;margin:0 0 14px;max-width:18ch}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.15;margin:0 0 10px}
+h3{font-size:17px;margin:0 0 6px}.lede{color:var(--soft);font-size:18px;max-width:62ch;margin:0}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+section{padding:28px 0}.muted{color:var(--soft)}.small{font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--mauve)}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:11px 20px;font:600 15px var(--body)}
+.btn:hover{background:#26384A}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.big{font-family:var(--display);font-size:44px;line-height:1}.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--sage-soft);color:#2F4A40}
+.tag.no{background:var(--mauve-soft);color:#6A3D4C}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.what{border-top:1px solid var(--line);margin-top:34px;padding:28px 0 60px}.what ol{padding-left:20px}.what li{margin:6px 0}
+footer{font-size:14px;color:var(--soft);padding:24px 0 48px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+[hidden]{display:none!important}
+section.wrap+section.wrap{margin-top:20px}
+</style></head><body><div class="notice" role="note"><b>Concept demo</b> prepared by Wrapid Solutions for Austin Skin. Nothing entered here is stored or sent. A live version would run on HIPAA-compliant tools with a signed BAA.</div><header class="hero wrap"><h1>Check in from your phone before you arrive.</h1><p class="lede">This replaces the downloadable patient forms. Patients choose their location, fill everything in once, and it reaches the right front desk before they walk in.</p></header>
+<section class="wrap grid2"><div class="panel"><div class="row" id="st" style="margin-bottom:14px"></div><div id="f"></div></div>
+<div class="panel"><h2>Front desk view</h2><p class="small muted">What the team at each location sees.</p><label for="vl">Location</label><select id="vl"></select><div id="desk" class="small" style="margin-top:12px"></div></div></section>
+<div class="wrap what"><h2>What Austin Skin would get</h2><ol><li>No more printed or downloaded forms across Austin/Bee Cave, Smithville, San Marcos and Lockhart.</li><li>Shorter waits and fewer late starts, because paperwork is done before arrival.</li><li>Insurance details checked before the visit, not at the desk.</li><li>Built on HIPAA-compliant tools with a signed BAA.</li></ol><p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const L=["Austin/Bee Cave","Smithville","San Marcos","Lockhart"];L.forEach(l=>$("vl").add(new Option(l,l)));
+const D={"Austin/Bee Cave":[["J. Moreno","9:00am","Ready"],["T. Nguyen","9:20am","Insurance photo needed"],["R. Patel","9:40am","Ready"]],"Smithville":[["K. Brooks","10:00am","Ready"]],"San Marcos":[["A. Lopez","1:30pm","Started"],["M. Grant","2:00pm","Ready"]],"Lockhart":[["D. Fields","11:15am","Ready"]]};
+const S=["Location","Your details","Insurance","Medical history","Sign"];let s=0,loc=L[0],me=null;
+function step(){$("st").innerHTML=S.map((x,i)=>`<span class="tag ${i>s?"no":""}">${x}</span>`).join("");
+const F=[`<h2>Where is your appointment?</h2><div class="row">${L.map(l=>`<button class="btn ghost" data-l="${l}">${l}</button>`).join("")}</div>`,
+`<h2>Your details</h2><label for="a">Full name</label><input id="a" value="Sam Carter"><label for="b">Date of birth</label><input id="b" type="date"><label for="c">Reason for visit</label><select id="c"><option>Annual skin check</option><option>New or changing mole</option><option>Acne</option><option>Cosmetic consultation</option></select>`,
+`<h2>Insurance</h2><label for="d">Insurance provider</label><input id="d" value="Blue Cross Blue Shield"><label for="e">Member ID</label><input id="e"><p class="small muted">Add a photo of the front and back of your card.</p><button class="btn ghost" onclick="this.outerHTML='<span class=tag>Card photos added</span>'">Add card photos</button>`,
+`<h2>Medical history</h2>${["History of skin cancer","Family history of melanoma","Taking blood thinners","Allergies to medications"].map((x,i)=>`<label style="display:flex;gap:10px;align-items:center;font-weight:400"><input type="checkbox" style="width:auto" id="h${i}"> ${x}</label>`).join("")}`,
+`<h2>Review and sign</h2><p class="small">I confirm the information is correct and agree to the practice's consent and financial policies.</p><label for="g">Type your name to sign</label><input id="g" value="Sam Carter">`];
+$("f").innerHTML=F[s]+(s>0?`<div class="row" style="margin-top:14px"><button class="btn" id="nx">${s<4?"Continue":"Check in"}</button></div>`:"");
+if(s==0)$("f").querySelectorAll("button").forEach(b=>b.onclick=()=>{loc=b.dataset.l;s=1;step()});
+else $("nx").onclick=()=>{if(s<4){s++;step()}else{me=["S. Carter (you)","now","Ready"];$("vl").value=loc;desk();$("f").innerHTML=`<h2>You're checked in</h2><p>The ${loc} front desk has your forms. See you soon.</p>`}}}
+function desk(){const r=[...D[$("vl").value]];if(me&&$("vl").value==loc)r.unshift(me);$("desk").innerHTML=r.map(([n,t,s])=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0"><span><b>${n}</b><br><span class="muted">${t}</span></span><span class="tag ${s=="Ready"?"":"no"}">${s}</span></div>`).join("")}
+$("vl").onchange=desk;step();desk();
+</script>
+<footer class="wrap">Concept by <a href="https://wrapid-pilots.vercel.app/">Wrapid Solutions</a>, hello@wrapidsolutions.co.uk</footer></body></html>

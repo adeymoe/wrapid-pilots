@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css">
+<title>Smile plan, a concept for Creative Dentistry & Medspa</title><style>:root{--porcelain:#EDF0F2;--white:#fff;--ink:#18232F;--soft:#4A5866;--line:#CFD7DD;--mauve:#8E5E6E;--mauve-soft:#EBDDE1;--sage:#6F8C80;--sage-soft:#DDE7E2;
+--display:"Bodoni Moda",Didot,Georgia,serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--porcelain);color:var(--ink);font:16px/1.55 var(--body)}
+a{color:var(--mauve)}:focus-visible{outline:2px solid var(--mauve);outline-offset:3px}
+.notice{background:var(--ink);color:#DCE3E8;font-size:14px;padding:10px 20px;text-align:center}.notice b{color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header.hero{padding:44px 0 28px}h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,58px);line-height:1.05;margin:0 0 14px;max-width:18ch}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.15;margin:0 0 10px}
+h3{font-size:17px;margin:0 0 6px}.lede{color:var(--soft);font-size:18px;max-width:62ch;margin:0}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+section{padding:28px 0}.muted{color:var(--soft)}.small{font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--mauve)}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:11px 20px;font:600 15px var(--body)}
+.btn:hover{background:#26384A}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.big{font-family:var(--display);font-size:44px;line-height:1}.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--sage-soft);color:#2F4A40}
+.tag.no{background:var(--mauve-soft);color:#6A3D4C}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.what{border-top:1px solid var(--line);margin-top:34px;padding:28px 0 60px}.what ol{padding-left:20px}.what li{margin:6px 0}
+footer{font-size:14px;color:var(--soft);padding:24px 0 48px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+[hidden]{display:none!important}
+section.wrap+section.wrap{margin-top:20px}
+</style></head><body><div class="notice" role="note"><b>Concept demo</b> prepared by Wrapid Solutions for Creative Dentistry & Medspa. Treatments and price ranges are illustrative and would be set by the practice.</div><header class="hero wrap"><h1>What would it take to fix my smile?</h1><p class="lede">A patient answers a few questions and sees the likely treatment, a cost range and a monthly payment. Then they book a consultation at the right office.</p></header>
+<section class="wrap"><div class="panel" id="q"></div></section>
+<div class="wrap what"><h2>What Creative Dentistry would get</h2><ol><li>More implant, All-on-4 and Invisalign consultations from the website, the highest value cases.</li><li>Patients who arrive knowing the likely cost and monthly payment.</li><li>Bookings sent to the right office, Alpharetta or Covington.</li><li>A quick fix while we're there: the Atlanta office block on the current site shows the Alpharetta address.</li></ol><p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const Q=[["What would you most like to change?",["Missing teeth","Crooked or gapped teeth","Stained or chipped teeth","A gummy smile"]],["How many teeth are affected?",["One or two","Several","Most or all"]],["Which office is closest?",["Alpharetta","Covington"]]];
+const R={"Missing teeth":{"One or two":["Single dental implant",3500,5500],"Several":["Implant bridge",8000,15000],"Most or all":["All-on-4 implants",18000,28000]},"Crooked or gapped teeth":{"One or two":["Invisalign Lite",3000,4500],"Several":["Invisalign",4500,6500],"Most or all":["Invisalign Comprehensive",5500,7500]},"Stained or chipped teeth":{"One or two":["Bonding or veneers",800,2500],"Several":["Porcelain veneers",6000,12000],"Most or all":["Smile makeover",12000,25000]},"A gummy smile":{"One or two":["Gummy smile treatment",500,1500],"Several":["Gum contouring",1500,3500],"Most or all":["Gum contouring",1500,3500]}};
+let i=0,a=[];
+function ask(){if(i>=Q.length)return res();const [t,o]=Q[i];$("q").innerHTML=`<p class="muted small">Step ${i+1} of 3</p><h2>${t}</h2><div class="row" id="o"></div>`;o.forEach(x=>{const b=document.createElement("button");b.className="btn ghost";b.textContent=x;b.onclick=()=>{a.push(x);i++;ask()};$("o").appendChild(b)})}
+function res(){const [t,lo,hi]=R[a[0]][a[1]],mo=Math.round(((lo+hi)/2)*.0999/12/(1-Math.pow(1+.0999/12,-36)));
+$("q").innerHTML=`<div class="grid2"><div><p class="muted small">Your likely treatment</p><h2>${t}</h2><p class="big" style="font-size:34px">$${lo.toLocaleString()} to $${hi.toLocaleString()}</p><p>About <b>$${mo}</b> a month over 36 months</p><p class="small muted">Your dentist confirms the plan at your consultation. Many insurance plans cover part of the cost.</p></div><div><h3>Book your consultation at ${a[2]}</h3><label for="n">Name</label><input id="n"><label for="p">Phone</label><input id="p"><button class="btn" style="margin-top:12px" onclick="this.outerHTML='<span class=tag>Consultation requested at ${a[2]}. The office will call to confirm a time.</span>'">Request consultation</button><p><button class="btn ghost" style="margin-top:12px" onclick="i=0;a=[];ask()">Start again</button></p></div></div>`}
+ask();
+</script>
+<footer class="wrap">Concept by <a href="https://wrapid-pilots.vercel.app/">Wrapid Solutions</a>, hello@wrapidsolutions.co.uk</footer></body></html>

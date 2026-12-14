@@ -1,0 +1,15 @@
+TITLE: Client progress page, a concept for Laser Lounge Med Spa
+NOTICE: <b>Concept demo</b> prepared by Wrapid Solutions for Laser Lounge Med Spa. The client, treatments and dates are made up for the demo.
+<header class="hero wrap"><h1>Every client can see their plan.</h1><p class="lede">A private page for each client showing the sessions done, what's next and when, with one button to book. Shown here for a sample client.</p></header>
+<section class="wrap"><div class="row" id="pl" style="margin-bottom:14px"></div><div class="grid2"><div class="panel" id="main"></div><div class="panel"><h2>Next session</h2><p id="due" class="big" style="font-size:30px"></p><p class="small muted" id="why"></p><button class="btn" id="bk">Book my next session</button><p id="ok" class="tag" hidden style="margin-top:12px">Booked for the date shown. Your reminder is set.</p><h3 style="margin-top:22px">Before your visit</h3><ul class="small" id="prep"></ul></div></div></section>
+<div class="wrap what"><h2>What Laser Lounge would get</h2><ol><li>Clients who can see their progress and are more likely to finish their package.</li><li>The right gap between sessions for each treatment, with a reminder when it's time.</li><li>Prep and aftercare sent at the right moment, so fewer sessions get pushed.</li><li>A staff view of every client who is overdue, linked to PatientNow.</li></ol><p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const P={"Laser hair removal, underarms":{n:8,d:4,gap:"Every 4 to 6 weeks",due:"Tue 12 Jan",prep:["Shave the area the day before","No waxing or plucking","Avoid sun on the area"]},"Morpheus8, face":{n:3,d:2,gap:"Every 4 to 6 weeks",due:"Thu 7 Jan",prep:["No retinol for 5 days before","Arrive with clean skin"]},"Emsculpt NEO, abdomen":{n:4,d:3,gap:"Weekly",due:"Mon 21 Dec",prep:["Wear comfortable clothes","Drink plenty of water"]}};
+let cur=Object.keys(P)[0];
+Object.keys(P).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.style.cssText="padding:7px 14px;font-size:14px";b.onclick=()=>{cur=k;draw()};$("pl").appendChild(b)});
+function draw(){const p=P[cur];[...$("pl").children].forEach(b=>b.className=b.textContent==cur?"btn":"btn ghost");
+$("main").innerHTML=`<h2>Hi Jessica</h2><p class="muted">${cur}</p><p class="big" style="font-size:40px">${p.d} of ${p.n}</p><p class="small muted">sessions complete</p><div style="display:flex;gap:6px;margin:14px 0">${Array.from({length:p.n},(_,i)=>`<span style="flex:1;height:12px;border-radius:6px;background:${i<p.d?"var(--sage)":"var(--line)"}"></span>`).join("")}</div><p class="small">${p.gap} works best for this treatment. You're on track.</p>`;
+$("due").textContent=p.due;$("why").textContent=`Session ${p.d+1} of ${p.n}. ${p.gap}.`;$("prep").innerHTML=p.prep.map(x=>`<li>${x}</li>`).join("");$("ok").hidden=true}
+$("bk").onclick=()=>$("ok").hidden=false;draw();
+</script>

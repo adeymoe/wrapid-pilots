@@ -1,0 +1,23 @@
+TITLE: Online check-in, a concept for Austin Skin
+NOTICE: <b>Concept demo</b> prepared by Wrapid Solutions for Austin Skin. Nothing entered here is stored or sent. A live version would run on HIPAA-compliant tools with a signed BAA.
+<header class="hero wrap"><h1>Check in from your phone before you arrive.</h1><p class="lede">This replaces the downloadable patient forms. Patients choose their location, fill everything in once, and it reaches the right front desk before they walk in.</p></header>
+<section class="wrap grid2"><div class="panel"><div class="row" id="st" style="margin-bottom:14px"></div><div id="f"></div></div>
+<div class="panel"><h2>Front desk view</h2><p class="small muted">What the team at each location sees.</p><label for="vl">Location</label><select id="vl"></select><div id="desk" class="small" style="margin-top:12px"></div></div></section>
+<div class="wrap what"><h2>What Austin Skin would get</h2><ol><li>No more printed or downloaded forms across Austin/Bee Cave, Smithville, San Marcos and Lockhart.</li><li>Shorter waits and fewer late starts, because paperwork is done before arrival.</li><li>Insurance details checked before the visit, not at the desk.</li><li>Built on HIPAA-compliant tools with a signed BAA.</li></ol><p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const L=["Austin/Bee Cave","Smithville","San Marcos","Lockhart"];L.forEach(l=>$("vl").add(new Option(l,l)));
+const D={"Austin/Bee Cave":[["J. Moreno","9:00am","Ready"],["T. Nguyen","9:20am","Insurance photo needed"],["R. Patel","9:40am","Ready"]],"Smithville":[["K. Brooks","10:00am","Ready"]],"San Marcos":[["A. Lopez","1:30pm","Started"],["M. Grant","2:00pm","Ready"]],"Lockhart":[["D. Fields","11:15am","Ready"]]};
+const S=["Location","Your details","Insurance","Medical history","Sign"];let s=0,loc=L[0],me=null;
+function step(){$("st").innerHTML=S.map((x,i)=>`<span class="tag ${i>s?"no":""}">${x}</span>`).join("");
+const F=[`<h2>Where is your appointment?</h2><div class="row">${L.map(l=>`<button class="btn ghost" data-l="${l}">${l}</button>`).join("")}</div>`,
+`<h2>Your details</h2><label for="a">Full name</label><input id="a" value="Sam Carter"><label for="b">Date of birth</label><input id="b" type="date"><label for="c">Reason for visit</label><select id="c"><option>Annual skin check</option><option>New or changing mole</option><option>Acne</option><option>Cosmetic consultation</option></select>`,
+`<h2>Insurance</h2><label for="d">Insurance provider</label><input id="d" value="Blue Cross Blue Shield"><label for="e">Member ID</label><input id="e"><p class="small muted">Add a photo of the front and back of your card.</p><button class="btn ghost" onclick="this.outerHTML='<span class=tag>Card photos added</span>'">Add card photos</button>`,
+`<h2>Medical history</h2>${["History of skin cancer","Family history of melanoma","Taking blood thinners","Allergies to medications"].map((x,i)=>`<label style="display:flex;gap:10px;align-items:center;font-weight:400"><input type="checkbox" style="width:auto" id="h${i}"> ${x}</label>`).join("")}`,
+`<h2>Review and sign</h2><p class="small">I confirm the information is correct and agree to the practice's consent and financial policies.</p><label for="g">Type your name to sign</label><input id="g" value="Sam Carter">`];
+$("f").innerHTML=F[s]+(s>0?`<div class="row" style="margin-top:14px"><button class="btn" id="nx">${s<4?"Continue":"Check in"}</button></div>`:"");
+if(s==0)$("f").querySelectorAll("button").forEach(b=>b.onclick=()=>{loc=b.dataset.l;s=1;step()});
+else $("nx").onclick=()=>{if(s<4){s++;step()}else{me=["S. Carter (you)","now","Ready"];$("vl").value=loc;desk();$("f").innerHTML=`<h2>You're checked in</h2><p>The ${loc} front desk has your forms. See you soon.</p>`}}}
+function desk(){const r=[...D[$("vl").value]];if(me&&$("vl").value==loc)r.unshift(me);$("desk").innerHTML=r.map(([n,t,s])=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0"><span><b>${n}</b><br><span class="muted">${t}</span></span><span class="tag ${s=="Ready"?"":"no"}">${s}</span></div>`).join("")}
+$("vl").onchange=desk;step();desk();
+</script>

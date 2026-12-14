@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css">
+<title>Is miraDry right for me?, a concept for Vibrant Med Spa</title><style>:root{--porcelain:#EDF0F2;--white:#fff;--ink:#18232F;--soft:#4A5866;--line:#CFD7DD;--mauve:#8E5E6E;--mauve-soft:#EBDDE1;--sage:#6F8C80;--sage-soft:#DDE7E2;
+--display:"Bodoni Moda",Didot,Georgia,serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--porcelain);color:var(--ink);font:16px/1.55 var(--body)}
+a{color:var(--mauve)}:focus-visible{outline:2px solid var(--mauve);outline-offset:3px}
+.notice{background:var(--ink);color:#DCE3E8;font-size:14px;padding:10px 20px;text-align:center}.notice b{color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header.hero{padding:44px 0 28px}h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,58px);line-height:1.05;margin:0 0 14px;max-width:18ch}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.15;margin:0 0 10px}
+h3{font-size:17px;margin:0 0 6px}.lede{color:var(--soft);font-size:18px;max-width:62ch;margin:0}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+section{padding:28px 0}.muted{color:var(--soft)}.small{font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--mauve)}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:11px 20px;font:600 15px var(--body)}
+.btn:hover{background:#26384A}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.big{font-family:var(--display);font-size:44px;line-height:1}.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--sage-soft);color:#2F4A40}
+.tag.no{background:var(--mauve-soft);color:#6A3D4C}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.what{border-top:1px solid var(--line);margin-top:34px;padding:28px 0 60px}.what ol{padding-left:20px}.what li{margin:6px 0}
+footer{font-size:14px;color:var(--soft);padding:24px 0 48px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+[hidden]{display:none!important}
+section.wrap+section.wrap{margin-top:20px}
+</style></head><body><div class="notice" role="note"><b>Concept demo</b> prepared by Wrapid Solutions for Vibrant Med Spa. Prices are sample figures and would be replaced with Vibrant's own.</div><header class="hero wrap"><h1>Is miraDry right for me?</h1><p class="lede">A short guide for people researching miraDry at night. It answers the usual questions, gives a cost and payment estimate, and books a consultation in Round Rock.</p></header>
+<section class="wrap grid2"><div class="panel" id="q"></div><div class="panel"><h2>Common questions</h2><div id="faq"></div></div></section>
+<div class="wrap what"><h2>What Vibrant would get</h2><ol><li>A page that answers the questions people have before they call about miraDry.</li><li>Consultations from people who already know the cost and how it works.</li><li>A guide you can link from ads and social posts about miraDry.</li><li>The same format for other treatments people research first.</li></ol><p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const Q=[["What bothers you most?",["Underarm sweat","Underarm odour","Underarm hair","All of these"]],["How much does it affect you?",["I change shirts during the day","I avoid certain clothes","It's mild but annoying"]],["Have you tried clinical antiperspirants?",["Yes, they didn't work","Yes, they irritate my skin","Not yet"]]];
+let i=0,a=[];
+function ask(){if(i>=Q.length)return res();const [t,o]=Q[i];$("q").innerHTML=`<p class="muted small">Question ${i+1} of 3</p><h2>${t}</h2><div class="row" id="o"></div>`;o.forEach(x=>{const b=document.createElement("button");b.className="btn ghost";b.textContent=x;b.onclick=()=>{a.push(x);i++;ask()};$("o").appendChild(b)})}
+function res(){const good=a[2]!="Not yet"||a[1]!="It's mild but annoying";$("q").innerHTML=`<h2>${good?"You sound like a good candidate":"miraDry could help"}</h2><p class="small">${good?"miraDry is a non-surgical treatment that permanently reduces underarm sweat and odour, and hair too. Most people need one or two treatments.":"Some people start with a clinical antiperspirant. A consultation will tell you if miraDry is worth it for you."}</p><p class="muted small">Typical cost</p><p class="big" style="font-size:32px">$2,000 to $3,000</p><p class="small">Or about <b>$95 a month</b> with financing over 24 months.</p><button class="btn" onclick="this.outerHTML='<span class=tag>Consultation request sent to Vibrant Med Spa, Round Rock.</span>'">Book a consultation</button>`}
+const F=[["Does it hurt?","The area is numbed first. Most people feel heat and pressure, then some swelling for a few days."],["How long does it last?","The sweat and odour glands treated don't grow back, so results are long lasting."],["How long is the treatment?","About an hour, and most people go back to normal activities the next day."],["Is it safe to stop sweating there?","Underarms are only about 2% of your sweat glands, so your body still cools itself normally."]];
+$("faq").innerHTML=F.map(([q,r])=>`<details style="border-bottom:1px solid var(--line);padding:10px 0"><summary style="cursor:pointer;font-weight:600">${q}</summary><p class="small">${r}</p></details>`).join("");ask();
+</script>
+<footer class="wrap">Concept by <a href="https://wrapid-pilots.vercel.app/">Wrapid Solutions</a>, hello@wrapidsolutions.co.uk</footer></body></html>

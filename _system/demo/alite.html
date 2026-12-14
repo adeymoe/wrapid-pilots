@@ -1,0 +1,18 @@
+TITLE: Instant pricing, a concept for Alite Laser
+NOTICE: <b>Concept demo</b> prepared by Wrapid Solutions for Alite Laser. Prices are sample figures and would be replaced with Alite's own.
+<header class="hero wrap"><h1>See your price, then pick your clinic.</h1><p class="lede">Choose the areas you'd like treated. You see the price per session, a typical number of sessions, and the next free consultation at your nearest clinic.</p></header>
+<section class="wrap grid2"><div class="panel"><h2>Choose your areas</h2><div class="grid2" id="ar" style="gap:8px"></div></div>
+<div class="panel" aria-live="polite"><p class="muted small" style="margin:0">Price per session</p><p class="big" id="pp"></p><p class="small" id="ses"></p><p class="small muted">Pay per treatment. No contracts or upfront costs.</p>
+<label for="cl">Nearest clinic</label><select id="cl"><option>Central Austin</option><option>Mueller</option><option>South Austin</option><option>Cedar Park</option><option>Round Rock</option></select>
+<p class="small" id="nx"></p><button class="btn" id="bk">Book my free consultation</button><p id="ok" class="tag" hidden style="margin-top:12px"></p></div></section>
+<div class="wrap what"><h2>What Alite Laser would get</h2><ol><li>Pricing questions answered on the site, any time, instead of by call or text.</li><li>Consultations booked at the right clinic of your five, with the areas already noted.</li><li>Guests who arrive knowing the price, so consultations convert faster.</li><li>A weekly report of the most priced areas by clinic.</li></ol><p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const A={"Upper lip":35,"Chin":40,"Full face":95,"Underarms":59,"Bikini line":75,"Brazilian":119,"Half legs":149,"Full legs":249,"Half arms":99,"Back":179,"Chest":129,"Neck":69};
+const sel=new Set(["Underarms"]);
+Object.keys(A).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.style.cssText="padding:9px 10px;font-size:14px";b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);draw()};$("ar").appendChild(b)});
+const N={"Central Austin":"Tomorrow 11:30am","Mueller":"Wednesday 4:00pm","South Austin":"Tomorrow 2:15pm","Cedar Park":"Thursday 10:00am","Round Rock":"Wednesday 6:00pm"};
+function draw(){[...$("ar").children].forEach(b=>b.className=sel.has(b.textContent)?"btn":"btn ghost");let t=[...sel].reduce((s,k)=>s+A[k],0);if(sel.size>1)t=Math.round(t*.85);
+$("pp").textContent=sel.size?"$"+t:"Pick an area";$("ses").textContent=sel.size?`Most clients need 6 to 8 sessions${sel.size>1?", with 15% off for combining areas":""}.`:"";$("nx").innerHTML=`Next free consultation: <b>${N[$("cl").value]}</b>`;$("ok").hidden=true}
+$("cl").onchange=draw;$("bk").onclick=()=>{$("ok").hidden=false;$("ok").textContent=`Consultation booked at ${$("cl").value}, ${N[$("cl").value]}, for ${[...sel].join(", ").toLowerCase()||"a general consultation"}.`};draw();
+</script>

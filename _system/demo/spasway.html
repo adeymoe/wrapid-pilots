@@ -1,0 +1,20 @@
+TITLE: Spa day builder, a concept for Spa Sway
+NOTICE: <b>Concept demo</b> prepared by Wrapid Solutions for Spa Sway. Prices are sample figures and would be replaced with Spa Sway's own from Zenoti.
+<header class="hero wrap"><h1>Plan a spa day for everyone, in one go.</h1><p class="lede">Pick the occasion, add each guest's treatments, and see the total and the schedule. Then pay a deposit or send it as a gift card.</p></header>
+<section class="wrap grid2"><div class="panel"><label for="oc" style="margin-top:0">Occasion</label><select id="oc"><option>Couple's day</option><option>Bridal party</option><option>Birthday</option><option>Team day</option></select>
+<label for="loc">Location</label><select id="loc"><option>The Domain</option><option>Westlake</option></select>
+<div id="gs"></div><button class="btn ghost" id="add" style="margin-top:12px">Add a guest</button></div>
+<div class="panel" aria-live="polite"><h2>Your spa day</h2><div id="sum" class="small"></div><p class="big" id="tot"></p><p class="small muted" id="dep"></p><div class="row"><button class="btn" id="pay">Pay deposit and book</button><button class="btn ghost" id="gift">Send as a gift card</button></div><p id="ok" class="tag" hidden style="margin-top:12px"></p></div></section>
+<div class="wrap what"><h2>What Spa Sway would get</h2><ol><li>Group and couple bookings made online instead of over several phone calls.</li><li>A deposit taken up front, so big bookings don't no-show.</li><li>Whole spa days sold as gift cards, a bigger gift than a single treatment.</li><li>Everything synced to Zenoti, with rooms and therapists scheduled together.</li></ol><p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const M={"Signature Sway massage, 60 min":[150,60],"Deep tissue massage, 90 min":[195,90],"HydraFacial":[199,60],"Signature facial":[165,60],"Hot stone massage, 60 min":[170,60],"Brow wax":[30,15]};
+let G=[["Guest 1","Signature Sway massage, 60 min"],["Guest 2","HydraFacial"]];
+function draw(){$("gs").innerHTML=G.map((g,i)=>`<label for="g${i}">${g[0]}</label><select id="g${i}" data-i="${i}">${Object.keys(M).map(k=>`<option ${k==g[1]?"selected":""}>${k}</option>`).join("")}</select>`).join("");
+$("gs").querySelectorAll("select").forEach(s=>s.onchange=()=>{G[s.dataset.i][1]=s.value;draw()});
+let t=0,start=10*60;$("sum").innerHTML=G.map((g,i)=>{const [p,m]=M[g[1]];t+=p;const h=Math.floor(start/60),mm=start%60;return `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span>${g[0]}: ${g[1]}<br><span class="muted">${h>12?h-12:h}:${String(mm).padStart(2,"0")}${h>=12?"pm":"am"}, ${$("loc").value}</span></span><b>$${p}</b></div>`}).join("");
+$("tot").textContent="$"+t;$("dep").textContent=`Deposit today: $${Math.round(t*.25)}. ${$("oc").value}, ${G.length} guests, treatments side by side from 10am.`}
+$("add").onclick=()=>{if(G.length<8){G.push(["Guest "+(G.length+1),"Signature facial"]);draw()}};$("oc").onchange=draw;$("loc").onchange=draw;
+$("pay").onclick=()=>{$("ok").hidden=false;$("ok").textContent="Deposit taken. Booking created in Zenoti and confirmation sent to every guest."};
+$("gift").onclick=()=>{$("ok").hidden=false;$("ok").textContent="Gift card created for this spa day and emailed to the recipient."};draw();
+</script>

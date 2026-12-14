@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css">
+<title>Tattoo removal estimator, a concept for The Spa by Sheena</title><style>:root{--porcelain:#EDF0F2;--white:#fff;--ink:#18232F;--soft:#4A5866;--line:#CFD7DD;--mauve:#8E5E6E;--mauve-soft:#EBDDE1;--sage:#6F8C80;--sage-soft:#DDE7E2;
+--display:"Bodoni Moda",Didot,Georgia,serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--porcelain);color:var(--ink);font:16px/1.55 var(--body)}
+a{color:var(--mauve)}:focus-visible{outline:2px solid var(--mauve);outline-offset:3px}
+.notice{background:var(--ink);color:#DCE3E8;font-size:14px;padding:10px 20px;text-align:center}.notice b{color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header.hero{padding:44px 0 28px}h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,58px);line-height:1.05;margin:0 0 14px;max-width:18ch}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.15;margin:0 0 10px}
+h3{font-size:17px;margin:0 0 6px}.lede{color:var(--soft);font-size:18px;max-width:62ch;margin:0}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+section{padding:28px 0}.muted{color:var(--soft)}.small{font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--mauve)}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:11px 20px;font:600 15px var(--body)}
+.btn:hover{background:#26384A}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.big{font-family:var(--display);font-size:44px;line-height:1}.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--sage-soft);color:#2F4A40}
+.tag.no{background:var(--mauve-soft);color:#6A3D4C}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.what{border-top:1px solid var(--line);margin-top:34px;padding:28px 0 60px}.what ol{padding-left:20px}.what li{margin:6px 0}
+footer{font-size:14px;color:var(--soft);padding:24px 0 48px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+[hidden]{display:none!important}
+section.wrap+section.wrap{margin-top:20px}
+</style></head><body><div class="notice" role="note"><b>Concept demo</b> prepared by Wrapid Solutions for The Spa by Sheena. Prices and session counts are sample figures and would be set by the spa.</div><header class="hero wrap"><h1>How many sessions will my tattoo take?</h1><p class="lede">Tattoo removal is the one treatment a price list can't answer. This asks about the tattoo, then gives a likely number of sessions and a cost range before a consultation.</p></header>
+<section class="wrap grid2"><div class="panel"><label for="sz" style="margin-top:0">Size <span class="muted small" id="szl"></span></label><input id="sz" type="range" min="1" max="60" value="9">
+<label>Colours</label><div class="row" id="col"></div>
+<label for="ag">How old is it?</label><select id="ag"><option value="0">Under 3 years</option><option value="1" selected>3 to 10 years</option><option value="2">Over 10 years</option></select>
+<label for="ty">Who did it?</label><select id="ty"><option value="0">Professional artist</option><option value="1">Amateur or home-made</option></select>
+<label for="gl">Goal</label><select id="gl"><option value="0">Remove completely</option><option value="1">Fade for a cover-up</option></select>
+<p style="margin-top:14px"><button class="btn ghost" onclick="this.outerHTML='<span class=tag>Photo added for your provider</span>'">Add a photo</button></p></div>
+<div class="panel" aria-live="polite"><p class="muted small" style="margin:0">Likely sessions</p><p class="big" id="ss"></p><p class="muted small">Per session</p><p class="big" id="ps" style="font-size:32px"></p><p class="small" id="tt"></p><p class="small muted">Sessions are 6 to 8 weeks apart. Your provider confirms the plan at a 30-minute consultation.</p><button class="btn" onclick="this.outerHTML='<span class=tag>Consultation requested with your estimate and photo attached</span>'">Book a consultation</button></div></section>
+<div class="wrap what"><h2>What The Spa by Sheena would get</h2><ol><li>Tattoo removal questions answered online, the same way your other prices already are.</li><li>Consultations that arrive with the size, colours and a photo, so they're quicker.</li><li>A clear "fade for a cover-up" option that brings in tattoo artists' clients.</li><li>Clients who understand from the start that removal takes several sessions.</li></ol><p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const C={"Black":0,"Red":1,"Green or blue":2,"Yellow or white":3};const sel=new Set(["Black"]);
+Object.keys(C).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.style.cssText="padding:7px 12px;font-size:14px";b.onclick=()=>{sel.has(k)?sel.size>1&&sel.delete(k):sel.add(k);draw()};$("col").appendChild(b)});
+function draw(){[...$("col").children].forEach(b=>b.className=sel.has(b.textContent)?"btn":"btn ghost");const sz=+$("sz").value;$("szl").textContent=sz+" square inches";
+let lo=5,hi=8;const hard=Math.max(...[...sel].map(k=>C[k]));lo+=hard;hi+=hard*2;lo-=+$("ag").value;hi-=+$("ag").value;lo-=+$("ty").value*2;hi-=+$("ty").value*2;if(+$("gl").value){lo=Math.ceil(lo/2);hi=Math.ceil(hi/2)}lo=Math.max(lo,2);hi=Math.max(hi,lo+1);
+const p=sz<=4?99:sz<=16?149:sz<=36?229:299;$("ss").textContent=`${lo} to ${hi}`;$("ps").textContent="$"+p;$("tt").innerHTML=`Total about <b>$${(p*lo).toLocaleString()} to $${(p*hi).toLocaleString()}</b>`}
+["sz","ag","ty","gl"].forEach(i=>$(i).oninput=draw);draw();
+</script>
+<footer class="wrap">Concept by <a href="https://wrapid-pilots.vercel.app/">Wrapid Solutions</a>, hello@wrapidsolutions.co.uk</footer></body></html>

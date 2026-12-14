@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css">
+<title>Website concept for Georgetown Plastic Surgery</title><style>:root{--porcelain:#EDF0F2;--white:#fff;--ink:#18232F;--soft:#4A5866;--line:#CFD7DD;--mauve:#8E5E6E;--mauve-soft:#EBDDE1;--sage:#6F8C80;--sage-soft:#DDE7E2;
+--display:"Bodoni Moda",Didot,Georgia,serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--porcelain);color:var(--ink);font:16px/1.55 var(--body)}
+a{color:var(--mauve)}:focus-visible{outline:2px solid var(--mauve);outline-offset:3px}
+.notice{background:var(--ink);color:#DCE3E8;font-size:14px;padding:10px 20px;text-align:center}.notice b{color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header.hero{padding:44px 0 28px}h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,58px);line-height:1.05;margin:0 0 14px;max-width:18ch}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.15;margin:0 0 10px}
+h3{font-size:17px;margin:0 0 6px}.lede{color:var(--soft);font-size:18px;max-width:62ch;margin:0}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+section{padding:28px 0}.muted{color:var(--soft)}.small{font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--mauve)}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:11px 20px;font:600 15px var(--body)}
+.btn:hover{background:#26384A}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.big{font-family:var(--display);font-size:44px;line-height:1}.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--sage-soft);color:#2F4A40}
+.tag.no{background:var(--mauve-soft);color:#6A3D4C}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.what{border-top:1px solid var(--line);margin-top:34px;padding:28px 0 60px}.what ol{padding-left:20px}.what li{margin:6px 0}
+footer{font-size:14px;color:var(--soft);padding:24px 0 48px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+[hidden]{display:none!important}
+section.wrap+section.wrap{margin-top:20px}
+</style></head><body><div class="notice" role="note"><b>Website concept</b> prepared by Wrapid Solutions for Georgetown Plastic Surgery. Price ranges are illustrative and would be set by the practice.</div><div style="background:#fff;border-bottom:1px solid var(--line)"><div class="wrap row" style="justify-content:space-between;padding:14px 24px"><b style="font-family:var(--display);font-size:20px;font-weight:400">Georgetown Plastic Surgery</b><nav class="row small" aria-label="Concept menu"><a href="#procedures">Procedures</a><a href="#cost">Cost and financing</a><a href="#visit">Visit</a><a class="btn" href="#visit" style="padding:8px 16px">Consultation</a></nav></div></div>
+<header class="hero wrap"><h1>Board-certified plastic surgery in Georgetown for over 20 years.</h1><p class="lede">Dr. Craig Staebel performs facial, breast and body surgery, with a private operating room attached to the clinic.</p><p class="row"><a class="btn" href="#cost">Estimate my cost</a><a class="btn ghost" href="#visit">Request a consultation</a></p></header>
+<section class="wrap" id="procedures"><h2>Procedures</h2><div class="grid3"><div class="panel"><h3>Face</h3><p class="small muted">Facelift, brow lift, eyelid surgery, rhinoplasty, deep facial peels</p></div><div class="panel"><h3>Breast</h3><p class="small muted">Augmentation, breast lift, reduction, reconstruction</p></div><div class="panel"><h3>Body and skin</h3><p class="small muted">Tummy tuck, liposuction, tattoo removal</p></div></div></section>
+<section class="wrap" id="cost"><div class="panel grid2"><div><h2>Cost and financing estimator</h2><label for="pr">Procedure</label><select id="pr"></select><label for="dn">Down payment <span id="dnl" class="muted small"></span></label><input id="dn" type="range" min="0" max="5000" step="250" value="1000"><label for="tr">Term</label><select id="tr"><option value="24">24 months</option><option value="36" selected>36 months</option><option value="60">60 months</option></select></div>
+<div aria-live="polite"><p class="muted small">Typical range</p><p class="big" id="rg"></p><p class="muted small">Estimated monthly payment</p><p class="big" id="mo" style="font-size:32px"></p><p class="small muted">Includes surgeon, facility and anaesthesia. Your exact quote follows your consultation. Estimate uses 9.9% APR.</p></div></div></section>
+<section class="wrap grid2" id="visit"><div class="panel"><h2>Visit</h2><p>950 W University Ave, Building 2, Suite 207<br>Georgetown, TX 78626</p><p>(512) 686-1650</p></div><div class="panel"><h2>Request a consultation</h2><label for="n1">Name</label><input id="n1"><label for="n2">Phone or email</label><input id="n2"><button class="btn" style="margin-top:12px" onclick="this.outerHTML='<span class=tag>Request sent with your estimate attached. The office will call within one working day.</span>'">Send request</button></div></section>
+<div class="wrap what"><h2>What this concept fixes</h2><ol><li>The current site did not load when we tried it, and it was built in 2014. This one is fast on phones.</li><li>A cost and financing estimator, the question most patients have before they call.</li><li>Consultation requests that arrive with the procedure and budget already known.</li><li>Clear procedure pages that can rank for searches like "facelift Georgetown TX".</li></ol><p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const P={"Facelift":[11000,17000],"Brow lift":[5000,8000],"Eyelid surgery":[4000,7000],"Rhinoplasty":[7000,11000],"Breast augmentation":[6500,10000],"Breast lift":[7500,12000],"Tummy tuck":[8500,14000],"Liposuction, one area":[4000,7500]};
+Object.keys(P).forEach(k=>$("pr").add(new Option(k,k)));
+const f=n=>"$"+n.toLocaleString();
+function draw(){const [a,b]=P[$("pr").value],mid=(a+b)/2,d=+$("dn").value,n=+$("tr").value,r=.099/12,L=Math.max(mid-d,0);$("dnl").textContent=f(d);$("rg").textContent=`${f(a)} to ${f(b)}`;$("mo").textContent=f(Math.round(L*r/(1-Math.pow(1+r,-n))))+" a month"}
+["pr","dn","tr"].forEach(i=>$(i).oninput=draw);draw();
+</script>
+<footer class="wrap">Concept by <a href="https://wrapid-pilots.vercel.app/">Wrapid Solutions</a>, hello@wrapidsolutions.co.uk</footer></body></html>

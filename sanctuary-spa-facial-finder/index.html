@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css">
+<title>Facial finder, a concept for Sanctuary Spa</title><style>:root{--porcelain:#EDF0F2;--white:#fff;--ink:#18232F;--soft:#4A5866;--line:#CFD7DD;--mauve:#8E5E6E;--mauve-soft:#EBDDE1;--sage:#6F8C80;--sage-soft:#DDE7E2;
+--display:"Bodoni Moda",Didot,Georgia,serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--porcelain);color:var(--ink);font:16px/1.55 var(--body)}
+a{color:var(--mauve)}:focus-visible{outline:2px solid var(--mauve);outline-offset:3px}
+.notice{background:var(--ink);color:#DCE3E8;font-size:14px;padding:10px 20px;text-align:center}.notice b{color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header.hero{padding:44px 0 28px}h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,58px);line-height:1.05;margin:0 0 14px;max-width:18ch}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.15;margin:0 0 10px}
+h3{font-size:17px;margin:0 0 6px}.lede{color:var(--soft);font-size:18px;max-width:62ch;margin:0}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+section{padding:28px 0}.muted{color:var(--soft)}.small{font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--mauve)}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:11px 20px;font:600 15px var(--body)}
+.btn:hover{background:#26384A}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.big{font-family:var(--display);font-size:44px;line-height:1}.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--sage-soft);color:#2F4A40}
+.tag.no{background:var(--mauve-soft);color:#6A3D4C}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.what{border-top:1px solid var(--line);margin-top:34px;padding:28px 0 60px}.what ol{padding-left:20px}.what li{margin:6px 0}
+footer{font-size:14px;color:var(--soft);padding:24px 0 48px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+[hidden]{display:none!important}
+section.wrap+section.wrap{margin-top:20px}
+</style></head><body><div class="notice" role="note"><b>Concept demo</b> prepared by Wrapid Solutions for Sanctuary Spa. Facial and product names are examples and would be replaced with Sanctuary's own menu and shop.</div><header class="hero wrap"><h1>Find the facial your skin needs.</h1><p class="lede">Four questions lead to the facial an esthetician would recommend. Guests book it in Meevo and see the take-home products that go with it.</p></header>
+<section class="wrap"><div class="panel" id="q"></div></section>
+<div class="wrap what"><h2>What Sanctuary Spa would get</h2><ol><li>First-time guests who choose with confidence instead of reading every description.</li><li>Bookings straight into Meevo for the recommended facial.</li><li>More product sales, with the right products shown after booking.</li><li>A view of the skin concerns your guests have most, to plan specials.</li></ol><p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const Q=[["How does your skin feel by midday?",["Tight or dry","Shiny all over","Shiny in places","Comfortable"]],["What's your main goal?",["Calm redness","Clear breakouts","Soften fine lines","Brighten dull skin"]],["How sensitive is your skin?",["Very sensitive","A little","Not at all"]],["How long do you have?",["50 minutes","80 minutes"]]];
+const R={"Calm redness":["Calming facial","Soothes and strengthens sensitive skin.",["Calming cleanser","Barrier repair cream"]],"Clear breakouts":["Clarifying facial","Deep cleanse, extractions and a balancing mask.",["Clarifying wash","Spot treatment"]],"Soften fine lines":["Age-defying facial","Peptides, massage and a firming mask.",["Peptide serum","Rich night cream"]],"Brighten dull skin":["Brightening facial","Gentle exfoliation and vitamin C for glow.",["Vitamin C serum","Daily SPF 30"]]};
+let i=0,a=[];
+function ask(){if(i>=Q.length)return res();const [t,o]=Q[i];$("q").innerHTML=`<p class="muted small">Question ${i+1} of 4</p><h2>${t}</h2><div class="row" id="o"></div>`;o.forEach(x=>{const b=document.createElement("button");b.className="btn ghost";b.textContent=x;b.onclick=()=>{a.push(x);i++;ask()};$("o").appendChild(b)})}
+function res(){const [n,d,p]=R[a[1]];$("q").innerHTML=`<div class="grid2"><div><p class="muted small">Recommended for you</p><h2>${n}, ${a[3]}</h2><p>${d}${a[2]=="Very sensitive"?" Your esthetician will use the gentlest products.":""}</p><button class="btn" onclick="this.outerHTML='<span class=tag>Opens Meevo with ${n} selected</span>'">Book this facial</button></div><div><h3>Take it home</h3>${p.map(x=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0"><span>${x}</span><button class="btn ghost" style="padding:6px 12px;font-size:13px" onclick="this.outerHTML='<span class=tag>Added</span>'">Add to bag</button></div>`).join("")}<button class="btn ghost" style="margin-top:14px" onclick="i=0;a=[];ask()">Start again</button></div></div>`}
+ask();
+</script>
+<footer class="wrap">Concept by <a href="https://wrapid-pilots.vercel.app/">Wrapid Solutions</a>, hello@wrapidsolutions.co.uk</footer></body></html>

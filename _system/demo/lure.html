@@ -1,0 +1,24 @@
+TITLE: "What will my look cost?", a concept for Lure Salon
+NOTICE: <b>Concept demo</b> prepared by Wrapid Solutions for Lure Salon. Prices are sample figures to show how it works, and would be replaced with Lure's own.
+<header class="hero wrap"><h1>Know the price and the time before you book.</h1><p class="lede">Guests choose a service, their hair and the result they want. They see a price range and the right appointment length, then book it in Zenoti.</p></header>
+<section class="wrap grid2"><div class="panel"><h2>Build your look</h2>
+<label for="sv">Service</label><select id="sv"></select>
+<label>Hair length</label><div class="row" id="len"></div>
+<label>Hair thickness</label><div class="row" id="thk"></div>
+<label>Have you been to Lure before?</label><div class="row" id="new"></div></div>
+<div class="panel" aria-live="polite"><p class="muted small" style="margin:0">Estimated price</p><p class="big" id="pr"></p><p id="tm" class="small"></p><p id="nt" class="small muted"></p>
+<button class="btn" id="bk">Book this in Zenoti</button><p id="ok" class="tag" hidden style="margin-top:12px">Opens Zenoti with the right service and appointment length already chosen.</p></div></section>
+<div class="wrap what"><h2>What Lure would get</h2><ol><li>Price ranges on the site without fixing every price, so guests stop calling to ask.</li><li>Bookings made at the right length, so a full extension install never lands in a one hour slot.</li><li>New guests steered to a consultation first for extensions and vivids.</li><li>A weekly report of which looks people price most, to guide promotions.</li></ol><p><a class="btn" href="https://calendly.com/jubileenelson/30min" target="_blank" rel="noopener">Book a 15 minute walkthrough</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const S={"Balayage":[220,90,180],"Full colour":[140,60,120],"Haircut and style":[85,35,60],"Hair extensions":[600,400,240],"Vivids":[260,120,210],"Japanese Head Spa":[120,0,75],"Brazilian blowout":[300,80,150]};
+Object.keys(S).forEach(k=>$("sv").add(new Option(k,k)));
+let st={len:1,thk:1,nw:0};
+function chips(el,opts,key){opts.forEach((o,i)=>{const b=document.createElement("button");b.textContent=o;b.onclick=()=>{st[key]=i;draw()};b.dataset.i=i;$(el).appendChild(b)})}
+chips("len",["Short","Shoulder","Long","Very long"],"len");chips("thk",["Fine","Medium","Thick"],"thk");chips("new",["Yes","No, I'm new"],"nw");
+function draw(){[["len","len"],["thk","thk"],["new","nw"]].forEach(([e,k])=>[...$(e).children].forEach(b=>b.className=+b.dataset.i===st[k]?"btn":"btn ghost"));
+const [b,v,m]=S[$("sv").value];const f=1+st.len*.15+st.thk*.1;const lo=Math.round(b*f/5)*5,hi=Math.round((b+v)*f/5)*5;
+$("pr").textContent=v?`$${lo} to $${hi}`:`$${lo}`;$("tm").textContent=`About ${Math.round(m*f/15)*15} minutes in the chair`;
+$("nt").textContent=(st.nw&&/extensions|Vivids/.test($("sv").value))?"New guests start with a free consultation for this service, so we can match your colour and plan the install.":"";$("ok").hidden=true}
+$("sv").onchange=draw;$("bk").onclick=()=>$("ok").hidden=false;draw();
+</script>
