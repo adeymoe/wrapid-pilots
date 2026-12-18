@@ -1,0 +1,50 @@
+# Wrapid web and automation outreach playbook
+
+Goal: grow Wrapid Solutions' web, automation and AI side to £100k a year. Every first email carries a working concept redesign of the prospect's own website, in their own brand, with a "Show what's new" toggle. No Loom videos. The demo is the pitch.
+
+## The offer (keep it simple)
+- Concept redesign of their site plus one feature that fixes a gap we found (pricing, booking, quotes, enquiry handling, reviews, AI assistant).
+- Paid pilot: build and launch the redesign. Then a monthly care and automation retainer.
+- Rough maths to £100k: 10 builds at £3k to £5k, plus 15 retainers at £250 to £400 a month. That needs about 1 to 2 new clients a month, which at a 1 to 2 percent reply to client rate means roughly 100 to 200 good, personalised first emails a month. Quality of the hook matters more than volume.
+
+## Daily rhythm (weekdays)
+1. Inbox: replies, bounces, opt outs. A reply stops the sequence and goes to Adey with a suggested answer.
+2. Follow ups that are due (day 4, then day 9, then a short close at day 16). Same thread, "Re:" subject.
+3. Research 10 new UK businesses, build their demos, send to the ones that pass the quality gate.
+4. Log everything in Airtable and add one line to the learnings log below.
+
+## Who to target (rotate, two sectors a day, different cities)
+Cities: London, Manchester, Birmingham, Leeds, Bristol, Liverpool, Glasgow, Edinburgh, Newcastle, Sheffield, Nottingham, Leicester, Cardiff, Brighton, Reading, Cambridge, Oxford, Milton Keynes.
+Sectors and the feature that usually fits:
+- Aesthetics clinics, skin clinics: treatment finder, prices, book in browser.
+- Private dentists: smile planner with prices and monthly figure, one booking flow for all sites.
+- Hair salons and salon groups: price and time guide, one booking flow across salons.
+- Spas and beauty: package or day builder, gift vouchers.
+- Physio, chiro, osteopaths, private GPs: symptom to appointment finder, online intake.
+- Vets: new pet registration and booking.
+- Estate and letting agents: instant valuation request, viewing booking, AI enquiry replies.
+- Accountants and solicitors: quote calculator, document checklist, enquiry triage (automation angle).
+- Trades (Ltd plumbers, electricians, roofers, kitchen fitters): instant quote estimator, photo upload enquiry.
+- Gyms, studios, PTs (Ltd): class timetable and trial booking.
+- Wedding and event venues: date availability and package builder.
+- Garages: MOT and service booking with price.
+- Tutoring, driving schools, nurseries: course finder and enquiry form.
+
+## Who to skip
+- Sole traders and partnerships (UK PECR needs prior consent for them). Email limited companies and LLPs only. If unsure, check Companies House; if still unsure, hold it.
+- Businesses with a recent, strong site and no checkable gap.
+- Personal addresses not published by the business. Prefer published business addresses (info@, hello@, reception@, a named manager shown on the site).
+- Large chains with central marketing teams.
+
+## The hook (the most important line)
+- One or two sentences, about their site, checkable today: no prices, booking forced through an app or several pages, page title "Home", no main heading, years old news on the homepage, reviews elsewhere but not on the site, enquiries only by phone.
+- Never guess, never insult, never claim numbers about their business we cannot see.
+
+## Email rules
+- Template: greeting, hook, "I've put together a redesign of <site>, in your own brand, that addresses this and adds a few things aimed at <goal>. It's quicker to see than to explain:", link, "Click "Show what's new" at the top to see every change.", Calendly line, sign off, address, opt out line.
+- Subject: "A redesign of <domain>".
+- From "Adey Araoye, Wrapid Solutions <partnership@wrapidsolutions.co.uk>", reply to partnership@.
+- No dashes as punctuation. Prices in £. Never share our idea in words, show it in the demo.
+
+## Learnings log (one line per run, newest first)
+- 18 Dec 2026: UK batch 1 (LPA London, Whites Dental, Taktouk Clinic, James Bushell, Clinic M held for PECR check). Best hooks were the most concrete ones (SS19 show still on homepage, app download to book, no H1). Recently rebuilt sites (NW1 Dental Care) skipped. Booking platform only businesses (Fresha, Treatwell) are mostly sole traders, skip.
