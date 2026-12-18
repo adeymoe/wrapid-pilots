@@ -15,6 +15,7 @@ Goal: grow Wrapid Solutions' web, automation and AI side to £100k a year. Every
 
 ## Who to target (rotate, two sectors a day, different cities)
 Cities: London, Manchester, Birmingham, Leeds, Bristol, Liverpool, Glasgow, Edinburgh, Newcastle, Sheffield, Nottingham, Leicester, Cardiff, Brighton, Reading, Cambridge, Oxford, Milton Keynes.
+Weekday rotation (added 18 Dec 2026): Mon aesthetics + dentists, Tue hair + spas, Wed physio/private GPs + vets, Thu gyms + garages, Fri estate agents + accountants/solicitors, then next week swap in trades, wedding venues and tutoring for the weakest two by reply rate.
 Sectors and the feature that usually fits:
 - Aesthetics clinics, skin clinics: treatment finder, prices, book in browser.
 - Private dentists: smile planner with prices and monthly figure, one booking flow for all sites.
@@ -47,4 +48,5 @@ Sectors and the feature that usually fits:
 - No dashes as punctuation. Prices in £. Never share our idea in words, show it in the demo.
 
 ## Learnings log (one line per run, newest first)
+- 18 Dec 2026 (run 2): Estate agents (Leeds, Bristol) and accountants (Nottingham). Researched 14, built 5, sent 5 (Rosewick, Hopewell, RWB, JSB, Brand Accountancy), held 0, 7 marked Not a fit (modern sites with instant valuation or prices), 2 skipped behind Cloudflare checks (The Agency Leeds, Howard Homes). Replies 0 so far (batch 1 sent this morning, all 4 delivered). Estate agents on Street/Reapit templates rarely have a gap; small accountant sites on Squarespace or it'seeze builds did (typo email, broken tel links, offers without prices). Find candidates via html.duckduckgo.com in the browser and confirm Ltd on find-and-update.company-information.service.gov.uk (both work there). Change for tomorrow: start with accountants/solicitors style small firm sites and check tel: and mailto: hrefs plus footer text first, since those produced the most concrete hooks.
 - 18 Dec 2026: UK batch 1 (LPA London, Whites Dental, Taktouk Clinic, James Bushell, Clinic M held for PECR check). Best hooks were the most concrete ones (SS19 show still on homepage, app download to book, no H1). Recently rebuilt sites (NW1 Dental Care) skipped. Booking platform only businesses (Fresha, Treatwell) are mostly sole traders, skip.
