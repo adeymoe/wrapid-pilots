@@ -62,6 +62,55 @@ function draw(){{const c=C[+$("cn").value];$("tx").textContent=c[1];$("wy").text
     open(os.path.join(OUT, name + ".html"), "w").write(html)
 
 
+def valuation(name, areas, slots, let_only=False, book_label="Book my valuation"):
+    """Instant valuation request for estate and letting agents. areas: list of [label, sale_per_bed, rent_per_bed].
+    Gives a sample range from area, type and bedrooms, then books a valuation visit."""
+    ao = "".join(f'<option value="{i}">{a[0]}</option>' for i, a in enumerate(areas))
+    mode = ('<input type="hidden" id="md" value="1">' if let_only else
+            '<label for="md" style="margin-top:0">I want to</label><select id="md"><option value="0">Sell my home</option><option value="1">Let my property</option></select>')
+    html = f'''<section class="wrap"><div class="panel grid2"><div>
+{mode}
+<label for="ar"{' style="margin-top:0"' if let_only else ''}>Area</label><select id="ar">{ao}</select>
+<label for="ty">Property type</label><select id="ty"><option value="0.82">Flat or apartment</option><option value="1" selected>Terraced house</option><option value="1.12">Semi detached house</option><option value="1.38">Detached house</option></select>
+<label for="bd">Bedrooms <span class="muted small" id="bdl"></span></label><input id="bd" type="range" min="1" max="6" value="3"></div>
+<div aria-live="polite"><p class="muted small" style="margin:0" id="lb"></p><p class="big" id="pr"></p><p class="small" id="nt"></p><p class="small">Next valuation visit: <b id="nx"></b></p>
+<label for="em" style="margin-top:4px">Your email</label><input id="em" type="email" placeholder="you@example.com">
+<button class="btn" id="bk" style="margin-top:12px">{book_label}</button><p id="ok" class="tag" hidden style="margin-top:12px"></p></div></div></section>
+<script>
+const $=id=>document.getElementById(id);const A={json.dumps(areas)};const N={json.dumps(slots)};
+const r5=x=>Math.round(x/5000)*5000,r25=x=>Math.round(x/25)*25;
+function draw(){{const a=A[+$("ar").value],t=+$("ty").value,b=+$("bd").value,let_=+$("md").value===1;$("bdl").textContent=b;
+if(let_){{const m=r25(a[2]*(0.55+0.45*b)*t);$("lb").textContent="Sample monthly rent";$("pr").textContent="\u00a3"+r25(m*0.93).toLocaleString("en-GB")+" to \u00a3"+r25(m*1.07).toLocaleString("en-GB")+" pcm"}}
+else{{const v=r5(a[1]*(0.6+0.4*b)*t);$("lb").textContent="Sample asking price range";$("pr").textContent="\u00a3"+r5(v*0.94).toLocaleString("en-GB")+" to \u00a3"+r5(v*1.06).toLocaleString("en-GB")}}
+$("nt").textContent="A guide from sample local figures. Your exact figure comes from a free visit by the team.";$("nx").textContent=N[a[0]]||N["*"];$("ok").hidden=true}}
+["md","ar","ty","bd"].forEach(i=>{{const e=$(i);if(e)e.oninput=draw}});$("bk").onclick=()=>{{$("ok").hidden=false;$("ok").textContent="Valuation requested for "+A[+$("ar").value][0]+", "+($("nx").textContent)+". We'll confirm by email."}};draw();
+</script>'''
+    open(os.path.join(OUT, name + ".html"), "w").write(html)
+
+
+def quote(name, types, extras, consult="Free 30 minute consultation", offer=None):
+    """Instant fee quote for accountants. types: list of [label, [fee by turnover band]] (monthly £).
+    extras: list of [label, monthly £]. offer: optional (label, fraction off first year)."""
+    to = "".join(f'<option value="{i}">{t[0]}</option>' for i, t in enumerate(types))
+    xo = "".join(f'<label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0"><input type="checkbox" class="xq" value="{i}" style="width:auto"> {x[0]} (+\u00a3{x[1]} a month)</label>' for i, x in enumerate(extras))
+    off = json.dumps(list(offer) if offer else None)
+    html = f'''<section class="wrap"><div class="panel grid2"><div>
+<label for="bt" style="margin-top:0">Your business</label><select id="bt">{to}</select>
+<label for="tv">Annual turnover</label><select id="tv"><option value="0">Under \u00a385k</option><option value="1" selected>\u00a385k to \u00a3250k</option><option value="2">\u00a3250k to \u00a31m</option><option value="3">Over \u00a31m</option></select>
+<label>Add ons</label>{xo}</div>
+<div aria-live="polite"><p class="muted small" style="margin:0">Sample fixed monthly fee</p><p class="big" id="pr"></p><p class="small" id="yr"></p><p class="small" id="of"></p><p class="small">Includes year end accounts, tax return and unlimited email and phone support. Sample prices only.</p>
+<button class="btn" id="bk">Book my {consult.lower()}</button><p id="ok" class="tag" hidden style="margin-top:12px"></p></div></div></section>
+<script>
+const $=id=>document.getElementById(id);const T={json.dumps(types)};const X={json.dumps(extras)};const OFF={off};
+function draw(){{const t=T[+$("bt").value];const base=t[1][+$("tv").value];let m=base;document.querySelectorAll(".xq").forEach(c=>{{if(c.checked)m+=X[+c.value][1]}});
+$("pr").textContent="\u00a3"+m+" a month";$("yr").textContent="\u00a3"+(m*12).toLocaleString("en-GB")+" a year, plus VAT";
+$("of").textContent=OFF?OFF[0]+": \u00a3"+Math.round(m*12-base*12*OFF[1]).toLocaleString("en-GB")+" in your first year.":"";$("ok").hidden=true}}
+["bt","tv"].forEach(i=>$(i).oninput=draw);document.querySelectorAll(".xq").forEach(c=>c.onchange=draw);
+$("bk").onclick=()=>{{$("ok").hidden=false;$("ok").textContent="Thanks. Your quote for "+T[+$("bt").value][0].toLowerCase()+" is saved and the team will call to book your consultation."}};draw();
+</script>'''
+    open(os.path.join(OUT, name + ".html"), "w").write(html)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     planner("lpa", ["Islington, near Old Street and Barbican"],
@@ -97,4 +146,28 @@ if __name__ == "__main__":
            ["Full head highlights", [110, 130, 155], 150], ["Olaplex treatment", [35, 40, 45], 30],
            ["Root colour", [60, 65, 72], 90]],
           {"Edgbaston, Calthorpe Road": "Tomorrow 10:30", "Harvey Nichols, The Mailbox": "Saturday 13:00", "Solihull": "Tomorrow 15:45"})
+    # Batch 2, 18 Dec 2026: estate agents and accountants
+    valuation("rosewick",
+              [["Chapel Allerton, LS7", 168000, 680], ["Horsforth, LS18", 165000, 700], ["Harewood, LS17", 265000, 900],
+               ["Ilkley, LS29", 222000, 800], ["Collingham and Wetherby, LS22", 200000, 780], ["Adel and Cookridge, LS16", 145000, 650]],
+              {"*": "Tuesday, 10:00"}, book_label="Book my appraisal")
+    valuation("hopewell",
+              [["Clifton, BS8", 0, 1400], ["Redland, BS6", 0, 1350], ["Bishopston, BS7", 0, 1250],
+               ["Cotham, BS6", 0, 1350], ["Southville, BS3", 0, 1200], ["Bristol city centre, BS1", 0, 1450]],
+              {"*": "Monday, 11:30"}, let_only=True, book_label="Book my rental valuation")
+    quote("rwb",
+          [["Limited company", [120, 165, 240, 360]], ["Sole trader", [60, 85, 130, 190]], ["Partnership or LLP", [90, 130, 190, 280]],
+           ["Landlord with rental income", [45, 65, 95, 140]], ["Barrister or professional", [70, 95, 140, 200]]],
+          [["Bookkeeping in Xero", 95], ["Payroll, up to 10 staff", 40], ["VAT returns", 35], ["Management accounts", 75]],
+          consult="Free consultation")
+    quote("jsb",
+          [["Limited company", [95, 135, 195, 290]], ["Sole trader", [45, 65, 100, 150]], ["New start up", [70, 95, 150, 220]],
+           ["Partnership", [70, 100, 150, 220]]],
+          [["Bookkeeping", 80], ["Payroll", 30], ["VAT returns", 30], ["Personal tax return for directors", 20]],
+          consult="Free consultation", offer=("With 50% off your accounts fee in year one", 0.5))
+    quote("brand",
+          [["Limited company", [99, 139, 199, 299]], ["Sole trader", [45, 65, 99, 149]], ["Landlord", [35, 50, 75, 110]],
+           ["Partnership", [70, 99, 149, 219]]],
+          [["Bookkeeping", 85], ["Payroll", 30], ["VAT returns", 30], ["Management accounts", 70]],
+          consult="Free 30 minute consultation")
     print(sorted(os.listdir(OUT)))

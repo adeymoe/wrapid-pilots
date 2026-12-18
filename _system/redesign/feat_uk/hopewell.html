@@ -1,0 +1,17 @@
+<section class="wrap"><div class="panel grid2"><div>
+<input type="hidden" id="md" value="1">
+<label for="ar" style="margin-top:0">Area</label><select id="ar"><option value="0">Clifton, BS8</option><option value="1">Redland, BS6</option><option value="2">Bishopston, BS7</option><option value="3">Cotham, BS6</option><option value="4">Southville, BS3</option><option value="5">Bristol city centre, BS1</option></select>
+<label for="ty">Property type</label><select id="ty"><option value="0.82">Flat or apartment</option><option value="1" selected>Terraced house</option><option value="1.12">Semi detached house</option><option value="1.38">Detached house</option></select>
+<label for="bd">Bedrooms <span class="muted small" id="bdl"></span></label><input id="bd" type="range" min="1" max="6" value="3"></div>
+<div aria-live="polite"><p class="muted small" style="margin:0" id="lb"></p><p class="big" id="pr"></p><p class="small" id="nt"></p><p class="small">Next valuation visit: <b id="nx"></b></p>
+<label for="em" style="margin-top:4px">Your email</label><input id="em" type="email" placeholder="you@example.com">
+<button class="btn" id="bk" style="margin-top:12px">Book my rental valuation</button><p id="ok" class="tag" hidden style="margin-top:12px"></p></div></div></section>
+<script>
+const $=id=>document.getElementById(id);const A=[["Clifton, BS8", 0, 1400], ["Redland, BS6", 0, 1350], ["Bishopston, BS7", 0, 1250], ["Cotham, BS6", 0, 1350], ["Southville, BS3", 0, 1200], ["Bristol city centre, BS1", 0, 1450]];const N={"*": "Monday, 11:30"};
+const r5=x=>Math.round(x/5000)*5000,r25=x=>Math.round(x/25)*25;
+function draw(){const a=A[+$("ar").value],t=+$("ty").value,b=+$("bd").value,let_=+$("md").value===1;$("bdl").textContent=b;
+if(let_){const m=r25(a[2]*(0.55+0.45*b)*t);$("lb").textContent="Sample monthly rent";$("pr").textContent="£"+r25(m*0.93).toLocaleString("en-GB")+" to £"+r25(m*1.07).toLocaleString("en-GB")+" pcm"}
+else{const v=r5(a[1]*(0.6+0.4*b)*t);$("lb").textContent="Sample asking price range";$("pr").textContent="£"+r5(v*0.94).toLocaleString("en-GB")+" to £"+r5(v*1.06).toLocaleString("en-GB")}
+$("nt").textContent="A guide from sample local figures. Your exact figure comes from a free visit by the team.";$("nx").textContent=N[a[0]]||N["*"];$("ok").hidden=true}
+["md","ar","ty","bd"].forEach(i=>{const e=$(i);if(e)e.oninput=draw});$("bk").onclick=()=>{$("ok").hidden=false;$("ok").textContent="Valuation requested for "+A[+$("ar").value][0]+", "+($("nx").textContent)+". We'll confirm by email."};draw();
+</script>

@@ -1,0 +1,44 @@
+{
+ "slug": "rwb-instant-quote",
+ "name": "RWB Chartered Accountants",
+ "site": "rwbca.co.uk",
+ "brand": {
+  "primary": "#6CB1C0",
+  "bg": "#EAEAEE",
+  "ink": "#111111",
+  "soft": "#FFFFFF",
+  "alt": "#FFFFFF",
+  "head_font": "'Oswald',sans-serif",
+  "body_font": "'Lato',sans-serif",
+  "fontsource": [
+   "oswald",
+   "lato"
+  ],
+  "radius": "0px",
+  "btn_case": "uppercase",
+  "btn_track": "1px",
+  "btnink": "#111111",
+  "hw": "600",
+  "dark": false
+ },
+ "nav": [
+  "Accounts",
+  "Tax",
+  "Payroll",
+  "Bookkeeping",
+  "Industries",
+  "About us",
+  "Contact us"
+ ],
+ "header_cta": "Get in touch",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Chartered accountants in Nottingham</h1><p class=\"lede\">A director led, independent chartered accountancy firm with over 50 years of experience, and a Xero Platinum partner.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Get in touch</a><a class=\"btn o\" href=\"#feature\" data-new=\"instant fee quote\">Get an instant quote</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">RWB Chartered Accountants</p><p style=\"margin:0 0 6px\">Northgate House, North Gate, New Basford, Nottingham NG7 7BQ</p><p style='margin:0 0 6px'><b>0115 964 8888</b></p><p style='margin:0'>enquiries@rwbca.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Get in touch</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Services</h2><div class=\"grid\"><div class=\"card\"><h3>Accounts</h3><p style=\"margin:0\">Year end accounts, filed on time.</p></div><div class=\"card\"><h3>Tax</h3><p style=\"margin:0\">Corporation, personal and VAT.</p></div><div class=\"card\"><h3>Payroll and bookkeeping</h3><p style=\"margin:0\">Handled in Xero, so you always know where you stand.</p></div><div class=\"card\"><h3>Business coaching</h3><p style=\"margin:0\">Help to plan and grow.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"instant fee quote\"><div class=\"wrap\"><h2>Get an instant quote</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose your business type, turnover and the extras you need to see a sample fixed monthly fee, then book a free consultation.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"bt\" style=\"margin-top:0\">Your business</label><select id=\"bt\"><option value=\"0\">Limited company</option><option value=\"1\">Sole trader</option><option value=\"2\">Partnership or LLP</option><option value=\"3\">Landlord with rental income</option><option value=\"4\">Barrister or professional</option></select>\n<label for=\"tv\">Annual turnover</label><select id=\"tv\"><option value=\"0\">Under \u00a385k</option><option value=\"1\" selected>\u00a385k to \u00a3250k</option><option value=\"2\">\u00a3250k to \u00a31m</option><option value=\"3\">Over \u00a31m</option></select>\n<label>Add ons</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xq\" value=\"0\" style=\"width:auto\"> Bookkeeping in Xero (+\u00a395 a month)</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xq\" value=\"1\" style=\"width:auto\"> Payroll, up to 10 staff (+\u00a340 a month)</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xq\" value=\"2\" style=\"width:auto\"> VAT returns (+\u00a335 a month)</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xq\" value=\"3\" style=\"width:auto\"> Management accounts (+\u00a375 a month)</label></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Sample fixed monthly fee</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"yr\"></p><p class=\"small\" id=\"of\"></p><p class=\"small\">Includes year end accounts, tax return and unlimited email and phone support. Sample prices only.</p>\n<button class=\"btn\" id=\"bk\">Book my free consultation</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit RWB Chartered Accountants</h2><p>Northgate House, North Gate, New Basford, Nottingham NG7 7BQ</p><p><b>0115 964 8888</b></p><p><a class=\"btn\" href=\"#\">Get in touch</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const T=[[\"Limited company\", [120, 165, 240, 360]], [\"Sole trader\", [60, 85, 130, 190]], [\"Partnership or LLP\", [90, 130, 190, 280]], [\"Landlord with rental income\", [45, 65, 95, 140]], [\"Barrister or professional\", [70, 95, 140, 200]]];const X=[[\"Bookkeeping in Xero\", 95], [\"Payroll, up to 10 staff\", 40], [\"VAT returns\", 35], [\"Management accounts\", 75]];const OFF=null;\nfunction draw(){const t=T[+$(\"bt\").value];const base=t[1][+$(\"tv\").value];let m=base;document.querySelectorAll(\".xq\").forEach(c=>{if(c.checked)m+=X[+c.value][1]});\n$(\"pr\").textContent=\"\u00a3\"+m+\" a month\";$(\"yr\").textContent=\"\u00a3\"+(m*12).toLocaleString(\"en-GB\")+\" a year, plus VAT\";\n$(\"of\").textContent=OFF?OFF[0]+\": \u00a3\"+Math.round(m*12-base*12*OFF[1]).toLocaleString(\"en-GB\")+\" in your first year.\":\"\";$(\"ok\").hidden=true}\n[\"bt\",\"tv\"].forEach(i=>$(i).oninput=draw);document.querySelectorAll(\".xq\").forEach(c=>c.onchange=draw);\n$(\"bk\").onclick=()=>{$(\"ok\").hidden=false;$(\"ok\").textContent=\"Thanks. Your quote for \"+T[+$(\"bt\").value][0].toLowerCase()+\" is saved and the team will call to book your consultation.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>RWB Chartered Accountants</b><p>Accounts, Tax, Payroll, Bookkeeping, Industries, About us, Contact us</p>",
+ "changes": [
+  "The footer email spelled correctly as enquiries@rwbca.co.uk. The current footer shows 'enquires@'.",
+  "One clear main heading. The current homepage has four, two of them empty.",
+  "An instant fixed fee quote that turns visitors into consultation bookings.",
+  "Faster, mobile first layout."
+ ]
+}

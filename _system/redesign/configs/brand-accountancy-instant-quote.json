@@ -1,0 +1,42 @@
+{
+ "slug": "brand-accountancy-instant-quote",
+ "name": "Brand Accountancy",
+ "site": "brandaccountancy.com",
+ "brand": {
+  "primary": "#0D2854",
+  "bg": "#FFFFFF",
+  "ink": "#171A1A",
+  "soft": "#DBDCD8",
+  "alt": "#DBDCD8",
+  "head_font": "'Belleza',sans-serif",
+  "body_font": "'Belleza',sans-serif",
+  "fontsource": [
+   "belleza"
+  ],
+  "radius": "64px",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "600",
+  "dark": false
+ },
+ "nav": [
+  "Home",
+  "Services",
+  "Ltd Company Accounts",
+  "Payroll",
+  "About Us",
+  "Contact"
+ ],
+ "header_cta": "Get a Free Consultation",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Chartered accountants in Nottingham for small businesses</h1><p class=\"lede\">A modern, paperless approach to small business accounting, from Long Eaton to anywhere in the UK.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Get a Free Consultation</a><a class=\"btn o\" href=\"#feature\" data-new=\"instant fee quote\">See your fee before you call</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Brand Accountancy</p><p style=\"margin:0 0 6px\">Bramley House, 2a Bramley Road, Long Eaton, Nottingham NG10 3SX</p><p style='margin:0 0 6px'><b>0115 671 2489</b></p><p style='margin:0'>danielh@brandaccountancy.com</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Get a Free Consultation</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Services</h2><div class=\"grid\"><div class=\"card\"><h3>Ltd company accounts</h3><p style=\"margin:0\">Year end accounts and filings.</p></div><div class=\"card\"><h3>Bookkeeping</h3><p style=\"margin:0\">Kept up to date in modern software.</p></div><div class=\"card\"><h3>Tax returns</h3><p style=\"margin:0\">Business and personal.</p></div><div class=\"card\"><h3>Payroll and VAT</h3><p style=\"margin:0\">Run on time, every time.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"instant fee quote\"><div class=\"wrap\"><h2>See your fee before you call</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose your business type, turnover and extras to see a sample fixed monthly fee, then book your free 30 minute consultation.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"bt\" style=\"margin-top:0\">Your business</label><select id=\"bt\"><option value=\"0\">Limited company</option><option value=\"1\">Sole trader</option><option value=\"2\">Landlord</option><option value=\"3\">Partnership</option></select>\n<label for=\"tv\">Annual turnover</label><select id=\"tv\"><option value=\"0\">Under \u00a385k</option><option value=\"1\" selected>\u00a385k to \u00a3250k</option><option value=\"2\">\u00a3250k to \u00a31m</option><option value=\"3\">Over \u00a31m</option></select>\n<label>Add ons</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xq\" value=\"0\" style=\"width:auto\"> Bookkeeping (+\u00a385 a month)</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xq\" value=\"1\" style=\"width:auto\"> Payroll (+\u00a330 a month)</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xq\" value=\"2\" style=\"width:auto\"> VAT returns (+\u00a330 a month)</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xq\" value=\"3\" style=\"width:auto\"> Management accounts (+\u00a370 a month)</label></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Sample fixed monthly fee</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"yr\"></p><p class=\"small\" id=\"of\"></p><p class=\"small\">Includes year end accounts, tax return and unlimited email and phone support. Sample prices only.</p>\n<button class=\"btn\" id=\"bk\">Book my free 30 minute consultation</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Brand Accountancy</h2><p>Bramley House, 2a Bramley Road, Long Eaton, Nottingham NG10 3SX</p><p><b>0115 671 2489</b></p><p><a class=\"btn\" href=\"#\">Get a Free Consultation</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const T=[[\"Limited company\", [99, 139, 199, 299]], [\"Sole trader\", [45, 65, 99, 149]], [\"Landlord\", [35, 50, 75, 110]], [\"Partnership\", [70, 99, 149, 219]]];const X=[[\"Bookkeeping\", 85], [\"Payroll\", 30], [\"VAT returns\", 30], [\"Management accounts\", 70]];const OFF=null;\nfunction draw(){const t=T[+$(\"bt\").value];const base=t[1][+$(\"tv\").value];let m=base;document.querySelectorAll(\".xq\").forEach(c=>{if(c.checked)m+=X[+c.value][1]});\n$(\"pr\").textContent=\"\u00a3\"+m+\" a month\";$(\"yr\").textContent=\"\u00a3\"+(m*12).toLocaleString(\"en-GB\")+\" a year, plus VAT\";\n$(\"of\").textContent=OFF?OFF[0]+\": \u00a3\"+Math.round(m*12-base*12*OFF[1]).toLocaleString(\"en-GB\")+\" in your first year.\":\"\";$(\"ok\").hidden=true}\n[\"bt\",\"tv\"].forEach(i=>$(i).oninput=draw);document.querySelectorAll(\".xq\").forEach(c=>c.onchange=draw);\n$(\"bk\").onclick=()=>{$(\"ok\").hidden=false;$(\"ok\").textContent=\"Thanks. Your quote for \"+T[+$(\"bt\").value][0].toLowerCase()+\" is saved and the team will call to book your consultation.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Brand Accountancy</b><p>Home, Services, Ltd Company Accounts, Payroll, About Us, Contact</p>",
+ "changes": [
+  "Tap to call links that dial correctly. The current links use '+0115 671 2489', a format many phones can't dial.",
+  "Instant sample fees on the homepage.",
+  "One clear main heading for Google.",
+  "Consultation booking straight from the quote."
+ ]
+}

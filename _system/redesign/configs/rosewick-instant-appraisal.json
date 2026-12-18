@@ -1,0 +1,43 @@
+{
+ "slug": "rosewick-instant-appraisal",
+ "name": "Rosewick Residential",
+ "site": "rosewickresidential.co.uk",
+ "brand": {
+  "primary": "#453D3B",
+  "bg": "#FFFFFF",
+  "ink": "#1E1A19",
+  "soft": "#F6F4F1",
+  "alt": "#F6F4F1",
+  "head_font": "'Playfair Display',serif",
+  "body_font": "'DM Sans',sans-serif",
+  "fontsource": [
+   "playfair-display",
+   "dm-sans"
+  ],
+  "radius": "999px",
+  "btn_case": "uppercase",
+  "btn_track": "1px",
+  "btnink": "#fff",
+  "hw": "500",
+  "dark": false
+ },
+ "nav": [
+  "Properties for Sale",
+  "Properties to Let",
+  "Lettings & Management",
+  "Appraisal & Valuation",
+  "About us",
+  "Contact"
+ ],
+ "header_cta": "Book Appraisal",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Independent estate agents in Leeds and the Yorkshire villages</h1><p class=\"lede\">Homes of distinction across Leeds, Ilkley, Harewood and Wetherby, sold and let with judgement, discretion and care.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book Appraisal</a><a class=\"btn o\" href=\"#feature\" data-new=\"instant appraisal\">Try it now</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Rosewick Residential</p><p style=\"margin:0 0 6px\">1 Elizabeth Court, Collingham, Leeds LS22 5JL</p><p style='margin:0 0 6px'><b>01937 326032</b></p><p style='margin:0'>hello@rosewickresidential.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book Appraisal</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>A considered range of services</h2><div class=\"grid\"><div class=\"card\"><h3>Sales</h3><p style=\"margin:0\">Presentation, pricing and a sale managed from first viewing to completion.</p></div><div class=\"card\"><h3>Lettings</h3><p style=\"margin:0\">Tenant finding with careful referencing.</p></div><div class=\"card\"><h3>Property management</h3><p style=\"margin:0\">Your let looked after, start to finish.</p></div><div class=\"card\"><h3>Love it or List it</h3><p style=\"margin:0\">Honest advice on whether to stay or sell.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"instant appraisal\"><div class=\"wrap\"><h2>See a guide figure, then book your appraisal</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose your area, home type and bedrooms to see a sample guide price or rent, then book a free appraisal visit in one step.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"md\" style=\"margin-top:0\">I want to</label><select id=\"md\"><option value=\"0\">Sell my home</option><option value=\"1\">Let my property</option></select>\n<label for=\"ar\">Area</label><select id=\"ar\"><option value=\"0\">Chapel Allerton, LS7</option><option value=\"1\">Horsforth, LS18</option><option value=\"2\">Harewood, LS17</option><option value=\"3\">Ilkley, LS29</option><option value=\"4\">Collingham and Wetherby, LS22</option><option value=\"5\">Adel and Cookridge, LS16</option></select>\n<label for=\"ty\">Property type</label><select id=\"ty\"><option value=\"0.82\">Flat or apartment</option><option value=\"1\" selected>Terraced house</option><option value=\"1.12\">Semi detached house</option><option value=\"1.38\">Detached house</option></select>\n<label for=\"bd\">Bedrooms <span class=\"muted small\" id=\"bdl\"></span></label><input id=\"bd\" type=\"range\" min=\"1\" max=\"6\" value=\"3\"></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\" id=\"lb\"></p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"nt\"></p><p class=\"small\">Next valuation visit: <b id=\"nx\"></b></p>\n<label for=\"em\" style=\"margin-top:4px\">Your email</label><input id=\"em\" type=\"email\" placeholder=\"you@example.com\">\n<button class=\"btn\" id=\"bk\" style=\"margin-top:12px\">Book my appraisal</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Rosewick Residential</h2><p>1 Elizabeth Court, Collingham, Leeds LS22 5JL</p><p><b>01937 326032</b></p><p><a class=\"btn\" href=\"#\">Book Appraisal</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const A=[[\"Chapel Allerton, LS7\", 168000, 680], [\"Horsforth, LS18\", 165000, 700], [\"Harewood, LS17\", 265000, 900], [\"Ilkley, LS29\", 222000, 800], [\"Collingham and Wetherby, LS22\", 200000, 780], [\"Adel and Cookridge, LS16\", 145000, 650]];const N={\"*\": \"Tuesday, 10:00\"};\nconst r5=x=>Math.round(x/5000)*5000,r25=x=>Math.round(x/25)*25;\nfunction draw(){const a=A[+$(\"ar\").value],t=+$(\"ty\").value,b=+$(\"bd\").value,let_=+$(\"md\").value===1;$(\"bdl\").textContent=b;\nif(let_){const m=r25(a[2]*(0.55+0.45*b)*t);$(\"lb\").textContent=\"Sample monthly rent\";$(\"pr\").textContent=\"\u00a3\"+r25(m*0.93).toLocaleString(\"en-GB\")+\" to \u00a3\"+r25(m*1.07).toLocaleString(\"en-GB\")+\" pcm\"}\nelse{const v=r5(a[1]*(0.6+0.4*b)*t);$(\"lb\").textContent=\"Sample asking price range\";$(\"pr\").textContent=\"\u00a3\"+r5(v*0.94).toLocaleString(\"en-GB\")+\" to \u00a3\"+r5(v*1.06).toLocaleString(\"en-GB\")}\n$(\"nt\").textContent=\"A guide from sample local figures. Your exact figure comes from a free visit by the team.\";$(\"nx\").textContent=N[a[0]]||N[\"*\"];$(\"ok\").hidden=true}\n[\"md\",\"ar\",\"ty\",\"bd\"].forEach(i=>{const e=$(i);if(e)e.oninput=draw});$(\"bk\").onclick=()=>{$(\"ok\").hidden=false;$(\"ok\").textContent=\"Valuation requested for \"+A[+$(\"ar\").value][0]+\", \"+($(\"nx\").textContent)+\". We'll confirm by email.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Rosewick Residential</b><p>Properties for Sale, Properties to Let, Lettings &amp; Management, Appraisal &amp; Valuation, About us, Contact</p>",
+ "changes": [
+  "A clear main heading for Google. The current homepage has no main heading, and the first heading in its code is the template text 'I am a heading'.",
+  "An instant guide price or rent for sellers and landlords, leading straight to a booked appraisal.",
+  "Phone and email on the homepage, not only on the contact page.",
+  "Faster, mobile first layout with appraisal booking always one tap away."
+ ]
+}

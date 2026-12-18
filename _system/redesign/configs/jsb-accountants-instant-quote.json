@@ -1,0 +1,42 @@
+{
+ "slug": "jsb-accountants-instant-quote",
+ "name": "JSB Chartered Certified Accountants",
+ "site": "jsbaccountants.co.uk",
+ "brand": {
+  "primary": "#20428C",
+  "bg": "#F7FCFF",
+  "ink": "#0E1B33",
+  "soft": "#CEE2F0",
+  "alt": "#CEE2F0",
+  "head_font": "'Poppins',sans-serif",
+  "body_font": "'Poppins',sans-serif",
+  "fontsource": [
+   "poppins"
+  ],
+  "radius": "6px",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "600",
+  "dark": false
+ },
+ "nav": [
+  "About Us",
+  "Who We Help",
+  "Our Services",
+  "Testimonials",
+  "Blog",
+  "Contact Us"
+ ],
+ "header_cta": "Free Consultation",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Small business accountants in Nottingham</h1><p class=\"lede\">Helping you to Journey Somewhere Better. Accounts, tax and real advice for start ups and small businesses, using Xero, Sage and QuickBooks.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Free Consultation</a><a class=\"btn o\" href=\"#feature\" data-new=\"instant fee quote\">See your fee, and your 50% saving</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">JSB Chartered Certified Accountants</p><p style=\"margin:0 0 6px\">27 Trent South Industrial Park, Little Tennis Street, Nottingham NG2 4EQ</p><p style='margin:0 0 6px'><b>0115 786 4386</b></p><p style='margin:0'>enquiries@jsbaccountants.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Free Consultation</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Services</h2><div class=\"grid\"><div class=\"card\"><h3>Not just tax returns</h3><p style=\"margin:0\">Accounts, deadlines and filings handled.</p></div><div class=\"card\"><h3>A personal relationship</h3><p style=\"margin:0\">One accountant who knows your business.</p></div><div class=\"card\"><h3>Expert advice</h3><p style=\"margin:0\">Is your setup tax efficient?</p></div><div class=\"card\"><h3>Help to grow</h3><p style=\"margin:0\">Planning for the next step.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"instant fee quote\"><div class=\"wrap\"><h2>See your fee, and your 50% saving</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose your business type, turnover and extras to see a sample fixed monthly fee and what the new client offer saves you in year one.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"bt\" style=\"margin-top:0\">Your business</label><select id=\"bt\"><option value=\"0\">Limited company</option><option value=\"1\">Sole trader</option><option value=\"2\">New start up</option><option value=\"3\">Partnership</option></select>\n<label for=\"tv\">Annual turnover</label><select id=\"tv\"><option value=\"0\">Under \u00a385k</option><option value=\"1\" selected>\u00a385k to \u00a3250k</option><option value=\"2\">\u00a3250k to \u00a31m</option><option value=\"3\">Over \u00a31m</option></select>\n<label>Add ons</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xq\" value=\"0\" style=\"width:auto\"> Bookkeeping (+\u00a380 a month)</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xq\" value=\"1\" style=\"width:auto\"> Payroll (+\u00a330 a month)</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xq\" value=\"2\" style=\"width:auto\"> VAT returns (+\u00a330 a month)</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xq\" value=\"3\" style=\"width:auto\"> Personal tax return for directors (+\u00a320 a month)</label></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Sample fixed monthly fee</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"yr\"></p><p class=\"small\" id=\"of\"></p><p class=\"small\">Includes year end accounts, tax return and unlimited email and phone support. Sample prices only.</p>\n<button class=\"btn\" id=\"bk\">Book my free consultation</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit JSB Chartered Certified Accountants</h2><p>27 Trent South Industrial Park, Little Tennis Street, Nottingham NG2 4EQ</p><p><b>0115 786 4386</b></p><p><a class=\"btn\" href=\"#\">Free Consultation</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const T=[[\"Limited company\", [95, 135, 195, 290]], [\"Sole trader\", [45, 65, 100, 150]], [\"New start up\", [70, 95, 150, 220]], [\"Partnership\", [70, 100, 150, 220]]];const X=[[\"Bookkeeping\", 80], [\"Payroll\", 30], [\"VAT returns\", 30], [\"Personal tax return for directors\", 20]];const OFF=[\"With 50% off your accounts fee in year one\", 0.5];\nfunction draw(){const t=T[+$(\"bt\").value];const base=t[1][+$(\"tv\").value];let m=base;document.querySelectorAll(\".xq\").forEach(c=>{if(c.checked)m+=X[+c.value][1]});\n$(\"pr\").textContent=\"\u00a3\"+m+\" a month\";$(\"yr\").textContent=\"\u00a3\"+(m*12).toLocaleString(\"en-GB\")+\" a year, plus VAT\";\n$(\"of\").textContent=OFF?OFF[0]+\": \u00a3\"+Math.round(m*12-base*12*OFF[1]).toLocaleString(\"en-GB\")+\" in your first year.\":\"\";$(\"ok\").hidden=true}\n[\"bt\",\"tv\"].forEach(i=>$(i).oninput=draw);document.querySelectorAll(\".xq\").forEach(c=>c.onchange=draw);\n$(\"bk\").onclick=()=>{$(\"ok\").hidden=false;$(\"ok\").textContent=\"Thanks. Your quote for \"+T[+$(\"bt\").value][0].toLowerCase()+\" is saved and the team will call to book your consultation.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>JSB Chartered Certified Accountants</b><p>About Us, Who We Help, Our Services, Testimonials, Blog, Contact Us</p>",
+ "changes": [
+  "Instant sample fees, so visitors can see what the 50% new client offer is worth.",
+  "One main heading instead of six, so Google reads the page clearly.",
+  "Consultation booking straight from the quote.",
+  "Faster, mobile first layout."
+ ]
+}
