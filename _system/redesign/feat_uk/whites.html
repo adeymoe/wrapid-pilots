@@ -1,0 +1,13 @@
+<section class="wrap"><div class="panel grid2"><div>
+<label for="loc" style="margin-top:0">Clinic</label><select id="loc"><option>Waterloo, SE1</option><option>Marble Arch, W2</option></select>
+<label for="tx">Treatment</label><select id="tx"><option value="0">Invisalign</option><option value="1">Composite bonding</option><option value="2">Dental implant</option><option value="3">Teeth whitening</option></select>
+<label for="am">Amount <span class="muted small" id="aml"></span></label><input id="am" type="range" min="1" max="4" value="2"></div>
+<div aria-live="polite"><p class="muted small" style="margin:0">Estimated price</p><p class="big" id="pr"></p><p class="small" id="fn"></p><p class="small" id="nt"></p><p class="small">Next opening: <b id="nx"></b></p><button class="btn" id="bk">Book a free consultation</button><p id="ok" class="tag" hidden style="margin-top:12px"></p></div></div></section>
+<script>
+const $=id=>document.getElementById(id);
+const T=[["Invisalign", "aligner plan", [1, 1, 1, 1], 1495, "From price shown; your plan is confirmed at the free consultation."], ["Composite bonding", "teeth", [1, 2, 4, 6], 250, "Sample price per tooth."], ["Dental implant", "implants", [1, 2, 3, 4], 2800, "Per tooth, implant and crown included."], ["Teeth whitening", "course", [1, 1, 1, 1], 395, "Sample price for a home whitening course."]];
+const N={"Waterloo, SE1": "Tomorrow 9:15", "Marble Arch, W2": "Monday 14:40"};
+const NX="";
+function draw(){const t=T[+$("tx").value],q=t[2][+$("am").value-1],p=q*t[3];$("aml").textContent=q+" "+t[1];$("pr").textContent="£"+p.toLocaleString("en-GB");$("fn").textContent=p>=1000?"or about £"+Math.round(p/12).toLocaleString("en-GB")+" a month over 12 months":"";$("nt").textContent=t[4]+(NX?" "+NX:"");$("nx").textContent=N[$("loc").value];$("ok").hidden=true}
+["loc","tx","am"].forEach(i=>{const e=$(i);if(e)e.oninput=draw});$("bk").onclick=()=>{$("ok").hidden=false;$("ok").textContent="Booked: "+T[+$("tx").value][0]+", "+$("loc").value+", "+N[$("loc").value]+"."};draw();
+</script>

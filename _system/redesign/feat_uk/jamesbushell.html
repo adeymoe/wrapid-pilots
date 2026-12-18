@@ -1,0 +1,12 @@
+<section class="wrap"><div class="panel grid2"><div>
+<label for="loc" style="margin-top:0">Salon</label><select id="loc"><option>Edgbaston, Calthorpe Road</option><option>Harvey Nichols, The Mailbox</option><option>Solihull</option></select>
+<label for="sv">Service</label><select id="sv"><option value="0">Cut and blow dry</option><option value="1">Balayage</option><option value="2">Full head highlights</option><option value="3">Olaplex treatment</option><option value="4">Root colour</option></select>
+<label for="ln">Hair length</label><select id="ln"><option value="0">Short</option><option value="1" selected>Shoulder length</option><option value="2">Long or thick</option></select>
+<label for="lv">Stylist level</label><select id="lv"><option value="0">Stylist</option><option value="1">Senior stylist</option><option value="2">Director</option></select></div>
+<div aria-live="polite"><p class="muted small" style="margin:0">Price and time</p><p class="big" id="pr"></p><p class="small" id="tm"></p><p class="small">Next opening: <b id="nx"></b></p><button class="btn" id="bk">Book this</button><p id="ok" class="tag" hidden style="margin-top:12px"></p></div></div></section>
+<script>
+const $=id=>document.getElementById(id);
+const S=[["Cut and blow dry", [52, 58, 66], 60], ["Balayage", [150, 175, 205], 180], ["Full head highlights", [110, 130, 155], 150], ["Olaplex treatment", [35, 40, 45], 30], ["Root colour", [60, 65, 72], 90]];const N={"Edgbaston, Calthorpe Road": "Tomorrow 10:30", "Harvey Nichols, The Mailbox": "Saturday 13:00", "Solihull": "Tomorrow 15:45"};const L=[1,1.15,1.35];
+function draw(){const s=S[+$("sv").value],p=Math.round(s[1][+$("ln").value]*L[+$("lv").value]);$("pr").textContent="£"+p;$("tm").textContent="About "+s[2]+" minutes. Sample prices; a free consultation is offered for colour changes.";$("nx").textContent=N[$("loc").value];$("ok").hidden=true}
+["loc","sv","ln","lv"].forEach(i=>$(i).oninput=draw);$("bk").onclick=()=>{$("ok").hidden=false;$("ok").textContent="Booked: "+S[+$("sv").value][0]+" at "+$("loc").value+", "+N[$("loc").value]+"."};draw();
+</script>

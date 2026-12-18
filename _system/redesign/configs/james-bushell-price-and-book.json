@@ -1,0 +1,43 @@
+{
+ "slug": "james-bushell-price-and-book",
+ "name": "James Bushell",
+ "site": "jamesbushell.co.uk",
+ "brand": {
+  "primary": "#000000",
+  "bg": "#F0F3F2",
+  "ink": "#3C3950",
+  "soft": "#FFFFFF",
+  "alt": "#FFFFFF",
+  "head_font": "'Montserrat',sans-serif",
+  "body_font": "'Source Sans 3',sans-serif",
+  "fontsource": [
+   "montserrat",
+   "source-sans-3"
+  ],
+  "radius": "0px",
+  "btn_case": "uppercase",
+  "btn_track": "1px",
+  "btnink": "#fff",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "About Us",
+  "Salons",
+  "Services",
+  "Beauty",
+  "Blog",
+  "Contact"
+ ],
+ "header_cta": "Book now",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Aura, Olaplex and balayage specialists in Birmingham and Solihull</h1><p class=\"lede\">Luxury hairdressing in Edgbaston, Harvey Nichols at The Mailbox and Solihull.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book now</a><a class=\"btn o\" href=\"#feature\" data-new=\"price and booking guide\">Try it now</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">James Bushell</p><p style=\"margin:0 0 6px\">Edgbaston, Harvey Nichols at The Mailbox, and Solihull</p><p style='margin:0 0 6px'><b>0121 711 1100</b></p><p style='margin:0'>birmingham@jamesbushell.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book now</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Services</h2><div class=\"grid\"><div class=\"card\"><h3>Cutting and styling</h3><p style=\"margin:0\">Bespoke cuts and blow dries.</p></div><div class=\"card\"><h3>Colour and balayage</h3><p style=\"margin:0\">Lived in colour and highlights.</p></div><div class=\"card\"><h3>Olaplex and treatments</h3><p style=\"margin:0\">Stronger, healthier hair.</p></div><div class=\"card\"><h3>Bridal</h3><p style=\"margin:0\">Wedding hair, trial to the big day.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"price and booking guide\"><div class=\"wrap\"><h2>See your price, pick your salon, book</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose a service, your hair length and stylist level to see the price and time, then book at the salon that suits you.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"loc\" style=\"margin-top:0\">Salon</label><select id=\"loc\"><option>Edgbaston, Calthorpe Road</option><option>Harvey Nichols, The Mailbox</option><option>Solihull</option></select>\n<label for=\"sv\">Service</label><select id=\"sv\"><option value=\"0\">Cut and blow dry</option><option value=\"1\">Balayage</option><option value=\"2\">Full head highlights</option><option value=\"3\">Olaplex treatment</option><option value=\"4\">Root colour</option></select>\n<label for=\"ln\">Hair length</label><select id=\"ln\"><option value=\"0\">Short</option><option value=\"1\" selected>Shoulder length</option><option value=\"2\">Long or thick</option></select>\n<label for=\"lv\">Stylist level</label><select id=\"lv\"><option value=\"0\">Stylist</option><option value=\"1\">Senior stylist</option><option value=\"2\">Director</option></select></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Price and time</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"tm\"></p><p class=\"small\">Next opening: <b id=\"nx\"></b></p><button class=\"btn\" id=\"bk\">Book this</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit James Bushell</h2><p>Edgbaston, Harvey Nichols at The Mailbox, and Solihull</p><p><b>0121 711 1100</b></p><p><a class=\"btn\" href=\"#\">Book now</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst S=[[\"Cut and blow dry\", [52, 58, 66], 60], [\"Balayage\", [150, 175, 205], 180], [\"Full head highlights\", [110, 130, 155], 150], [\"Olaplex treatment\", [35, 40, 45], 30], [\"Root colour\", [60, 65, 72], 90]];const N={\"Edgbaston, Calthorpe Road\": \"Tomorrow 10:30\", \"Harvey Nichols, The Mailbox\": \"Saturday 13:00\", \"Solihull\": \"Tomorrow 15:45\"};const L=[1,1.15,1.35];\nfunction draw(){const s=S[+$(\"sv\").value],p=Math.round(s[1][+$(\"ln\").value]*L[+$(\"lv\").value]);$(\"pr\").textContent=\"\u00a3\"+p;$(\"tm\").textContent=\"About \"+s[2]+\" minutes. Sample prices; a free consultation is offered for colour changes.\";$(\"nx\").textContent=N[$(\"loc\").value];$(\"ok\").hidden=true}\n[\"loc\",\"sv\",\"ln\",\"lv\"].forEach(i=>$(i).oninput=draw);$(\"bk\").onclick=()=>{$(\"ok\").hidden=false;$(\"ok\").textContent=\"Booked: \"+S[+$(\"sv\").value][0]+\" at \"+$(\"loc\").value+\", \"+N[$(\"loc\").value]+\".\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>James Bushell</b><p>About Us, Salons, Services, Beauty, Blog, Contact</p>",
+ "changes": [
+  "Prices and appointment times shown before booking, for every salon.",
+  "One booking flow across Edgbaston, Harvey Nichols and Solihull.",
+  "Up to date news and work on the homepage, replacing the SS19 fashion show feature.",
+  "A faster, mobile first layout."
+ ]
+}

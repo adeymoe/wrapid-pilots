@@ -1,0 +1,9 @@
+<section class="wrap"><div class="panel grid2"><div>
+<label for="cn" style="margin-top:0">What would you like to improve?</label><select id="cn"><option value="0">Lines and wrinkles</option><option value="1">Under eye hollows</option><option value="2">Lips</option><option value="3">Dull or tired skin</option><option value="4">Neck bands</option></select>
+<label for="fs">Have you had treatment before?</label><select id="fs"><option value="0">No, this is my first time</option><option value="1">Yes, I'd like a top up</option></select></div>
+<div aria-live="polite"><p class="muted small" style="margin:0">Suggested treatment</p><p class="big" id="tx" style="font-size:26px"></p><p class="small" id="wy"></p><p class="small" id="fp"></p><p class="small">Next consultation: <b>Tomorrow afternoon, Bloomsbury</b></p><button class="btn" id="bk">Request a consultation</button><p id="ok" class="tag" hidden style="margin-top:12px"></p></div></div></section>
+<script>
+const $=id=>document.getElementById(id);const C=[["Lines and wrinkles", "Anti-wrinkle therapy", "Natural softening, with a review two weeks later.", 220], ["Under eye hollows", "Tear trough filler", "Dr Daroglou's most requested refinement treatment.", 450], ["Lips", "Lip refinement", "Subtle shape and hydration, never overdone.", 300], ["Dull or tired skin", "Skin boosting", "Hydration and glow over two to three sessions.", 250], ["Neck bands", "Nefertiti neck lift", "Smooths neck bands and refines the jawline.", 400]];
+function draw(){const c=C[+$("cn").value];$("tx").textContent=c[1];$("wy").textContent=c[2];$("fp").textContent=(+$("fs").value?"Top up appointment, ":"Consultation first, then ")+"treatment from £"+c[3]+" (sample price).";$("ok").hidden=true}
+["cn","fs"].forEach(i=>$(i).oninput=draw);$("bk").onclick=()=>{$("ok").hidden=false;$("ok").textContent="Request sent for "+C[+$("cn").value][1]+". The clinic will confirm your time by email."};draw();
+</script>

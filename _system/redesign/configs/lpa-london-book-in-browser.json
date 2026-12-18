@@ -1,0 +1,42 @@
+{
+ "slug": "lpa-london-book-in-browser",
+ "name": "London Professional Aesthetics",
+ "site": "lpa.london",
+ "brand": {
+  "primary": "#9A4D9E",
+  "bg": "#FFFFFF",
+  "ink": "#231F20",
+  "soft": "#F7F7F7",
+  "alt": "#F7F7F7",
+  "head_font": "'Open Sans',sans-serif",
+  "body_font": "'Open Sans',sans-serif",
+  "fontsource": [
+   "open-sans"
+  ],
+  "radius": "10px",
+  "btn_case": "uppercase",
+  "btn_track": "0.5px",
+  "btnink": "#fff",
+  "hw": "600",
+  "dark": false
+ },
+ "nav": [
+  "Treatments",
+  "Conditions",
+  "About",
+  "Prices",
+  "Shop",
+  "Contact"
+ ],
+ "header_cta": "Book now",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Botox, dermal fillers and skin boosters in Islington</h1><p class=\"lede\">CQC registered, Save Face accredited and award winning, near Barbican and Old Street since 2010.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book now</a><a class=\"btn o\" href=\"#feature\" data-new=\"book in browser\">Try it now</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">London Professional Aesthetics</p><p style=\"margin:0 0 6px\">Islington, London, near Barbican and Old Street</p><p style='margin:0 0 6px'><b>+44 20 4572 3335</b></p><p style='margin:0'>hello@lpa.london</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book now</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Services</h2><div class=\"grid\"><div class=\"card\"><h3>Botox</h3><p style=\"margin:0\">Natural, refreshed results from an experienced team.</p></div><div class=\"card\"><h3>Lip enhancement</h3><p style=\"margin:0\">Subtle shape and hydration.</p></div><div class=\"card\"><h3>Dermal fillers</h3><p style=\"margin:0\">Restore balance and lost volume.</p></div><div class=\"card\"><h3>Profhilo and skin boosters</h3><p style=\"margin:0\">Hydrated, firmer skin from within.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"book in browser\"><div class=\"wrap\"><h2>See your price and book, right here</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose a treatment and amount to see the price and the next opening, then book in the browser. No app download needed.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<input type=\"hidden\" id=\"loc\" value=\"Islington, near Old Street and Barbican\">\n<label for=\"tx\" style=\"margin-top:0\">Treatment</label><select id=\"tx\"><option value=\"0\">Botox, anti-wrinkle</option><option value=\"1\">Lip filler</option><option value=\"2\">Dermal filler</option><option value=\"3\">Profhilo</option></select>\n<label for=\"am\">Amount <span class=\"muted small\" id=\"aml\"></span></label><input id=\"am\" type=\"range\" min=\"1\" max=\"4\" value=\"2\"></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Estimated price</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"nt\"></p><p class=\"small\">Next opening: <b id=\"nx\"></b></p><button class=\"btn\" id=\"bk\">Book this</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit London Professional Aesthetics</h2><p>Islington, London, near Barbican and Old Street</p><p><b>+44 20 4572 3335</b></p><p><a class=\"btn\" href=\"#\">Book now</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst T=[[\"Botox, anti-wrinkle\", \"areas\", [1, 2, 3, 4], 120, \"Sample price per area.\"], [\"Lip filler\", \"ml\", [0.5, 1, 1.5, 2], 260, \"Sample price per ml.\"], [\"Dermal filler\", \"ml\", [1, 2, 3, 4], 300, \"Sample price per ml.\"], [\"Profhilo\", \"sessions\", [1, 2, 3, 4], 330, \"Sample price per session; two sessions are usual.\"]];\nconst N={\"Islington, near Old Street and Barbican\": \"Tomorrow 12:30\"};\nconst NX=\"Elizabeth confirms the plan at your free consultation.\";\nfunction draw(){const t=T[+$(\"tx\").value],q=t[2][+$(\"am\").value-1],p=q*t[3];$(\"aml\").textContent=q+\" \"+t[1];$(\"pr\").textContent=\"\u00a3\"+p.toLocaleString(\"en-GB\");$(\"nt\").textContent=t[4]+(NX?\" \"+NX:\"\");$(\"nx\").textContent=N[$(\"loc\").value];$(\"ok\").hidden=true}\n[\"loc\",\"tx\",\"am\"].forEach(i=>{const e=$(i);if(e)e.oninput=draw});$(\"bk\").onclick=()=>{$(\"ok\").hidden=false;$(\"ok\").textContent=\"Booked: \"+T[+$(\"tx\").value][0]+\", \"+$(\"loc\").value+\", \"+N[$(\"loc\").value]+\".\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>London Professional Aesthetics</b><p>Treatments, Conditions, About, Prices, Shop, Contact</p>",
+ "changes": [
+  "Booking in the browser, so new clients no longer have to download the app or go through Calendly first.",
+  "Prices shown next to each treatment before booking.",
+  "A shorter main heading that reads well and still covers your key searches.",
+  "Faster, mobile first layout with booking always one tap away."
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "slug": "taktouk-clinic-concern-finder",
+ "name": "Taktouk Clinic",
+ "site": "drwassimtaktouk.com",
+ "brand": {
+  "primary": "#000000",
+  "bg": "#FFFFFF",
+  "ink": "#1A1A1A",
+  "soft": "#FAFAFA",
+  "alt": "#FAFAFA",
+  "head_font": "'Jost',sans-serif",
+  "body_font": "'Jost',sans-serif",
+  "fontsource": [
+   "jost"
+  ],
+  "radius": "0px",
+  "btn_case": "uppercase",
+  "btn_track": "2px",
+  "btnink": "#fff",
+  "hw": "300",
+  "dark": false
+ },
+ "nav": [
+  "Home",
+  "The Team",
+  "Treatments",
+  "The Shop",
+  "Contact"
+ ],
+ "header_cta": "Book a consultation",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Aesthetic medicine and laser dermatology in Knightsbridge</h1><p class=\"lede\">Dr Wassim Taktouk&#x27;s clinic in Knightsbridge and at The Chancery Rosewood, Mayfair. Aesthetic Clinic of the Year 2023, 2024 and 2025.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book a consultation</a><a class=\"btn o\" href=\"#feature\" data-new=\"treatment finder\">Try it now</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Taktouk Clinic</p><p style=\"margin:0 0 6px\">56 Knightsbridge Court, 12 Sloane Street, London SW1X 9LJ</p><p style='margin:0 0 6px'><b>020 7235 7198</b></p><p style='margin:0'>info@drwassimtaktouk.com</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book a consultation</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Services</h2><div class=\"grid\"><div class=\"card\"><h3>Anti-wrinkle injections</h3><p style=\"margin:0\">Forehead, frown lines and crow&#x27;s feet.</p></div><div class=\"card\"><h3>Dermal fillers</h3><p style=\"margin:0\">Lips, tear troughs, jawline and chin.</p></div><div class=\"card\"><h3>Lasers</h3><p style=\"margin:0\">CO2 resurfacing and redness.</p></div><div class=\"card\"><h3>Skin</h3><p style=\"margin:0\">Boosters, exosomes and microneedling.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"treatment finder\"><div class=\"wrap\"><h2>Find the right treatment, then request a consultation</h2><p class=\"lede\" style=\"margin-bottom:18px\">Tell us what you&#x27;d like to improve and see the treatment Dr Taktouk is likely to suggest, with a guide price and the next consultation.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"cn\" style=\"margin-top:0\">What would you like to improve?</label><select id=\"cn\"><option value=\"0\">Forehead or frown lines</option><option value=\"1\">Tired eyes or hollows</option><option value=\"2\">Jawline or chin</option><option value=\"3\">Redness or rosacea</option><option value=\"4\">Skin texture or scarring</option></select>\n<label for=\"fs\">Have you had treatment before?</label><select id=\"fs\"><option value=\"0\">No, this is my first time</option><option value=\"1\">Yes, I'd like a top up</option></select></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Suggested treatment</p><p class=\"big\" id=\"tx\" style=\"font-size:26px\"></p><p class=\"small\" id=\"wy\"></p><p class=\"small\" id=\"fp\"></p><p class=\"small\">Next consultation: <b>Thursday, Knightsbridge</b></p><button class=\"btn\" id=\"bk\">Request a consultation</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Taktouk Clinic</h2><p>56 Knightsbridge Court, 12 Sloane Street, London SW1X 9LJ</p><p><b>020 7235 7198</b></p><p><a class=\"btn\" href=\"#\">Book a consultation</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const C=[[\"Forehead or frown lines\", \"Anti-wrinkle injections\", \"Softens movement lines while keeping natural expression.\", 350], [\"Tired eyes or hollows\", \"Tear trough treatment\", \"Restores volume under the eyes for a fresher look.\", 650], [\"Jawline or chin\", \"Jawline and chin balancing\", \"Defines the lower face with carefully placed filler.\", 750], [\"Redness or rosacea\", \"Laser for redness\", \"Calms visible vessels and redness over a short course.\", 400], [\"Skin texture or scarring\", \"CO2 resurfacing\", \"Resurfaces the skin for smoother texture and tone.\", 1200]];\nfunction draw(){const c=C[+$(\"cn\").value];$(\"tx\").textContent=c[1];$(\"wy\").textContent=c[2];$(\"fp\").textContent=(+$(\"fs\").value?\"Top up appointment, \":\"Consultation first, then \")+\"treatment from \u00a3\"+c[3]+\" (sample price).\";$(\"ok\").hidden=true}\n[\"cn\",\"fs\"].forEach(i=>$(i).oninput=draw);$(\"bk\").onclick=()=>{$(\"ok\").hidden=false;$(\"ok\").textContent=\"Request sent for \"+C[+$(\"cn\").value][1]+\". The clinic will confirm your time by email.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Taktouk Clinic</b><p>Home, The Team, Treatments, The Shop, Contact</p>",
+ "changes": [
+  "A clear main heading and written content, so Google can show the clinic for searches like 'Botox Knightsbridge'. The current homepage has no main heading.",
+  "A treatment finder that turns visitors into consultation requests.",
+  "Guide prices, so enquiries arrive better informed.",
+  "Your awards and press shown up front."
+ ]
+}

@@ -1,8 +1,8 @@
 import json,re,html,os
-exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'spec.py')).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),os.environ.get('SPEC','spec.py'))).read())
 def esc(x):return html.escape(x)
 for s in S:
-    b=s["brand"];feat=open(f'/tmp/feat_{s["feat"]}.html').read()
+    b=s["brand"];feat=open(s['featfile'] if s.get('featfile') else f'/tmp/feat_{s["feat"]}.html').read()
     m=re.search(r'<script>(.*)</script>',feat,re.S);js=m.group(1) if m else "";fh=re.sub(r'<script>.*</script>','',feat,flags=re.S)
     phone=s["visit"][1];
     hero=f'''<section class="hero"><div class="wrap"><div><h1>{esc(s["h1"])}</h1><p class="lede">{esc(s["sub"])}</p>
@@ -15,7 +15,7 @@ for s in S:
         body=hero+f'<div id="feature"></div>'+fh
     else:
         sv="".join(f'<div class="card"><h3>{esc(t)}</h3><p style="margin:0">{esc(d)}</p></div>' for t,d in s["services"])
-        body=hero+f'''<section class="alt"><div class="wrap"><h2>{"Services" if s["slug"] not in ("bask-health-patient-front-door","healee-clinic-front-door","openloop-patient-front-door","partner-healthie","partner-blanka","partner-supliful","beautyboss-skin-quiz-storefront") else "What you get"}</h2><div class="grid">{sv}</div></div></section>
+        body=hero+f'''<section class="alt"><div class="wrap"><h2>{s.get("svtitle","Services") if s["slug"] not in ("bask-health-patient-front-door","healee-clinic-front-door","openloop-patient-front-door","partner-healthie","partner-blanka","partner-supliful","beautyboss-skin-quiz-storefront") else "What you get"}</h2><div class="grid">{sv}</div></div></section>
 <section id="feature" data-new="{esc(s["flabel"])}"><div class="wrap"><h2>{esc(s["ftitle"])}</h2><p class="lede" style="margin-bottom:18px">{esc(s["fintro"])}</p></div>{fh}</section>'''
     if not s.get('full'): body+=f'''<section class="alt"><div class="wrap" style="text-align:center"><h2>Visit {esc(s["name"])}</h2><p>{esc(s["visit"][0])}{(" · "+esc(phone)) if False else ""}</p>{f"<p><b>{esc(phone)}</b></p>" if phone else ""}<p><a class="btn" href="#">{esc(s["cta"])}</a></p></div></section>'''
     css="section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}"
