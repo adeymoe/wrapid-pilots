@@ -111,6 +111,25 @@ $("bk").onclick=()=>{{$("ok").hidden=false;$("ok").textContent="Thanks. Your quo
     open(os.path.join(OUT, name + ".html"), "w").write(html)
 
 
+def menu(name, tx, slot, book_label="Book this", note_extra="", finance=False, loc_label=None):
+    """Treatment menu with the clinic's own tiered options. tx: list of [label, [[option, price], ...], note].
+    Added 21 Dec 2026 for aesthetics and dental sites whose prices are tiered rather than per unit."""
+    to = "".join(f'<option value="{i}">{t[0]}</option>' for i, t in enumerate(tx))
+    fin = '<p class="small" id="fn"></p>' if finance else ''
+    html = f'''<section class="wrap"><div class="panel grid2"><div>
+<label for="tx" style="margin-top:0">Treatment</label><select id="tx">{to}</select>
+<label for="op">Option</label><select id="op"></select>
+<label for="nw">Are you new to us?</label><select id="nw"><option value="1">Yes, first visit</option><option value="0">No, I've been before</option></select></div>
+<div aria-live="polite"><p class="muted small" style="margin:0">Price</p><p class="big" id="pr"></p>{fin}<p class="small" id="nt"></p><p class="small">Next opening: <b>{slot}</b></p><button class="btn" id="bk">{book_label}</button><p id="ok" class="tag" hidden style="margin-top:12px"></p></div></div></section>
+<script>
+const $=id=>document.getElementById(id);const T={json.dumps(tx)};const NX="{note_extra}";
+function fill(){{const t=T[+$("tx").value];$("op").innerHTML=t[1].map((o,i)=>"<option value=\\""+i+"\\">"+o[0]+"</option>").join("");draw()}}
+function draw(){{const t=T[+$("tx").value],o=t[1][+$("op").value||0],p=o[1];$("pr").textContent="\u00a3"+p.toLocaleString("en-GB");{'$("fn").textContent=p>=1000?"or about \u00a3"+Math.round(p/12).toLocaleString("en-GB")+" a month over 12 months":"";' if finance else ''}$("nt").textContent=t[2]+(+$("nw").value?" A short consultation comes first for new clients.":"")+(NX?" "+NX:"");$("ok").hidden=true}}
+$("tx").oninput=fill;$("op").oninput=draw;$("nw").oninput=draw;$("bk").onclick=()=>{{const t=T[+$("tx").value];$("ok").hidden=false;$("ok").textContent="Booked: "+t[0]+", "+t[1][+$("op").value][0]+", {slot}. A confirmation is on its way by email."}};fill();
+</script>'''
+    open(os.path.join(OUT, name + ".html"), "w").write(html)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     planner("lpa", ["Islington, near Old Street and Barbican"],
@@ -170,4 +189,33 @@ if __name__ == "__main__":
            ["Partnership", [70, 99, 149, 219]]],
           [["Bookkeeping", 85], ["Payroll", 30], ["VAT returns", 30], ["Management accounts", 70]],
           consult="Free 30 minute consultation")
+    # Batch 3, 21 Dec 2026: aesthetics (Sheffield, Manchester) and dentists (Liverpool)
+    concern("springwood",
+            [["Frown lines or forehead lines", "Anti-wrinkle, one to three areas", "Softens movement lines while keeping natural expression.", 160],
+             ["Jaw clenching or a wide lower face", "Masseter treatment", "Relaxes the jaw muscle for a slimmer, softer lower face.", 260],
+             ["Thin or uneven lips", "Lip filler", "Subtle shape and hydration with Juvederm.", 340],
+             ["Lost volume in cheeks or chin", "Dermal filler, 1ml", "Restores contour with carefully placed filler.", 290],
+             ["Neck bands", "Platysmal bands", "Smooths visible neck bands and refines the jawline.", 250]],
+            "Saturday morning, High Green")
+    menu("eterno",
+         [["Anti-wrinkle injections", [["One area", 195], ["Two areas", 225], ["Three areas", 275], ["Four areas, including Nefertiti", 425]], "Sample prices taken from your price list."],
+          ["Dermal filler", [["0.7ml", 200], ["1ml", 300], ["2ml", 550], ["3ml", 750]], "Lips, cheeks, chin or jaw."],
+          ["Profhilo", [["One area", 250], ["Two areas", 475], ["Three areas", 695]], "Skin booster for hydration and glow."],
+          ["Morpheus8", [["Morpheus8 Prime", 350], ["Lower face and neck", 500], ["Full face and neck", 650]], "Packages available."],
+          ["Hydrafacial", [["Platinum", 130], ["Platinum Plus", 150], ["HydraPlane", 160]], "Results in one visit."]],
+         "Tomorrow 11:00, The Old Dairy", book_label="Book this treatment")
+    concern("renu",
+            [["Lines and wrinkles", "Anti-wrinkle injections", "Smooths expression lines and helps prevent new ones.", 150],
+             ["Lips", "Lip enhancement", "Natural shape and hydration with hyaluronic acid filler.", 180],
+             ["Dull or uneven skin", "Chemical peel", "Reveals smoother, brighter skin.", 75],
+             ["Texture or scarring", "PRP with microneedling", "Stimulates collagen for firmer, smoother skin.", 220],
+             ["Dehydrated skin", "Skin boosters", "Deep hydration for a glass skin finish.", 160]],
+            "Thursday afternoon, Didsbury")
+    menu("woolton",
+         [["New patient exam", [["Exam with X rays", 60], ["Exam, X rays and hygiene visit", 110]], "Sample prices; the practice confirms your plan at the visit."],
+          ["Teeth whitening", [["Home whitening kit", 295], ["Kit plus hygiene visit", 345]], "Custom trays made at the practice."],
+          ["Composite bonding", [["One tooth", 200], ["Two teeth", 380], ["Four teeth", 720]], "Sample price per tooth."],
+          ["Dental implant", [["Single implant and crown", 2400], ["Two implants", 4600]], "Includes a consultation and scan."],
+          ["Emergency appointment", [["Same day emergency visit", 75]], "Free for Practice Plan members."]],
+         "Tomorrow 9:30, Allerton Road", book_label="Book online", finance=True)
     print(sorted(os.listdir(OUT)))

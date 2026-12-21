@@ -1,0 +1,43 @@
+{
+ "slug": "eterno-aesthetics-price-and-book",
+ "name": "Eterno Aesthetics",
+ "site": "eternoaesthetics.co.uk",
+ "brand": {
+  "primary": "#C9A7A7",
+  "bg": "#FFFFFF",
+  "ink": "#333333",
+  "soft": "#F8F0F0",
+  "alt": "#F8F0F0",
+  "head_font": "'Cormorant Garamond',serif",
+  "body_font": "'Cormorant Garamond',serif",
+  "fontsource": [
+   "cormorant-garamond"
+  ],
+  "radius": "0px",
+  "btn_case": "uppercase",
+  "btn_track": "1px",
+  "btnink": "#1E1A1A",
+  "hw": "600",
+  "dark": false
+ },
+ "nav": [
+  "Treatments",
+  "Prices",
+  "Advice",
+  "About",
+  "Contact",
+  "Packages",
+  "Memberships"
+ ],
+ "header_cta": "Book a treatment",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Skin care clinic in Sheffield</h1><p class=\"lede\">Nurse led injectables, Morpheus8, Hydrafacial and laser at The Old Dairy, trusted by Sheffield clients for over seven years.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book a treatment</a><a class=\"btn o\" href=\"#feature\" data-new=\"price and book\">See the price, then book</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Eterno Aesthetics</p><p style=\"margin:0 0 6px\">The Old Dairy, Broadfield Road, Sheffield S8 0XQ</p><p style='margin:0 0 6px'><b>0114 221 8838</b></p><p style='margin:0'>info@eternoaesthetics.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book a treatment</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Popular treatments</h2><div class=\"grid\"><div class=\"card\"><h3>Injectables</h3><p style=\"margin:0\">Anti-wrinkle, dermal filler and HArmonyCa.</p></div><div class=\"card\"><h3>Skin boosters</h3><p style=\"margin:0\">Profhilo, Skinvive and polynucleotides.</p></div><div class=\"card\"><h3>Skin and laser</h3><p style=\"margin:0\">Morpheus8, Lumecca and Diolaze hair removal.</p></div><div class=\"card\"><h3>Facials</h3><p style=\"margin:0\">Hydrafacial and Dermalux LED.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"price and book\"><div class=\"wrap\"><h2>See the price, then book</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose a treatment and option to see the price straight from your price list, then book a time without leaving the site.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"tx\" style=\"margin-top:0\">Treatment</label><select id=\"tx\"><option value=\"0\">Anti-wrinkle injections</option><option value=\"1\">Dermal filler</option><option value=\"2\">Profhilo</option><option value=\"3\">Morpheus8</option><option value=\"4\">Hydrafacial</option></select>\n<label for=\"op\">Option</label><select id=\"op\"></select>\n<label for=\"nw\">Are you new to us?</label><select id=\"nw\"><option value=\"1\">Yes, first visit</option><option value=\"0\">No, I've been before</option></select></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Price</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"nt\"></p><p class=\"small\">Next opening: <b>Tomorrow 11:00, The Old Dairy</b></p><button class=\"btn\" id=\"bk\">Book this treatment</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Eterno Aesthetics</h2><p>The Old Dairy, Broadfield Road, Sheffield S8 0XQ</p><p><b>0114 221 8838</b></p><p><a class=\"btn\" href=\"#\">Book a treatment</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const T=[[\"Anti-wrinkle injections\", [[\"One area\", 195], [\"Two areas\", 225], [\"Three areas\", 275], [\"Four areas, including Nefertiti\", 425]], \"Sample prices taken from your price list.\"], [\"Dermal filler\", [[\"0.7ml\", 200], [\"1ml\", 300], [\"2ml\", 550], [\"3ml\", 750]], \"Lips, cheeks, chin or jaw.\"], [\"Profhilo\", [[\"One area\", 250], [\"Two areas\", 475], [\"Three areas\", 695]], \"Skin booster for hydration and glow.\"], [\"Morpheus8\", [[\"Morpheus8 Prime\", 350], [\"Lower face and neck\", 500], [\"Full face and neck\", 650]], \"Packages available.\"], [\"Hydrafacial\", [[\"Platinum\", 130], [\"Platinum Plus\", 150], [\"HydraPlane\", 160]], \"Results in one visit.\"]];const NX=\"\";\nfunction fill(){const t=T[+$(\"tx\").value];$(\"op\").innerHTML=t[1].map((o,i)=>\"<option value=\\\"\"+i+\"\\\">\"+o[0]+\"</option>\").join(\"\");draw()}\nfunction draw(){const t=T[+$(\"tx\").value],o=t[1][+$(\"op\").value||0],p=o[1];$(\"pr\").textContent=\"\u00a3\"+p.toLocaleString(\"en-GB\");$(\"nt\").textContent=t[2]+(+$(\"nw\").value?\" A short consultation comes first for new clients.\":\"\")+(NX?\" \"+NX:\"\");$(\"ok\").hidden=true}\n$(\"tx\").oninput=fill;$(\"op\").oninput=draw;$(\"nw\").oninput=draw;$(\"bk\").onclick=()=>{const t=T[+$(\"tx\").value];$(\"ok\").hidden=false;$(\"ok\").textContent=\"Booked: \"+t[0]+\", \"+t[1][+$(\"op\").value][0]+\", Tomorrow 11:00, The Old Dairy. A confirmation is on its way by email.\"};fill();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Eterno Aesthetics</b><p>Treatments, Prices, Advice, About, Contact, Packages, Memberships</p>",
+ "changes": [
+  "One clear main heading for Google. The current homepage has none; 'Skin care clinic based in Sheffield' repeats six times as plain text.",
+  "Prices on the homepage, so new clients see what a treatment costs before they book.",
+  "Booking in the page, in one flow, without sending clients off to a separate booking site.",
+  "Faster, mobile first layout in your own colours and type."
+ ]
+}

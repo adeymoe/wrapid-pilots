@@ -1,0 +1,11 @@
+<section class="wrap"><div class="panel grid2"><div>
+<label for="tx" style="margin-top:0">Treatment</label><select id="tx"><option value="0">Anti-wrinkle injections</option><option value="1">Dermal filler</option><option value="2">Profhilo</option><option value="3">Morpheus8</option><option value="4">Hydrafacial</option></select>
+<label for="op">Option</label><select id="op"></select>
+<label for="nw">Are you new to us?</label><select id="nw"><option value="1">Yes, first visit</option><option value="0">No, I've been before</option></select></div>
+<div aria-live="polite"><p class="muted small" style="margin:0">Price</p><p class="big" id="pr"></p><p class="small" id="nt"></p><p class="small">Next opening: <b>Tomorrow 11:00, The Old Dairy</b></p><button class="btn" id="bk">Book this treatment</button><p id="ok" class="tag" hidden style="margin-top:12px"></p></div></div></section>
+<script>
+const $=id=>document.getElementById(id);const T=[["Anti-wrinkle injections", [["One area", 195], ["Two areas", 225], ["Three areas", 275], ["Four areas, including Nefertiti", 425]], "Sample prices taken from your price list."], ["Dermal filler", [["0.7ml", 200], ["1ml", 300], ["2ml", 550], ["3ml", 750]], "Lips, cheeks, chin or jaw."], ["Profhilo", [["One area", 250], ["Two areas", 475], ["Three areas", 695]], "Skin booster for hydration and glow."], ["Morpheus8", [["Morpheus8 Prime", 350], ["Lower face and neck", 500], ["Full face and neck", 650]], "Packages available."], ["Hydrafacial", [["Platinum", 130], ["Platinum Plus", 150], ["HydraPlane", 160]], "Results in one visit."]];const NX="";
+function fill(){const t=T[+$("tx").value];$("op").innerHTML=t[1].map((o,i)=>"<option value=\""+i+"\">"+o[0]+"</option>").join("");draw()}
+function draw(){const t=T[+$("tx").value],o=t[1][+$("op").value||0],p=o[1];$("pr").textContent="£"+p.toLocaleString("en-GB");$("nt").textContent=t[2]+(+$("nw").value?" A short consultation comes first for new clients.":"")+(NX?" "+NX:"");$("ok").hidden=true}
+$("tx").oninput=fill;$("op").oninput=draw;$("nw").oninput=draw;$("bk").onclick=()=>{const t=T[+$("tx").value];$("ok").hidden=false;$("ok").textContent="Booked: "+t[0]+", "+t[1][+$("op").value][0]+", Tomorrow 11:00, The Old Dairy. A confirmation is on its way by email."};fill();
+</script>

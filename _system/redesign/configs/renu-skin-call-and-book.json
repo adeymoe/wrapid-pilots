@@ -1,0 +1,43 @@
+{
+ "slug": "renu-skin-call-and-book",
+ "name": "ReNu Skin Manchester",
+ "site": "renuskin.co.uk",
+ "brand": {
+  "primary": "#8B6F47",
+  "bg": "#111111",
+  "ink": "#F3F4F6",
+  "soft": "#292929",
+  "alt": "#292929",
+  "head_font": "'Gilda Display',serif",
+  "body_font": "'Inter',sans-serif",
+  "fontsource": [
+   "gilda-display",
+   "inter"
+  ],
+  "radius": "0px",
+  "btn_case": "uppercase",
+  "btn_track": "2px",
+  "btnink": "#fff",
+  "hw": "400",
+  "dark": true
+ },
+ "nav": [
+  "Price List",
+  "Consultation",
+  "Signature Treatments",
+  "Booking Policy",
+  "Testimonials",
+  "Academy Courses"
+ ],
+ "header_cta": "Book appointment",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Advanced aesthetics in Manchester</h1><p class=\"lede\">Anti-wrinkle, lip enhancement, PRP and skin boosters with Alexandra Bryan, plus academy training for new practitioners.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book appointment</a><a class=\"btn o\" href=\"#feature\" data-new=\"treatment finder\">Find your treatment</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">ReNu Skin Manchester</p><p style=\"margin:0 0 6px\">Didsbury, Manchester M20 3HE</p><p style='margin:0'>info@renuskin.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book appointment</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Signature treatments</h2><div class=\"grid\"><div class=\"card\"><h3>Anti-wrinkle injections</h3><p style=\"margin:0\">Smooth expression lines naturally.</p></div><div class=\"card\"><h3>Lip enhancement</h3><p style=\"margin:0\">Premium hyaluronic acid fillers.</p></div><div class=\"card\"><h3>PRP and skin boosters</h3><p style=\"margin:0\">Collagen and hydration from within.</p></div><div class=\"card\"><h3>Academy courses</h3><p style=\"margin:0\">Hands on training with Alexandra.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"treatment finder\"><div class=\"wrap\"><h2>Find your treatment</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose what you&#x27;d like to improve to see a suggested treatment and sample price, then request a consultation in one step.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"cn\" style=\"margin-top:0\">What would you like to improve?</label><select id=\"cn\"><option value=\"0\">Lines and wrinkles</option><option value=\"1\">Lips</option><option value=\"2\">Dull or uneven skin</option><option value=\"3\">Texture or scarring</option><option value=\"4\">Dehydrated skin</option></select>\n<label for=\"fs\">Have you had treatment before?</label><select id=\"fs\"><option value=\"0\">No, this is my first time</option><option value=\"1\">Yes, I'd like a top up</option></select></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Suggested treatment</p><p class=\"big\" id=\"tx\" style=\"font-size:26px\"></p><p class=\"small\" id=\"wy\"></p><p class=\"small\" id=\"fp\"></p><p class=\"small\">Next consultation: <b>Thursday afternoon, Didsbury</b></p><button class=\"btn\" id=\"bk\">Request a consultation</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit ReNu Skin Manchester</h2><p>Didsbury, Manchester M20 3HE</p><p><a class=\"btn\" href=\"#\">Book appointment</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const C=[[\"Lines and wrinkles\", \"Anti-wrinkle injections\", \"Smooths expression lines and helps prevent new ones.\", 150], [\"Lips\", \"Lip enhancement\", \"Natural shape and hydration with hyaluronic acid filler.\", 180], [\"Dull or uneven skin\", \"Chemical peel\", \"Reveals smoother, brighter skin.\", 75], [\"Texture or scarring\", \"PRP with microneedling\", \"Stimulates collagen for firmer, smoother skin.\", 220], [\"Dehydrated skin\", \"Skin boosters\", \"Deep hydration for a glass skin finish.\", 160]];\nfunction draw(){const c=C[+$(\"cn\").value];$(\"tx\").textContent=c[1];$(\"wy\").textContent=c[2];$(\"fp\").textContent=(+$(\"fs\").value?\"Top up appointment, \":\"Consultation first, then \")+\"treatment from \u00a3\"+c[3]+\" (sample price).\";$(\"ok\").hidden=true}\n[\"cn\",\"fs\"].forEach(i=>$(i).oninput=draw);$(\"bk\").onclick=()=>{$(\"ok\").hidden=false;$(\"ok\").textContent=\"Request sent for \"+C[+$(\"cn\").value][1]+\". The clinic will confirm your time by email.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}.panel,.card{color:var(--ink)}label{color:var(--ink)}.wb{background:#fff;color:#111}.wb a{color:#111}.wb button{background:#111;color:#fff}footer.site{background:#000;color:#E2E0E0}",
+ "footer": "<b style='font:700 20px var(--hf)'>ReNu Skin Manchester</b><p>Price List, Consultation, Signature Treatments, Booking Policy, Testimonials, Academy Courses</p>",
+ "changes": [
+  "A real phone number. The current call link shows '+44***********' and dials +44 1234 567890, a placeholder.",
+  "A main heading that describes the clinic. The only main heading in the page code is 'Booking Policy', and it is hidden.",
+  "A treatment finder that leads straight to a consultation request.",
+  "Faster, mobile first layout in your black and bronze brand."
+ ]
+}

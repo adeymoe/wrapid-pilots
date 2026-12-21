@@ -1,0 +1,9 @@
+<section class="wrap"><div class="panel grid2"><div>
+<label for="cn" style="margin-top:0">What would you like to improve?</label><select id="cn"><option value="0">Lines and wrinkles</option><option value="1">Lips</option><option value="2">Dull or uneven skin</option><option value="3">Texture or scarring</option><option value="4">Dehydrated skin</option></select>
+<label for="fs">Have you had treatment before?</label><select id="fs"><option value="0">No, this is my first time</option><option value="1">Yes, I'd like a top up</option></select></div>
+<div aria-live="polite"><p class="muted small" style="margin:0">Suggested treatment</p><p class="big" id="tx" style="font-size:26px"></p><p class="small" id="wy"></p><p class="small" id="fp"></p><p class="small">Next consultation: <b>Thursday afternoon, Didsbury</b></p><button class="btn" id="bk">Request a consultation</button><p id="ok" class="tag" hidden style="margin-top:12px"></p></div></div></section>
+<script>
+const $=id=>document.getElementById(id);const C=[["Lines and wrinkles", "Anti-wrinkle injections", "Smooths expression lines and helps prevent new ones.", 150], ["Lips", "Lip enhancement", "Natural shape and hydration with hyaluronic acid filler.", 180], ["Dull or uneven skin", "Chemical peel", "Reveals smoother, brighter skin.", 75], ["Texture or scarring", "PRP with microneedling", "Stimulates collagen for firmer, smoother skin.", 220], ["Dehydrated skin", "Skin boosters", "Deep hydration for a glass skin finish.", 160]];
+function draw(){const c=C[+$("cn").value];$("tx").textContent=c[1];$("wy").textContent=c[2];$("fp").textContent=(+$("fs").value?"Top up appointment, ":"Consultation first, then ")+"treatment from £"+c[3]+" (sample price).";$("ok").hidden=true}
+["cn","fs"].forEach(i=>$(i).oninput=draw);$("bk").onclick=()=>{$("ok").hidden=false;$("ok").textContent="Request sent for "+C[+$("cn").value][1]+". The clinic will confirm your time by email."};draw();
+</script>

@@ -1,0 +1,43 @@
+{
+ "slug": "springwood-aesthetics-treatment-finder",
+ "name": "Springwood Aesthetics",
+ "site": "springwoodaesthetics.co.uk",
+ "brand": {
+  "primary": "#7A6E62",
+  "bg": "#FFF8F1",
+  "ink": "#4A3E36",
+  "soft": "#F3EADF",
+  "alt": "#F3EADF",
+  "head_font": "'Fahkwang',sans-serif",
+  "body_font": "'Inter',sans-serif",
+  "fontsource": [
+   "fahkwang",
+   "inter"
+  ],
+  "radius": "100px",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "400",
+  "dark": false
+ },
+ "nav": [
+  "Home",
+  "Services",
+  "Book Online",
+  "About Dr Jen",
+  "FAQs",
+  "Contact"
+ ],
+ "header_cta": "Book now",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Doctor led Botox and filler in Sheffield</h1><p class=\"lede\">Clinical expertise meets artistry. Natural, noticeable results from Dr Jen Roper in a calm, discreet clinic in High Green.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book now</a><a class=\"btn o\" href=\"#feature\" data-new=\"treatment finder\">Find your treatment and price</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Springwood Aesthetics</p><p style=\"margin:0 0 6px\">104 Springwood Lane, High Green, Sheffield S35 4JQ</p><p style='margin:0'>Springwoodaesthetics@gmail.com</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book now</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Treatments with Dr Jen</h2><div class=\"grid\"><div class=\"card\"><h3>Anti-wrinkle</h3><p style=\"margin:0\">Allergan Botox for natural, noticeable results.</p></div><div class=\"card\"><h3>Dermal filler</h3><p style=\"margin:0\">Juvederm fillers for lips, cheeks and jawline.</p></div><div class=\"card\"><h3>Masseter and neck</h3><p style=\"margin:0\">Face slimming and platysmal band treatments.</p></div><div class=\"card\"><h3>Consultations</h3><p style=\"margin:0\">Required for new clients and new treatments.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"treatment finder\"><div class=\"wrap\"><h2>Find your treatment and price</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose what you&#x27;d like to improve to see the treatment Dr Jen usually recommends and its price, then request a consultation in one step.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"cn\" style=\"margin-top:0\">What would you like to improve?</label><select id=\"cn\"><option value=\"0\">Frown lines or forehead lines</option><option value=\"1\">Jaw clenching or a wide lower face</option><option value=\"2\">Thin or uneven lips</option><option value=\"3\">Lost volume in cheeks or chin</option><option value=\"4\">Neck bands</option></select>\n<label for=\"fs\">Have you had treatment before?</label><select id=\"fs\"><option value=\"0\">No, this is my first time</option><option value=\"1\">Yes, I'd like a top up</option></select></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Suggested treatment</p><p class=\"big\" id=\"tx\" style=\"font-size:26px\"></p><p class=\"small\" id=\"wy\"></p><p class=\"small\" id=\"fp\"></p><p class=\"small\">Next consultation: <b>Saturday morning, High Green</b></p><button class=\"btn\" id=\"bk\">Request a consultation</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Springwood Aesthetics</h2><p>104 Springwood Lane, High Green, Sheffield S35 4JQ</p><p><a class=\"btn\" href=\"#\">Book now</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const C=[[\"Frown lines or forehead lines\", \"Anti-wrinkle, one to three areas\", \"Softens movement lines while keeping natural expression.\", 160], [\"Jaw clenching or a wide lower face\", \"Masseter treatment\", \"Relaxes the jaw muscle for a slimmer, softer lower face.\", 260], [\"Thin or uneven lips\", \"Lip filler\", \"Subtle shape and hydration with Juvederm.\", 340], [\"Lost volume in cheeks or chin\", \"Dermal filler, 1ml\", \"Restores contour with carefully placed filler.\", 290], [\"Neck bands\", \"Platysmal bands\", \"Smooths visible neck bands and refines the jawline.\", 250]];\nfunction draw(){const c=C[+$(\"cn\").value];$(\"tx\").textContent=c[1];$(\"wy\").textContent=c[2];$(\"fp\").textContent=(+$(\"fs\").value?\"Top up appointment, \":\"Consultation first, then \")+\"treatment from \u00a3\"+c[3]+\" (sample price).\";$(\"ok\").hidden=true}\n[\"cn\",\"fs\"].forEach(i=>$(i).oninput=draw);$(\"bk\").onclick=()=>{$(\"ok\").hidden=false;$(\"ok\").textContent=\"Request sent for \"+C[+$(\"cn\").value][1]+\". The clinic will confirm your time by email.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Springwood Aesthetics</b><p>Home, Services, Book Online, About Dr Jen, FAQs, Contact</p>",
+ "changes": [
+  "No placeholder text. The current homepage still says 'Coming soon' under 'What our clients are saying', and the Privacy Policy is Wix's template.",
+  "A clear main heading that says what the clinic does and where.",
+  "A treatment finder with prices, so visitors see what Dr Jen recommends and what it costs before booking.",
+  "Consultation requests in one step, plus a correct copyright year (the footer currently reads 2035)."
+ ]
+}

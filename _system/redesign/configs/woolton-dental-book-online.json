@@ -1,0 +1,43 @@
+{
+ "slug": "woolton-dental-book-online",
+ "name": "Woolton Dental",
+ "site": "wooltondental.co.uk",
+ "brand": {
+  "primary": "#009FE3",
+  "bg": "#FFFFFF",
+  "ink": "#333333",
+  "soft": "#EEF7FC",
+  "alt": "#EEF7FC",
+  "head_font": "'Nunito',sans-serif",
+  "body_font": "'Open Sans',sans-serif",
+  "fontsource": [
+   "nunito",
+   "open-sans"
+  ],
+  "radius": "0px",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "Home",
+  "About",
+  "Treatments",
+  "Facial Aesthetics",
+  "Emergency Appointment",
+  "Contact"
+ ],
+ "header_cta": "Book online",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Your dentist in Woolton, Liverpool</h1><p class=\"lede\">General and cosmetic dentistry on Allerton Road, with a Practice Plan from \u00a317.99 a month and evening appointments on Mondays.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book online</a><a class=\"btn o\" href=\"#feature\" data-new=\"price and online booking\">See the price and book online</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Woolton Dental</p><p style=\"margin:0 0 6px\">116 Allerton Rd, Woolton, Liverpool L25 7RH</p><p style='margin:0 0 6px'><b>0151 428 6309</b></p><p style='margin:0'>info@wooltondental.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book online</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Our services</h2><div class=\"grid\"><div class=\"card\"><h3>General dentistry</h3><p style=\"margin:0\">Check ups, fillings, crowns and bridges.</p></div><div class=\"card\"><h3>Cosmetic dentistry</h3><p style=\"margin:0\">Whitening, bonding and smile makeovers.</p></div><div class=\"card\"><h3>Dental implants</h3><p style=\"margin:0\">Replacing missing teeth for good.</p></div><div class=\"card\"><h3>Practice Plan</h3><p style=\"margin:0\">Exams, hygiene and emergencies from \u00a317.99 a month.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"price and online booking\"><div class=\"wrap\"><h2>See the price and book online</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose a treatment to see a sample price, then book your visit online at any time of day instead of waiting to call.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"tx\" style=\"margin-top:0\">Treatment</label><select id=\"tx\"><option value=\"0\">New patient exam</option><option value=\"1\">Teeth whitening</option><option value=\"2\">Composite bonding</option><option value=\"3\">Dental implant</option><option value=\"4\">Emergency appointment</option></select>\n<label for=\"op\">Option</label><select id=\"op\"></select>\n<label for=\"nw\">Are you new to us?</label><select id=\"nw\"><option value=\"1\">Yes, first visit</option><option value=\"0\">No, I've been before</option></select></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Price</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"fn\"></p><p class=\"small\" id=\"nt\"></p><p class=\"small\">Next opening: <b>Tomorrow 9:30, Allerton Road</b></p><button class=\"btn\" id=\"bk\">Book online</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Woolton Dental</h2><p>116 Allerton Rd, Woolton, Liverpool L25 7RH</p><p><b>0151 428 6309</b></p><p><a class=\"btn\" href=\"#\">Book online</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const T=[[\"New patient exam\", [[\"Exam with X rays\", 60], [\"Exam, X rays and hygiene visit\", 110]], \"Sample prices; the practice confirms your plan at the visit.\"], [\"Teeth whitening\", [[\"Home whitening kit\", 295], [\"Kit plus hygiene visit\", 345]], \"Custom trays made at the practice.\"], [\"Composite bonding\", [[\"One tooth\", 200], [\"Two teeth\", 380], [\"Four teeth\", 720]], \"Sample price per tooth.\"], [\"Dental implant\", [[\"Single implant and crown\", 2400], [\"Two implants\", 4600]], \"Includes a consultation and scan.\"], [\"Emergency appointment\", [[\"Same day emergency visit\", 75]], \"Free for Practice Plan members.\"]];const NX=\"\";\nfunction fill(){const t=T[+$(\"tx\").value];$(\"op\").innerHTML=t[1].map((o,i)=>\"<option value=\\\"\"+i+\"\\\">\"+o[0]+\"</option>\").join(\"\");draw()}\nfunction draw(){const t=T[+$(\"tx\").value],o=t[1][+$(\"op\").value||0],p=o[1];$(\"pr\").textContent=\"\u00a3\"+p.toLocaleString(\"en-GB\");$(\"fn\").textContent=p>=1000?\"or about \u00a3\"+Math.round(p/12).toLocaleString(\"en-GB\")+\" a month over 12 months\":\"\";$(\"nt\").textContent=t[2]+(+$(\"nw\").value?\" A short consultation comes first for new clients.\":\"\")+(NX?\" \"+NX:\"\");$(\"ok\").hidden=true}\n$(\"tx\").oninput=fill;$(\"op\").oninput=draw;$(\"nw\").oninput=draw;$(\"bk\").onclick=()=>{const t=T[+$(\"tx\").value];$(\"ok\").hidden=false;$(\"ok\").textContent=\"Booked: \"+t[0]+\", \"+t[1][+$(\"op\").value][0]+\", Tomorrow 9:30, Allerton Road. A confirmation is on its way by email.\"};fill();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Woolton Dental</b><p>Home, About, Treatments, Facial Aesthetics, Emergency Appointment, Contact</p>",
+ "changes": [
+  "Online booking. The current homepage says the way to book is to call the team.",
+  "Sample prices for common treatments, with a monthly figure for larger ones.",
+  "One main heading instead of the same heading twice, and email links without the stray space in the address.",
+  "Faster, mobile first layout."
+ ]
+}
