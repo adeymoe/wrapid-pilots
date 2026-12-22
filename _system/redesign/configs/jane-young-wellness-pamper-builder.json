@@ -1,0 +1,42 @@
+{
+ "slug": "jane-young-wellness-pamper-builder",
+ "name": "Jane Young Wellness",
+ "site": "janeyoungwellness.co.uk",
+ "brand": {
+  "primary": "#4A4E57",
+  "bg": "#FFFFFF",
+  "ink": "#141617",
+  "soft": "#F3EFE9",
+  "alt": "#F3EFE9",
+  "head_font": "'Jost',sans-serif",
+  "body_font": "'Jost',sans-serif",
+  "fontsource": [
+   "jost"
+  ],
+  "radius": "0px",
+  "btn_case": "none",
+  "btn_track": "0.5px",
+  "btnink": "#fff",
+  "hw": "400",
+  "dark": false
+ },
+ "nav": [
+  "Treatments",
+  "CACI Synergy",
+  "LPG Endermologie",
+  "Massages",
+  "Pamper Days",
+  "Contact"
+ ],
+ "header_cta": "Book an appointment",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Facials, massage and pamper days in Ampthill and Milton Keynes</h1><p class=\"lede\">Advanced skincare combined with a holistic approach to self care. A space to relax, rejuvenate and reconnect with yourself.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book an appointment</a><a class=\"btn o\" href=\"#feature\" data-new=\"pamper day builder\">Try it now</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Jane Young Wellness</p><p style=\"margin:0 0 6px\">Jane Young Wellness, Ampthill and Milton Keynes</p><p style='margin:0 0 6px'><b>01525 837 440</b></p><p style='margin:0'>jane@janeyoungwellness.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book an appointment</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Treatments</h2><div class=\"grid\"><div class=\"card\"><h3>CACI Synergy</h3><p style=\"margin:0\">Non surgical facial toning and lifting.</p></div><div class=\"card\"><h3>Radio frequency facials</h3><p style=\"margin:0\">Firmer, smoother skin.</p></div><div class=\"card\"><h3>LPG Endermologie</h3><p style=\"margin:0\">Body contouring and smoothing.</p></div><div class=\"card\"><h3>Massages and pamper days</h3><p style=\"margin:0\">Time out, on your own or with friends.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"pamper day builder\"><div class=\"wrap\"><h2>Build your pamper day and see the price</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose a pamper day or session, how many guests and any extras to see the total, then book or send it as a gift voucher.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"pk\" style=\"margin-top:0\">Choose your spa day</label><select id=\"pk\"><option value=\"0\">Pamper half day</option><option value=\"1\">Ultimate pamper day</option><option value=\"2\">Skin reset session</option><option value=\"3\">Friends pamper evening</option></select>\n<label for=\"pp\">How many guests?</label><select id=\"pp\"><option value=\"1\">Just me</option><option value=\"2\" selected>2 guests</option><option value=\"3\">3 guests</option><option value=\"4\">4 guests</option></select>\n<label>Add extras</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xs\" value=\"0\" style=\"width:auto\"> Add LPG Endermologie (+\u00a345 each)</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xs\" value=\"1\" style=\"width:auto\"> Gel manicure (+\u00a330 each)</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xs\" value=\"2\" style=\"width:auto\"> Eye treatment (+\u00a320 each)</label></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Your spa day</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"pe\"></p><p class=\"small\" id=\"in\"></p><p class=\"small\">Next available date: <b>Tuesday 6 January, Ampthill</b></p>\n<p style=\"display:flex;gap:10px;flex-wrap:wrap\"><button class=\"btn\" id=\"bk\">Book this spa day</button><button class=\"btn o\" id=\"gv\">Buy as a gift voucher</button></p><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Jane Young Wellness</h2><p>Jane Young Wellness, Ampthill and Milton Keynes</p><p><b>01525 837 440</b></p><p><a class=\"btn\" href=\"#\">Book an appointment</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const P=[[\"Pamper half day\", 110, 2.5, \"CACI facial, back massage and a hand treatment\"], [\"Ultimate pamper day\", 185, 4, \"advanced facial, full body massage, manicure and lunch\"], [\"Skin reset session\", 95, 1.5, \"skin consultation and radio frequency facial\"], [\"Friends pamper evening\", 75, 2, \"express facial and massage, priced per person\"]];const X=[[\"Add LPG Endermologie\", 45], [\"Gel manicure\", 30], [\"Eye treatment\", 20]];\nfunction tot(){const p=P[+$(\"pk\").value],n=+$(\"pp\").value;let e=p[1];document.querySelectorAll(\".xs\").forEach(c=>{if(c.checked)e+=X[+c.value][1]});return [p,n,e,e*n]}\nfunction draw(){const [p,n,e,t]=tot();$(\"pr\").textContent=\"\u00a3\"+t.toLocaleString(\"en-GB\");$(\"pe\").textContent=\"\u00a3\"+e+\" per person, \"+p[2]+\" hours. Sample prices.\";$(\"in\").textContent=\"Includes: \"+p[3];$(\"ok\").hidden=true}\n[\"pk\",\"pp\"].forEach(i=>$(i).oninput=draw);document.querySelectorAll(\".xs\").forEach(c=>c.onchange=draw);\n$(\"bk\").onclick=()=>{const [p,n]=tot();$(\"ok\").hidden=false;$(\"ok\").textContent=\"Booked: \"+p[0]+\" for \"+n+\", Tuesday 6 January, Ampthill. A confirmation is on its way by email.\"};\n$(\"gv\").onclick=()=>{const [p,n,e,t]=tot();$(\"ok\").hidden=false;$(\"ok\").textContent=\"Gift voucher for \"+p[0]+\" (\"+n+(n>1?\" guests\":\" guest\")+\", \u00a3\"+t+\") ready to send by email or post.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Jane Young Wellness</b><p>Treatments, CACI Synergy, LPG Endermologie, Massages, Pamper Days, Contact</p>",
+ "changes": [
+  "A page title that tells Google what you offer and where. The current title starts with 'Home' and doesn't mention facials, massage or Ampthill.",
+  "Prices on the homepage. The current homepage doesn't show any.",
+  "A pamper day builder that books a date or sells a gift voucher in one step.",
+  "Faster, mobile first layout in your own type and colours."
+ ]
+}

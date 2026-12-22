@@ -130,6 +130,28 @@ $("tx").oninput=fill;$("op").oninput=draw;$("nw").oninput=draw;$("bk").onclick=(
     open(os.path.join(OUT, name + ".html"), "w").write(html)
 
 
+def spaday(name, packages, addons, slot, book_label="Book this spa day", voucher_label="Buy as a gift voucher"):
+    """Spa day and package builder with gift voucher option. Added 22 Dec 2026 for spas.
+    packages: list of [label, price per person, hours, includes]. addons: list of [label, price per person]."""
+    po = "".join(f'<option value="{i}">{p[0]}</option>' for i, p in enumerate(packages))
+    xo = "".join(f'<label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0"><input type="checkbox" class="xs" value="{i}" style="width:auto"> {x[0]} (+\u00a3{x[1]} each)</label>' for i, x in enumerate(addons))
+    html = f'''<section class="wrap"><div class="panel grid2"><div>
+<label for="pk" style="margin-top:0">Choose your spa day</label><select id="pk">{po}</select>
+<label for="pp">How many guests?</label><select id="pp"><option value="1">Just me</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select>
+<label>Add extras</label>{xo}</div>
+<div aria-live="polite"><p class="muted small" style="margin:0">Your spa day</p><p class="big" id="pr"></p><p class="small" id="pe"></p><p class="small" id="in"></p><p class="small">Next available date: <b>{slot}</b></p>
+<p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="bk">{book_label}</button><button class="btn o" id="gv">{voucher_label}</button></p><p id="ok" class="tag" hidden style="margin-top:12px"></p></div></div></section>
+<script>
+const $=id=>document.getElementById(id);const P={json.dumps(packages)};const X={json.dumps(addons)};
+function tot(){{const p=P[+$("pk").value],n=+$("pp").value;let e=p[1];document.querySelectorAll(".xs").forEach(c=>{{if(c.checked)e+=X[+c.value][1]}});return [p,n,e,e*n]}}
+function draw(){{const [p,n,e,t]=tot();$("pr").textContent="\u00a3"+t.toLocaleString("en-GB");$("pe").textContent="\u00a3"+e+" per person, "+p[2]+" hours. Sample prices.";$("in").textContent="Includes: "+p[3];$("ok").hidden=true}}
+["pk","pp"].forEach(i=>$(i).oninput=draw);document.querySelectorAll(".xs").forEach(c=>c.onchange=draw);
+$("bk").onclick=()=>{{const [p,n]=tot();$("ok").hidden=false;$("ok").textContent="Booked: "+p[0]+" for "+n+", {slot}. A confirmation is on its way by email."}};
+$("gv").onclick=()=>{{const [p,n,e,t]=tot();$("ok").hidden=false;$("ok").textContent="Gift voucher for "+p[0]+" ("+n+(n>1?" guests":" guest")+", \u00a3"+t+") ready to send by email or post."}};draw();
+</script>'''
+    open(os.path.join(OUT, name + ".html"), "w").write(html)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     planner("lpa", ["Islington, near Old Street and Barbican"],
@@ -218,4 +240,49 @@ if __name__ == "__main__":
           ["Dental implant", [["Single implant and crown", 2400], ["Two implants", 4600]], "Includes a consultation and scan."],
           ["Emergency appointment", [["Same day emergency visit", 75]], "Free for Practice Plan members."]],
          "Tomorrow 9:30, Allerton Road", book_label="Book online", finance=True)
+    # Batch 4, 22 Dec 2026: hair salons (Cardiff, Leicester, Market Harborough) and spas (Kingsclere, Milton Keynes area, Ampthill)
+    salon("goji", ["Pontcanna, 175 Kings Road"],
+          [["Cut and finish", [48, 55, 62], 60], ["Blow dry", [30, 35, 40], 45], ["Organic full head colour", [70, 82, 95], 120],
+           ["Organic half head highlights", [80, 92, 105], 135], ["Balayage", [120, 135, 150], 180], ["Gents cut", [26, 28, 30], 30]],
+          {"Pontcanna, 175 Kings Road": "Tomorrow 10:30"})
+    salon("talkingheads", ["Whitchurch Village, 78 Merthyr Road"],
+          [["Cut and blow dry", [40, 46, 52], 60], ["Blow dry", [24, 28, 32], 40], ["Full head colour", [60, 70, 80], 105],
+           ["Half head highlights", [65, 75, 85], 120], ["Toner and gloss", [25, 28, 32], 30], ["Gents cut", [20, 22, 24], 30]],
+          {"Whitchurch Village, 78 Merthyr Road": "Thursday 11:15"})
+    salon("remy", ["20 King Street, Leicester"],
+          [["Cut and finish", [42, 48, 55], 60], ["Blow dry", [25, 30, 35], 45], ["Full head colour", [62, 72, 82], 105],
+           ["Half head highlights", [68, 78, 90], 120], ["Olaplex treatment", [25, 30, 35], 30], ["Gents cut", [22, 24, 26], 30]],
+          {"20 King Street, Leicester": "Tomorrow 14:00"})
+    salon("headcandy", ["26 Church Street, Market Harborough"],
+          [["Cut and blow dry", [44, 50, 57], 60], ["Blow dry", [26, 30, 34], 45], ["Full head colour", [64, 74, 85], 110],
+           ["Full head highlights", [85, 98, 112], 150], ["Balayage", [110, 125, 140], 180], ["Gents cut", [22, 24, 26], 30]],
+          {"26 Church Street, Market Harborough": "Friday 9:45"})
+    spaday("laurabella",
+           [["Signature spa day", 145, 5, "use of the spa, two treatments and a light lunch"],
+            ["Twilight escape", 95, 3, "use of the spa, one treatment and a glass of fizz"],
+            ["Ultimate day at The Barn", 225, 6, "use of the spa, three treatments, lunch and afternoon tea"],
+            ["Mother and daughter day", 120, 4, "use of the spa, one treatment each and a light lunch"]],
+           [["Upgrade to a 60 minute massage", 25], ["Afternoon tea", 18], ["Prosecco on arrival", 9]],
+           "Saturday 10 January, The Barn")
+    spaday("grafton",
+           [["Harmony Package", 99, 3, "private use of the spa facilities and a 30 minute treatment"],
+            ["Revival Package", 119, 3, "private use of the spa facilities and treatments of your choice"],
+            ["Tranquillity Package", 139, 4, "3 hours private use of the spa, 1 hour of treatments and a cream tea"],
+            ["Relaxation Package", 175, 6, "6 hours private use of the spa, 1.5 hours of treatments and afternoon tea"]],
+           [["Add a facial", 30], ["Add Grafton Gin and tonic", 8], ["Upgrade to afternoon tea", 10]],
+           "Friday 9 January, Wakefield Lodge Estate")
+    spaday("shenley",
+           [["Relax and unwind spa day", 120, 3, "full body massage, facial and herbal tea"],
+            ["Detox spa day", 150, 4, "body wrap, lymphatic massage and a nutrition chat with Katarina"],
+            ["Harmony half day", 95, 2, "back massage and harmony treatment"],
+            ["Pamper for two", 110, 3, "side by side massage and mini facial, priced per person"]],
+           [["Hot stone upgrade", 15], ["Reflexology add on", 25], ["Retreat Essentials gift bag", 20]],
+           "Wednesday 7 January, Shenley Lodge")
+    spaday("janeyoung",
+           [["Pamper half day", 110, 2.5, "CACI facial, back massage and a hand treatment"],
+            ["Ultimate pamper day", 185, 4, "advanced facial, full body massage, manicure and lunch"],
+            ["Skin reset session", 95, 1.5, "skin consultation and radio frequency facial"],
+            ["Friends pamper evening", 75, 2, "express facial and massage, priced per person"]],
+           [["Add LPG Endermologie", 45], ["Gel manicure", 30], ["Eye treatment", 20]],
+           "Tuesday 6 January, Ampthill")
     print(sorted(os.listdir(OUT)))

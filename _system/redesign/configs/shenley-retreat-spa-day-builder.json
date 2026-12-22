@@ -1,0 +1,44 @@
+{
+ "slug": "shenley-retreat-spa-day-builder",
+ "name": "The Shenley Retreat",
+ "site": "theshenleyretreat.co.uk",
+ "brand": {
+  "primary": "#0CB1C7",
+  "bg": "#FFFFFF",
+  "ink": "#323232",
+  "soft": "#EEF8FA",
+  "alt": "#EEF8FA",
+  "head_font": "'Raleway',sans-serif",
+  "body_font": "'Noto Serif',serif",
+  "fontsource": [
+   "raleway",
+   "noto-serif"
+  ],
+  "radius": "0px",
+  "btn_case": "uppercase",
+  "btn_track": "2px",
+  "btnink": "#fff",
+  "hw": "500",
+  "dark": false
+ },
+ "nav": [
+  "Home",
+  "About",
+  "Services",
+  "Body Treatments",
+  "Facial Treatments",
+  "Nutrition",
+  "Contact"
+ ],
+ "header_cta": "Book a treatment",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Wellness and wellbeing spa in Milton Keynes</h1><p class=\"lede\">Massage, spa days, detox programmes and nutrition with Katarina at The Shenley Retreat, as featured on the BBC.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book a treatment</a><a class=\"btn o\" href=\"#feature\" data-new=\"spa day builder and booking\">Build your spa day and book it</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">The Shenley Retreat</p><p style=\"margin:0 0 6px\">The Shenley Retreat, Shenley Lodge, Milton Keynes MK5 7EP</p><p style='margin:0 0 6px'><b>07748 713048</b></p><p style='margin:0'>info@theshenleyretreat.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book a treatment</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Our services</h2><div class=\"grid\"><div class=\"card\"><h3>Spa days</h3><p style=\"margin:0\">Time to rest, receive and rebalance.</p></div><div class=\"card\"><h3>Body treatments</h3><p style=\"margin:0\">Massage, wraps and detox.</p></div><div class=\"card\"><h3>Facial treatments</h3><p style=\"margin:0\">Relaxing, results focused facials.</p></div><div class=\"card\"><h3>Nutrition</h3><p style=\"margin:0\">Advice and detox programmes.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"spa day builder and booking\"><div class=\"wrap\"><h2>Build your spa day and book it</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose a spa day, how many guests and any extras to see the total, then book a date straight away or buy it as a gift voucher.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"pk\" style=\"margin-top:0\">Choose your spa day</label><select id=\"pk\"><option value=\"0\">Relax and unwind spa day</option><option value=\"1\">Detox spa day</option><option value=\"2\">Harmony half day</option><option value=\"3\">Pamper for two</option></select>\n<label for=\"pp\">How many guests?</label><select id=\"pp\"><option value=\"1\">Just me</option><option value=\"2\" selected>2 guests</option><option value=\"3\">3 guests</option><option value=\"4\">4 guests</option></select>\n<label>Add extras</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xs\" value=\"0\" style=\"width:auto\"> Hot stone upgrade (+\u00a315 each)</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xs\" value=\"1\" style=\"width:auto\"> Reflexology add on (+\u00a325 each)</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xs\" value=\"2\" style=\"width:auto\"> Retreat Essentials gift bag (+\u00a320 each)</label></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Your spa day</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"pe\"></p><p class=\"small\" id=\"in\"></p><p class=\"small\">Next available date: <b>Wednesday 7 January, Shenley Lodge</b></p>\n<p style=\"display:flex;gap:10px;flex-wrap:wrap\"><button class=\"btn\" id=\"bk\">Book this spa day</button><button class=\"btn o\" id=\"gv\">Buy as a gift voucher</button></p><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit The Shenley Retreat</h2><p>The Shenley Retreat, Shenley Lodge, Milton Keynes MK5 7EP</p><p><b>07748 713048</b></p><p><a class=\"btn\" href=\"#\">Book a treatment</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const P=[[\"Relax and unwind spa day\", 120, 3, \"full body massage, facial and herbal tea\"], [\"Detox spa day\", 150, 4, \"body wrap, lymphatic massage and a nutrition chat with Katarina\"], [\"Harmony half day\", 95, 2, \"back massage and harmony treatment\"], [\"Pamper for two\", 110, 3, \"side by side massage and mini facial, priced per person\"]];const X=[[\"Hot stone upgrade\", 15], [\"Reflexology add on\", 25], [\"Retreat Essentials gift bag\", 20]];\nfunction tot(){const p=P[+$(\"pk\").value],n=+$(\"pp\").value;let e=p[1];document.querySelectorAll(\".xs\").forEach(c=>{if(c.checked)e+=X[+c.value][1]});return [p,n,e,e*n]}\nfunction draw(){const [p,n,e,t]=tot();$(\"pr\").textContent=\"\u00a3\"+t.toLocaleString(\"en-GB\");$(\"pe\").textContent=\"\u00a3\"+e+\" per person, \"+p[2]+\" hours. Sample prices.\";$(\"in\").textContent=\"Includes: \"+p[3];$(\"ok\").hidden=true}\n[\"pk\",\"pp\"].forEach(i=>$(i).oninput=draw);document.querySelectorAll(\".xs\").forEach(c=>c.onchange=draw);\n$(\"bk\").onclick=()=>{const [p,n]=tot();$(\"ok\").hidden=false;$(\"ok\").textContent=\"Booked: \"+p[0]+\" for \"+n+\", Wednesday 7 January, Shenley Lodge. A confirmation is on its way by email.\"};\n$(\"gv\").onclick=()=>{const [p,n,e,t]=tot();$(\"ok\").hidden=false;$(\"ok\").textContent=\"Gift voucher for \"+p[0]+\" (\"+n+(n>1?\" guests\":\" guest\")+\", \u00a3\"+t+\") ready to send by email or post.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>The Shenley Retreat</b><p>Home, About, Services, Body Treatments, Facial Treatments, Nutrition, Contact</p>",
+ "changes": [
+  "A real booking flow. The current 'Book now' button opens the contact page.",
+  "Prices shown for spa days and treatments.",
+  "A main heading Google can read. The current homepage's main headings are empty.",
+  "An up to date footer. The current one reads Copyright 2020."
+ ]
+}

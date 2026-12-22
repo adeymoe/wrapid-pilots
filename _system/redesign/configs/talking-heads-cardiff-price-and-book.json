@@ -1,0 +1,43 @@
+{
+ "slug": "talking-heads-cardiff-price-and-book",
+ "name": "Talking Heads Cardiff",
+ "site": "thcardiff.com",
+ "brand": {
+  "primary": "#5E8F7B",
+  "bg": "#F4F5E6",
+  "ink": "#263333",
+  "soft": "#E7E9CE",
+  "alt": "#E7E9CE",
+  "head_font": "'Source Sans 3',sans-serif",
+  "body_font": "'Source Sans 3',sans-serif",
+  "fontsource": [
+   "source-sans-3"
+  ],
+  "radius": "0px",
+  "btn_case": "uppercase",
+  "btn_track": "3px",
+  "btnink": "#fff",
+  "hw": "300",
+  "dark": false
+ },
+ "nav": [
+  "Home",
+  "Team",
+  "Booking",
+  "Eleven",
+  "Sustainability",
+  "Image Gallery",
+  "Contact"
+ ],
+ "header_cta": "Book online",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Friendly, sustainable hair salon in Whitchurch Village, Cardiff</h1><p class=\"lede\">A small, cruelty free salon on Merthyr Road since 1997, focused on recycling and kinder products.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book online</a><a class=\"btn o\" href=\"#feature\" data-new=\"price and time guide\">Try it now</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Talking Heads Cardiff</p><p style=\"margin:0 0 6px\">Talking Heads Cardiff, 78 Merthyr Rd, Whitchurch, Cardiff CF14 1DJ</p><p style='margin:0 0 6px'><b>029 2062 5877</b></p><p style='margin:0'>thcardiff@gmail.com</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book online</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>In the salon</h2><div class=\"grid\"><div class=\"card\"><h3>Cut and blow dry</h3><p style=\"margin:0\">Cuts and finishes for every length.</p></div><div class=\"card\"><h3>Colour and highlights</h3><p style=\"margin:0\">Full head colour, highlights and toners.</p></div><div class=\"card\"><h3>Gents cuts</h3><p style=\"margin:0\">Quick, tidy cuts.</p></div><div class=\"card\"><h3>Eleven Australia</h3><p style=\"margin:0\">Cruelty free care, used and sold in the salon.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"price and time guide\"><div class=\"wrap\"><h2>See your price and time, then book</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose a service, your hair length and stylist level to see a sample price and time, then book straight from the homepage.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"loc\" style=\"margin-top:0\">Salon</label><select id=\"loc\"><option>Whitchurch Village, 78 Merthyr Road</option></select>\n<label for=\"sv\">Service</label><select id=\"sv\"><option value=\"0\">Cut and blow dry</option><option value=\"1\">Blow dry</option><option value=\"2\">Full head colour</option><option value=\"3\">Half head highlights</option><option value=\"4\">Toner and gloss</option><option value=\"5\">Gents cut</option></select>\n<label for=\"ln\">Hair length</label><select id=\"ln\"><option value=\"0\">Short</option><option value=\"1\" selected>Shoulder length</option><option value=\"2\">Long or thick</option></select>\n<label for=\"lv\">Stylist level</label><select id=\"lv\"><option value=\"0\">Stylist</option><option value=\"1\">Senior stylist</option><option value=\"2\">Director</option></select></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Price and time</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"tm\"></p><p class=\"small\">Next opening: <b id=\"nx\"></b></p><button class=\"btn\" id=\"bk\">Book this</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Talking Heads Cardiff</h2><p>Talking Heads Cardiff, 78 Merthyr Rd, Whitchurch, Cardiff CF14 1DJ</p><p><b>029 2062 5877</b></p><p><a class=\"btn\" href=\"#\">Book online</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst S=[[\"Cut and blow dry\", [40, 46, 52], 60], [\"Blow dry\", [24, 28, 32], 40], [\"Full head colour\", [60, 70, 80], 105], [\"Half head highlights\", [65, 75, 85], 120], [\"Toner and gloss\", [25, 28, 32], 30], [\"Gents cut\", [20, 22, 24], 30]];const N={\"Whitchurch Village, 78 Merthyr Road\": \"Thursday 11:15\"};const L=[1,1.15,1.35];\nfunction draw(){const s=S[+$(\"sv\").value],p=Math.round(s[1][+$(\"ln\").value]*L[+$(\"lv\").value]);$(\"pr\").textContent=\"\u00a3\"+p;$(\"tm\").textContent=\"About \"+s[2]+\" minutes. Sample prices; a free consultation is offered for colour changes.\";$(\"nx\").textContent=N[$(\"loc\").value];$(\"ok\").hidden=true}\n[\"loc\",\"sv\",\"ln\",\"lv\"].forEach(i=>$(i).oninput=draw);$(\"bk\").onclick=()=>{$(\"ok\").hidden=false;$(\"ok\").textContent=\"Booked: \"+S[+$(\"sv\").value][0]+\" at \"+$(\"loc\").value+\", \"+N[$(\"loc\").value]+\".\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Talking Heads Cardiff</b><p>Home, Team, Booking, Eleven, Sustainability, Image Gallery, Contact</p>",
+ "changes": [
+  "A real main heading. The first two main headings on the current homepage are empty.",
+  "Written content about the salon, services and Whitchurch, so Google has something to show. The current homepage has under 70 words.",
+  "Tap to call on mobile.",
+  "Prices and booking on the homepage, rather than a separate booking page."
+ ]
+}

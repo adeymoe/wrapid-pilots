@@ -1,0 +1,14 @@
+<section class="wrap"><div class="panel grid2"><div>
+<label for="pk" style="margin-top:0">Choose your spa day</label><select id="pk"><option value="0">Pamper half day</option><option value="1">Ultimate pamper day</option><option value="2">Skin reset session</option><option value="3">Friends pamper evening</option></select>
+<label for="pp">How many guests?</label><select id="pp"><option value="1">Just me</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select>
+<label>Add extras</label><label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0"><input type="checkbox" class="xs" value="0" style="width:auto"> Add LPG Endermologie (+£45 each)</label><label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0"><input type="checkbox" class="xs" value="1" style="width:auto"> Gel manicure (+£30 each)</label><label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0"><input type="checkbox" class="xs" value="2" style="width:auto"> Eye treatment (+£20 each)</label></div>
+<div aria-live="polite"><p class="muted small" style="margin:0">Your spa day</p><p class="big" id="pr"></p><p class="small" id="pe"></p><p class="small" id="in"></p><p class="small">Next available date: <b>Tuesday 6 January, Ampthill</b></p>
+<p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="bk">Book this spa day</button><button class="btn o" id="gv">Buy as a gift voucher</button></p><p id="ok" class="tag" hidden style="margin-top:12px"></p></div></div></section>
+<script>
+const $=id=>document.getElementById(id);const P=[["Pamper half day", 110, 2.5, "CACI facial, back massage and a hand treatment"], ["Ultimate pamper day", 185, 4, "advanced facial, full body massage, manicure and lunch"], ["Skin reset session", 95, 1.5, "skin consultation and radio frequency facial"], ["Friends pamper evening", 75, 2, "express facial and massage, priced per person"]];const X=[["Add LPG Endermologie", 45], ["Gel manicure", 30], ["Eye treatment", 20]];
+function tot(){const p=P[+$("pk").value],n=+$("pp").value;let e=p[1];document.querySelectorAll(".xs").forEach(c=>{if(c.checked)e+=X[+c.value][1]});return [p,n,e,e*n]}
+function draw(){const [p,n,e,t]=tot();$("pr").textContent="£"+t.toLocaleString("en-GB");$("pe").textContent="£"+e+" per person, "+p[2]+" hours. Sample prices.";$("in").textContent="Includes: "+p[3];$("ok").hidden=true}
+["pk","pp"].forEach(i=>$(i).oninput=draw);document.querySelectorAll(".xs").forEach(c=>c.onchange=draw);
+$("bk").onclick=()=>{const [p,n]=tot();$("ok").hidden=false;$("ok").textContent="Booked: "+p[0]+" for "+n+", Tuesday 6 January, Ampthill. A confirmation is on its way by email."};
+$("gv").onclick=()=>{const [p,n,e,t]=tot();$("ok").hidden=false;$("ok").textContent="Gift voucher for "+p[0]+" ("+n+(n>1?" guests":" guest")+", £"+t+") ready to send by email or post."};draw();
+</script>

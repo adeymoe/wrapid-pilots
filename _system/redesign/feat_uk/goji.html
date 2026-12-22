@@ -1,0 +1,12 @@
+<section class="wrap"><div class="panel grid2"><div>
+<label for="loc" style="margin-top:0">Salon</label><select id="loc"><option>Pontcanna, 175 Kings Road</option></select>
+<label for="sv">Service</label><select id="sv"><option value="0">Cut and finish</option><option value="1">Blow dry</option><option value="2">Organic full head colour</option><option value="3">Organic half head highlights</option><option value="4">Balayage</option><option value="5">Gents cut</option></select>
+<label for="ln">Hair length</label><select id="ln"><option value="0">Short</option><option value="1" selected>Shoulder length</option><option value="2">Long or thick</option></select>
+<label for="lv">Stylist level</label><select id="lv"><option value="0">Stylist</option><option value="1">Senior stylist</option><option value="2">Director</option></select></div>
+<div aria-live="polite"><p class="muted small" style="margin:0">Price and time</p><p class="big" id="pr"></p><p class="small" id="tm"></p><p class="small">Next opening: <b id="nx"></b></p><button class="btn" id="bk">Book this</button><p id="ok" class="tag" hidden style="margin-top:12px"></p></div></div></section>
+<script>
+const $=id=>document.getElementById(id);
+const S=[["Cut and finish", [48, 55, 62], 60], ["Blow dry", [30, 35, 40], 45], ["Organic full head colour", [70, 82, 95], 120], ["Organic half head highlights", [80, 92, 105], 135], ["Balayage", [120, 135, 150], 180], ["Gents cut", [26, 28, 30], 30]];const N={"Pontcanna, 175 Kings Road": "Tomorrow 10:30"};const L=[1,1.15,1.35];
+function draw(){const s=S[+$("sv").value],p=Math.round(s[1][+$("ln").value]*L[+$("lv").value]);$("pr").textContent="£"+p;$("tm").textContent="About "+s[2]+" minutes. Sample prices; a free consultation is offered for colour changes.";$("nx").textContent=N[$("loc").value];$("ok").hidden=true}
+["loc","sv","ln","lv"].forEach(i=>$(i).oninput=draw);$("bk").onclick=()=>{$("ok").hidden=false;$("ok").textContent="Booked: "+S[+$("sv").value][0]+" at "+$("loc").value+", "+N[$("loc").value]+"."};draw();
+</script>
