@@ -1,0 +1,44 @@
+{
+ "slug": "station-house-vets-register-and-book",
+ "name": "Station House Vets",
+ "site": "stationhousevets.com",
+ "brand": {
+  "primary": "#7F0043",
+  "bg": "#F5F5F5",
+  "ink": "#290217",
+  "soft": "#E3F0EF",
+  "alt": "#E3F0EF",
+  "head_font": "'Quicksand',sans-serif",
+  "body_font": "'Nunito',sans-serif",
+  "fontsource": [
+   "quicksand",
+   "nunito"
+  ],
+  "radius": "999px",
+  "btn_case": "uppercase",
+  "btn_track": "1px",
+  "btnink": "#fff",
+  "hw": "600",
+  "dark": false
+ },
+ "nav": [
+  "Wellness Plan",
+  "About Us",
+  "Meet The Team",
+  "Pet Travel",
+  "Emergency Out Of Hours",
+  "Pricing",
+  "Contact Us"
+ ],
+ "header_cta": "Book an appointment",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Independent vets near Malton, North Yorkshire</h1><p class=\"lede\">Small animal and equine vets with a traditional family GP approach, providing our own emergency and out of hours service.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book an appointment</a><a class=\"btn o\" href=\"#feature\" data-new=\"registration, wellness plan and booking in one\">Try it now</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Station House Vets</p><p style=\"margin:0 0 6px\">Station House Vets, near Malton, North Yorkshire</p><p style='margin:0 0 6px'><b>01653 618 303</b></p><p style='margin:0'>admin@stationhousevets.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book an appointment</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Browse by animal</h2><div class=\"grid\"><div class=\"card\"><h3>Dogs</h3><p style=\"margin:0\">Health checks, vaccinations and surgery.</p></div><div class=\"card\"><h3>Cats</h3><p style=\"margin:0\">A cat friendly clinic with calm, quiet visits.</p></div><div class=\"card\"><h3>Small pets</h3><p style=\"margin:0\">Rabbits, guinea pigs and more.</p></div><div class=\"card\"><h3>Equine</h3><p style=\"margin:0\">First opinion equine care and wellness plans.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"registration, wellness plan and booking in one\"><div class=\"wrap\"><h2>Register your pet and book in one step</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose your pet and first visit to see a sample price and the wellness plan figure, then register and book together.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"sp\" style=\"margin-top:0\">Your pet</label><select id=\"sp\"><option value=\"0\">Dog</option><option value=\"1\">Cat</option><option value=\"2\">Rabbit</option><option value=\"3\">Small pet</option></select>\n<label for=\"ag\">Age</label><select id=\"ag\"><option value=\"0\">Under 1 year</option><option value=\"1\" selected>1 to 7 years</option><option value=\"2\">8 years or older</option></select>\n<label for=\"vs\">First visit</label><select id=\"vs\"><option value=\"0\">New pet health check</option><option value=\"1\">Vaccination (first or booster)</option><option value=\"2\">Nurse clinic</option><option value=\"3\">Puppy or kitten first visit</option></select>\n<label for=\"pn\">Pet's name</label><input id=\"pn\" placeholder=\"For example, Biscuit\" autocomplete=\"off\">\n<label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin-top:14px\"><input type=\"checkbox\" id=\"hp\" style=\"width:auto\" checked> Join the health plan</label></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Your first visit</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"vt\"></p><p class=\"small\" id=\"hpt\"></p><p class=\"small\">First available: <b>Tuesday 6 January, near Malton</b></p><button class=\"btn\" id=\"bk\">Register and book</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p><p class=\"small muted\">Sample prices. Registration takes about a minute and your details go straight to reception.</p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Station House Vets</h2><p>Station House Vets, near Malton, North Yorkshire</p><p><b>01653 618 303</b></p><p><a class=\"btn\" href=\"#\">Book an appointment</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const S=[[\"Dog\", 15], [\"Cat\", 13], [\"Rabbit\", 9], [\"Small pet\", 7]];const V=[[\"New pet health check\", 52, 15, \"A full health check with one of our vets\"], [\"Vaccination (first or booster)\", 65, 15, \"Vaccination and health check\"], [\"Nurse clinic\", 20, 20, \"Nails, weight checks, microchips and advice\"], [\"Puppy or kitten first visit\", 45, 20, \"First vaccination and a starter chat\"]];const PL=\"vaccinations, parasite control, a six monthly check and discounts in the practice\";\nfunction draw(){const s=S[+$(\"sp\").value],v=V[+$(\"vs\").value],a=+$(\"ag\").value,hp=$(\"hp\").checked;let p=v[1];if(hp)p=Math.round(p*0.5);$(\"pr\").textContent=p?\"\\u00a3\"+p:\"Free\";$(\"vt\").textContent=v[3]+\", about \"+v[2]+\" minutes\"+(a==2?\". Senior pets get a longer check.\":a==0?\". Includes a puppy or kitten starter chat.\":\".\");$(\"hpt\").textContent=hp?\"Health plan from \\u00a3\"+(s[1]+(a==2?3:0))+\" a month: \"+PL+\". Plan members pay half for this visit.\":\"Add the health plan to spread the cost of routine care.\";$(\"ok\").hidden=true}\n[\"sp\",\"ag\",\"vs\",\"hp\"].forEach(i=>$(i).oninput=draw);$(\"hp\").onchange=draw;\n$(\"bk\").onclick=()=>{const n=$(\"pn\").value.trim()||\"your pet\";$(\"ok\").hidden=false;$(\"ok\").textContent=\"Thanks, \"+n+\" is registered and booked for Tuesday 6 January, near Malton. A confirmation is on its way by email.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Station House Vets</b><p>Wellness Plan, About Us, Meet The Team, Pet Travel, Emergency Out Of Hours, Pricing, Contact Us</p>",
+ "changes": [
+  "A page title Google can use. The current homepage title is 'Home - Station House Vets', with no mention of vets near Malton.",
+  "Tap to call for the practice. On the current homepage the only call link is the out of hours number, and 01653 618 303 is plain text.",
+  "Registration, wellness plan and first booking in one short flow, rather than separate pages.",
+  "A clickable email address in the footer."
+ ]
+}

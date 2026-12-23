@@ -1,0 +1,44 @@
+{
+ "slug": "summertown-clinic-therapy-finder",
+ "name": "Summertown Clinic",
+ "site": "summertownclinic.co.uk",
+ "brand": {
+  "primary": "#0081D1",
+  "bg": "#FFFFFF",
+  "ink": "#00248A",
+  "soft": "#EAF4FB",
+  "alt": "#EAF4FB",
+  "head_font": "'ABeeZee',sans-serif",
+  "body_font": "'ABeeZee',sans-serif",
+  "fontsource": [
+   "abeezee"
+  ],
+  "radius": "20px",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "400",
+  "dark": false
+ },
+ "nav": [
+  "Home",
+  "Therapies",
+  "Conditions",
+  "Classes",
+  "About Us",
+  "Our Team",
+  "Fees",
+  "Contact Us"
+ ],
+ "header_cta": "Book now",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Osteopathy and complementary therapies in Summertown, Oxford</h1><p class=\"lede\">Oxford&#x27;s longest established centre of osteopathy and complementary therapies, treating patients for over 45 years. Appointments within 48 hours.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book now</a><a class=\"btn o\" href=\"#feature\" data-new=\"therapy finder and online intake\">Find the right therapy, then book</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Summertown Clinic</p><p style=\"margin:0 0 6px\">Summertown Clinic, 362 Banbury Road, Oxford OX2 7PP</p><p style='margin:0 0 6px'><b>01865 558561</b></p><p style='margin:0'>hello@summertownclinic.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book now</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Our clinic therapies</h2><div class=\"grid\"><div class=\"card\"><h3>Your body</h3><p style=\"margin:0\">Osteopaths, chiropractors and massage therapists, from cranial osteopathy to foot health.</p></div><div class=\"card\"><h3>Your mind</h3><p style=\"margin:0\">Child psychology, clinical hypnotherapy and counselling.</p></div><div class=\"card\"><h3>Your well-being</h3><p style=\"margin:0\">Massage, nutritional therapy and classes.</p></div><div class=\"card\"><h3>Award winning</h3><p style=\"margin:0\">National awards for excellence.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"therapy finder and online intake\"><div class=\"wrap\"><h2>Find the right therapy, then book</h2><p class=\"lede\" style=\"margin-bottom:18px\">Tell us what&#x27;s wrong and how long it has lasted, and we&#x27;ll suggest the right practitioner, show a sample fee and take your intake form with the booking.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"ar\" style=\"margin-top:0\">Where does it hurt, or what do you need?</label><select id=\"ar\"><option value=\"0\">Back pain</option><option value=\"1\">Neck, shoulder or headaches</option><option value=\"2\">Sports or running injury</option><option value=\"3\">Baby or child (cranial)</option><option value=\"4\">Stress, sleep or anxiety</option><option value=\"5\">Not sure, I'd like advice</option></select>\n<label for=\"du\">How long has it been going on?</label><select id=\"du\"><option value=\"0\">Less than 6 weeks</option><option value=\"1\">6 weeks to 3 months</option><option value=\"2\">More than 3 months</option></select>\n<label for=\"ps\">Pain today: <b id=\"psv\">5</b> out of 10</label><input id=\"ps\" type=\"range\" min=\"0\" max=\"10\" value=\"5\">\n<label for=\"gl\">What would you like to get back to?</label><input id=\"gl\" placeholder=\"For example, running, sleeping well, work\" autocomplete=\"off\"></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">We suggest</p><p class=\"big\" id=\"ap\" style=\"font-size:26px\"></p><p class=\"small\" id=\"wy\"></p><p class=\"small\" id=\"pr\"></p><p class=\"small\">Next opening: <b>Tomorrow 10:15, 362 Banbury Road</b></p><button class=\"btn\" id=\"bk\">Book and send my form</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p><p class=\"small muted\">Sample prices. Your answers arrive with the booking, so the first session starts with treatment, not paperwork.</p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Summertown Clinic</h2><p>Summertown Clinic, 362 Banbury Road, Oxford OX2 7PP</p><p><b>01865 558561</b></p><p><a class=\"btn\" href=\"#\">Book now</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const A=[[\"Back pain\", 0, \"Osteopathy is our most booked treatment for back pain.\"], [\"Neck, shoulder or headaches\", 0, \"Osteopathy with gentle neck and shoulder work.\"], [\"Sports or running injury\", 1, \"Sports massage plus a strength plan, with an osteopath if needed.\"], [\"Baby or child (cranial)\", 2, \"Gentle cranial osteopathy for babies and children.\"], [\"Stress, sleep or anxiety\", 3, \"Clinical hypnotherapy or counselling with our mind team.\"], [\"Not sure, I'd like advice\", 0, \"Start with an osteopath, who will suggest the right therapy.\"]];const P=[[\"Osteopathy first appointment\", 70, 45, \"an osteopath\"], [\"Sports massage\", 60, 60, \"a sports massage therapist\"], [\"Cranial osteopathy\", 65, 45, \"a cranial osteopath\"], [\"Hypnotherapy session\", 80, 60, \"a clinical hypnotherapist\"]];\nfunction draw(){const a=A[+$(\"ar\").value],p=P[a[1]],d=+$(\"du\").value;$(\"psv\").textContent=$(\"ps\").value;$(\"ap\").textContent=p[0];$(\"wy\").textContent=a[2]+(d==2?\" As it has lasted a while, we'd plan a few sessions with exercises in between.\":\"\");$(\"pr\").textContent=\"\\u00a3\"+p[1]+\", \"+p[2]+\" minutes with \"+p[3]+\".\";$(\"ok\").hidden=true}\n[\"ar\",\"du\",\"ps\"].forEach(i=>$(i).oninput=draw);\n$(\"bk\").onclick=()=>{const a=A[+$(\"ar\").value],p=P[a[1]];$(\"ok\").hidden=false;$(\"ok\").textContent=\"Booked: \"+p[0]+\", Tomorrow 10:15, 362 Banbury Road. Your form has been sent to the clinic and a confirmation is on its way by email.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Summertown Clinic</b><p>Home, Therapies, Conditions, Classes, About Us, Our Team, Fees, Contact Us</p>",
+ "changes": [
+  "A page title Google can use. The current homepage title is 'Home - Summertown Clinic', with no mention of osteopathy or Oxford.",
+  "A therapy finder, so new patients can see which of your many therapies suits them.",
+  "Online intake sent with the booking, so the first session starts with treatment.",
+  "An up to date footer. The current one reads \u00a9 2020."
+ ]
+}

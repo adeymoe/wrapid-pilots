@@ -1,0 +1,42 @@
+{
+ "slug": "brighton-vet-clinic-register-and-book",
+ "name": "Brighton Vet Clinic",
+ "site": "brightonvetclinic.co.uk",
+ "brand": {
+  "primary": "#003C44",
+  "bg": "#F8F0E4",
+  "ink": "#333333",
+  "soft": "#EFE5D4",
+  "alt": "#EFE5D4",
+  "head_font": "'Lexend',sans-serif",
+  "body_font": "'Lexend',sans-serif",
+  "fontsource": [
+   "lexend"
+  ],
+  "radius": "0px",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "400",
+  "dark": false
+ },
+ "nav": [
+  "Register Your Pet",
+  "Referrals",
+  "Client Hub",
+  "Proactive Health Plan",
+  "Pricing",
+  "About"
+ ],
+ "header_cta": "Book an appointment",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Brighton&#x27;s truly independent veterinary care</h1><p class=\"lede\">The newest independent practice in Brighton, treating dogs, cats and rabbits on Crowhurst Road in Hollingbury, just off the A27.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book an appointment</a><a class=\"btn o\" href=\"#feature\" data-new=\"registration, health plan and booking in one\">Try it now</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Brighton Vet Clinic</p><p style=\"margin:0 0 6px\">Brighton Veterinary Clinic, Sussex House, Crowhurst Road, Brighton BN1 8AF</p><p style='margin:0 0 6px'><b>01273 977330</b></p><p style='margin:0'>reception@brightonvetclinic.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book an appointment</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Why Brighton Vet Clinic</h2><div class=\"grid\"><div class=\"card\"><h3>Independent</h3><p style=\"margin:0\">Decisions made by the people delivering the care.</p></div><div class=\"card\"><h3>Compassionate care</h3><p style=\"margin:0\">A calm, welcoming space for you and your pet.</p></div><div class=\"card\"><h3>Proactive Health Plan</h3><p style=\"margin:0\">Routine care spread into a monthly payment.</p></div><div class=\"card\"><h3>Accessible</h3><p style=\"margin:0\">Fully accessible, with Level 2 BSL available.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"registration, health plan and booking in one\"><div class=\"wrap\"><h2>Register your pet, see your health plan and book</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose your pet and first visit to see a sample price and your Proactive Health Plan figure, then register and book in one step.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"sp\" style=\"margin-top:0\">Your pet</label><select id=\"sp\"><option value=\"0\">Dog</option><option value=\"1\">Cat</option><option value=\"2\">Rabbit</option></select>\n<label for=\"ag\">Age</label><select id=\"ag\"><option value=\"0\">Under 1 year</option><option value=\"1\" selected>1 to 7 years</option><option value=\"2\">8 years or older</option></select>\n<label for=\"vs\">First visit</label><select id=\"vs\"><option value=\"0\">New patient health check</option><option value=\"1\">Vaccination (first or booster)</option><option value=\"2\">Nurse consultation</option><option value=\"3\">Rabbit health check</option></select>\n<label for=\"pn\">Pet's name</label><input id=\"pn\" placeholder=\"For example, Biscuit\" autocomplete=\"off\">\n<label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin-top:14px\"><input type=\"checkbox\" id=\"hp\" style=\"width:auto\" checked> Join the health plan</label></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Your first visit</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"vt\"></p><p class=\"small\" id=\"hpt\"></p><p class=\"small\">First available: <b>Monday 5 January, Crowhurst Road</b></p><button class=\"btn\" id=\"bk\">Register and book</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p><p class=\"small muted\">Sample prices. Registration takes about a minute and your details go straight to reception.</p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Brighton Vet Clinic</h2><p>Brighton Veterinary Clinic, Sussex House, Crowhurst Road, Brighton BN1 8AF</p><p><b>01273 977330</b></p><p><a class=\"btn\" href=\"#\">Book an appointment</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const S=[[\"Dog\", 15], [\"Cat\", 13], [\"Rabbit\", 10]];const V=[[\"New patient health check\", 55, 20, \"A calm, unhurried first check in our Hollingbury clinic\"], [\"Vaccination (first or booster)\", 68, 20, \"Vaccination and full health check\"], [\"Nurse consultation\", 25, 20, \"Weight, nails, microchip or dental advice\"], [\"Rabbit health check\", 45, 20, \"Teeth, weight and diet review\"]];const PL=\"your Proactive Health Plan: vaccinations, parasite control and two health checks a year\";\nfunction draw(){const s=S[+$(\"sp\").value],v=V[+$(\"vs\").value],a=+$(\"ag\").value,hp=$(\"hp\").checked;let p=v[1];if(hp)p=Math.round(p*0.5);$(\"pr\").textContent=p?\"\\u00a3\"+p:\"Free\";$(\"vt\").textContent=v[3]+\", about \"+v[2]+\" minutes\"+(a==2?\". Senior pets get a longer check.\":a==0?\". Includes a puppy or kitten starter chat.\":\".\");$(\"hpt\").textContent=hp?\"Health plan from \\u00a3\"+(s[1]+(a==2?3:0))+\" a month: \"+PL+\". Plan members pay half for this visit.\":\"Add the health plan to spread the cost of routine care.\";$(\"ok\").hidden=true}\n[\"sp\",\"ag\",\"vs\",\"hp\"].forEach(i=>$(i).oninput=draw);$(\"hp\").onchange=draw;\n$(\"bk\").onclick=()=>{const n=$(\"pn\").value.trim()||\"your pet\";$(\"ok\").hidden=false;$(\"ok\").textContent=\"Thanks, \"+n+\" is registered and booked for Monday 5 January, Crowhurst Road. A confirmation is on its way by email.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Brighton Vet Clinic</b><p>Register Your Pet, Referrals, Client Hub, Proactive Health Plan, Pricing, About</p>",
+ "changes": [
+  "Tap to call on mobile. The phone number at the top of the current homepage can't be tapped.",
+  "A search description, so Google shows your own words under your name. The current homepage has none.",
+  "Registration, health plan and first booking in one flow, instead of three pages.",
+  "A page title that says vets in Brighton and Hollingbury."
+ ]
+}

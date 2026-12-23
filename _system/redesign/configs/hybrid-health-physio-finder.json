@@ -1,0 +1,44 @@
+{
+ "slug": "hybrid-health-physio-finder",
+ "name": "Hybrid Health",
+ "site": "hybridhealthphysio.com",
+ "brand": {
+  "primary": "#3D9BE9",
+  "bg": "#FFFFFF",
+  "ink": "#2F2E2E",
+  "soft": "#EEF5FC",
+  "alt": "#EEF5FC",
+  "head_font": "'Nunito Sans',sans-serif",
+  "body_font": "'Nunito Sans',sans-serif",
+  "fontsource": [
+   "nunito-sans"
+  ],
+  "radius": "999px",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#0B1B2B",
+  "hw": "800",
+  "dark": false
+ },
+ "nav": [
+  "Services",
+  "What We Treat",
+  "About Us",
+  "Team",
+  "RunStrong",
+  "Gift Vouchers",
+  "Blog",
+  "Contact"
+ ],
+ "header_cta": "Book an appointment",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Sports physiotherapy and rehabilitation in Bath</h1><p class=\"lede\">Recover stronger. Move better. Return to sport. Specialist sports and musculoskeletal physiotherapy on Milsom Street, with 20 years&#x27; clinical experience.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book an appointment</a><a class=\"btn o\" href=\"#feature\" data-new=\"injury finder and online intake\">Try it now</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Hybrid Health</p><p style=\"margin:0 0 6px\">Hybrid Health, 28 Milsom Street, Bath</p><p style='margin:0 0 6px'><b>01225 481717</b></p><p style='margin:0'>info@hybridhealthphysio.com</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book an appointment</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Physiotherapy that's personal to you</h2><div class=\"grid\"><div class=\"card\"><h3>Experienced care</h3><p style=\"margin:0\">Senior physiotherapists with 20 years&#x27; clinical experience.</p></div><div class=\"card\"><h3>Personalised rehab</h3><p style=\"margin:0\">Progressive exercise programmes built around your goals.</p></div><div class=\"card\"><h3>Evidence led treatment</h3><p style=\"margin:0\">Advanced VALD strength testing to track progress.</p></div><div class=\"card\"><h3>Private MRI</h3><p style=\"margin:0\">Fast access to private MRI scans with Vista Health.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"injury finder and online intake\"><div class=\"wrap\"><h2>Find the right appointment, then book</h2><p class=\"lede\" style=\"margin-bottom:18px\">Tell us where it hurts and what you want to get back to, and we&#x27;ll suggest the right appointment with a sample price and send your answers with the booking.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"ar\" style=\"margin-top:0\">Where does it hurt, or what do you need?</label><select id=\"ar\"><option value=\"0\">Knee pain</option><option value=\"1\">Back or neck pain</option><option value=\"2\">Running injury</option><option value=\"3\">After surgery</option><option value=\"4\">Tight muscles or recovery</option><option value=\"5\">Need an MRI scan?</option></select>\n<label for=\"du\">How long has it been going on?</label><select id=\"du\"><option value=\"0\">Less than 6 weeks</option><option value=\"1\">6 weeks to 3 months</option><option value=\"2\">More than 3 months</option></select>\n<label for=\"ps\">Pain today: <b id=\"psv\">5</b> out of 10</label><input id=\"ps\" type=\"range\" min=\"0\" max=\"10\" value=\"5\">\n<label for=\"gl\">What would you like to get back to?</label><input id=\"gl\" placeholder=\"For example, running, sleeping well, work\" autocomplete=\"off\"></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">We suggest</p><p class=\"big\" id=\"ap\" style=\"font-size:26px\"></p><p class=\"small\" id=\"wy\"></p><p class=\"small\" id=\"pr\"></p><p class=\"small\">Next opening: <b>Monday 5 January, 28 Milsom Street</b></p><button class=\"btn\" id=\"bk\">Book and send my form</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p><p class=\"small muted\">Sample prices. Your answers arrive with the booking, so the first session starts with treatment, not paperwork.</p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Hybrid Health</h2><p>Hybrid Health, 28 Milsom Street, Bath</p><p><b>01225 481717</b></p><p><a class=\"btn\" href=\"#\">Book an appointment</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const A=[[\"Knee pain\", 0, \"A full assessment with VALD strength testing to find the cause.\"], [\"Back or neck pain\", 0, \"Assessment, hands on treatment and a home exercise plan.\"], [\"Running injury\", 1, \"Running assessment and a return to run plan.\"], [\"After surgery\", 2, \"Structured rehab after your operation, with progress testing.\"], [\"Tight muscles or recovery\", 3, \"Sports massage to help you recover between sessions.\"], [\"Need an MRI scan?\", 0, \"Start with an assessment; we can refer you for a private MRI with Vista Health.\"]];const P=[[\"Physio initial assessment\", 75, 45, \"a senior physiotherapist\"], [\"Running assessment\", 95, 60, \"a sports physiotherapist\"], [\"Post operative rehab session\", 65, 45, \"a physiotherapist\"], [\"Sports massage\", 55, 45, \"a sports massage therapist\"]];\nfunction draw(){const a=A[+$(\"ar\").value],p=P[a[1]],d=+$(\"du\").value;$(\"psv\").textContent=$(\"ps\").value;$(\"ap\").textContent=p[0];$(\"wy\").textContent=a[2]+(d==2?\" As it has lasted a while, we'd plan a few sessions with exercises in between.\":\"\");$(\"pr\").textContent=\"\\u00a3\"+p[1]+\", \"+p[2]+\" minutes with \"+p[3]+\".\";$(\"ok\").hidden=true}\n[\"ar\",\"du\",\"ps\"].forEach(i=>$(i).oninput=draw);\n$(\"bk\").onclick=()=>{const a=A[+$(\"ar\").value],p=P[a[1]];$(\"ok\").hidden=false;$(\"ok\").textContent=\"Booked: \"+p[0]+\", Monday 5 January, 28 Milsom Street. Your form has been sent to the clinic and a confirmation is on its way by email.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Hybrid Health</b><p>Services, What We Treat, About Us, Team, RunStrong, Gift Vouchers, Blog, Contact</p>",
+ "changes": [
+  "Spelling fixed. The current homepage reads 'clinical experince' and 'Personalised Rehabilitiation'.",
+  "Tap to call on mobile. The phone number on the current homepage can't be tapped.",
+  "A real main heading for Google. The current homepage has none.",
+  "An injury finder that suggests the right appointment and sends your intake with the booking."
+ ]
+}

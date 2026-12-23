@@ -152,6 +152,47 @@ $("gv").onclick=()=>{{const [p,n,e,t]=tot();$("ok").hidden=false;$("ok").textCon
     open(os.path.join(OUT, name + ".html"), "w").write(html)
 
 
+def petreg(name, species, visits, plan, slot, book_label="Register and book"):
+    """New pet registration with a first appointment and health plan figure. Added 23 Dec 2026 for vets.
+    species: list of [label, health plan per month]. visits: list of [label, price, minutes, note].
+    plan: text naming what the health plan covers. All prices are samples."""
+    so = "".join(f'<option value="{i}">{s[0]}</option>' for i, s in enumerate(species))
+    vo = "".join(f'<option value="{i}">{v[0]}</option>' for i, v in enumerate(visits))
+    html = f'''<section class="wrap"><div class="panel grid2"><div>
+<label for="sp" style="margin-top:0">Your pet</label><select id="sp">{so}</select>
+<label for="ag">Age</label><select id="ag"><option value="0">Under 1 year</option><option value="1" selected>1 to 7 years</option><option value="2">8 years or older</option></select>
+<label for="vs">First visit</label><select id="vs">{vo}</select>
+<label for="pn">Pet's name</label><input id="pn" placeholder="For example, Biscuit" autocomplete="off">
+<label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:14px"><input type="checkbox" id="hp" style="width:auto" checked> Join the health plan</label></div>
+<div aria-live="polite"><p class="muted small" style="margin:0">Your first visit</p><p class="big" id="pr"></p><p class="small" id="vt"></p><p class="small" id="hpt"></p><p class="small">First available: <b>{slot}</b></p><button class="btn" id="bk">{book_label}</button><p id="ok" class="tag" hidden style="margin-top:12px"></p><p class="small muted">Sample prices. Registration takes about a minute and your details go straight to reception.</p></div></div></section>
+<script>
+const $=id=>document.getElementById(id);const S={json.dumps(species)};const V={json.dumps(visits)};const PL="{plan}";
+function draw(){{const s=S[+$("sp").value],v=V[+$("vs").value],a=+$("ag").value,hp=$("hp").checked;let p=v[1];if(hp)p=Math.round(p*0.5);$("pr").textContent=p?"\\u00a3"+p:"Free";$("vt").textContent=v[3]+", about "+v[2]+" minutes"+(a==2?". Senior pets get a longer check.":a==0?". Includes a puppy or kitten starter chat.":".");$("hpt").textContent=hp?"Health plan from \\u00a3"+(s[1]+(a==2?3:0))+" a month: "+PL+". Plan members pay half for this visit.":"Add the health plan to spread the cost of routine care.";$("ok").hidden=true}}
+["sp","ag","vs","hp"].forEach(i=>$(i).oninput=draw);$("hp").onchange=draw;
+$("bk").onclick=()=>{{const n=$("pn").value.trim()||"your pet";$("ok").hidden=false;$("ok").textContent="Thanks, "+n+" is registered and booked for {slot}. A confirmation is on its way by email."}};draw();
+</script>'''
+    open(os.path.join(OUT, name + ".html"), "w").write(html)
+
+
+def physio(name, areas, appts, slot, book_label="Book and send my form"):
+    """Symptom to appointment finder with a short online intake. Added 23 Dec 2026 for physio, osteopaths, chiropractors.
+    areas: list of [label, suggested appointment index, why]. appts: list of [label, price, minutes, who]. Prices are samples."""
+    ao = "".join(f'<option value="{i}">{a[0]}</option>' for i, a in enumerate(areas))
+    html = f'''<section class="wrap"><div class="panel grid2"><div>
+<label for="ar" style="margin-top:0">Where does it hurt, or what do you need?</label><select id="ar">{ao}</select>
+<label for="du">How long has it been going on?</label><select id="du"><option value="0">Less than 6 weeks</option><option value="1">6 weeks to 3 months</option><option value="2">More than 3 months</option></select>
+<label for="ps">Pain today: <b id="psv">5</b> out of 10</label><input id="ps" type="range" min="0" max="10" value="5">
+<label for="gl">What would you like to get back to?</label><input id="gl" placeholder="For example, running, sleeping well, work" autocomplete="off"></div>
+<div aria-live="polite"><p class="muted small" style="margin:0">We suggest</p><p class="big" id="ap" style="font-size:26px"></p><p class="small" id="wy"></p><p class="small" id="pr"></p><p class="small">Next opening: <b>{slot}</b></p><button class="btn" id="bk">{book_label}</button><p id="ok" class="tag" hidden style="margin-top:12px"></p><p class="small muted">Sample prices. Your answers arrive with the booking, so the first session starts with treatment, not paperwork.</p></div></div></section>
+<script>
+const $=id=>document.getElementById(id);const A={json.dumps(areas)};const P={json.dumps(appts)};
+function draw(){{const a=A[+$("ar").value],p=P[a[1]],d=+$("du").value;$("psv").textContent=$("ps").value;$("ap").textContent=p[0];$("wy").textContent=a[2]+(d==2?" As it has lasted a while, we'd plan a few sessions with exercises in between.":"");$("pr").textContent="\\u00a3"+p[1]+", "+p[2]+" minutes with "+p[3]+".";$("ok").hidden=true}}
+["ar","du","ps"].forEach(i=>$(i).oninput=draw);
+$("bk").onclick=()=>{{const a=A[+$("ar").value],p=P[a[1]];$("ok").hidden=false;$("ok").textContent="Booked: "+p[0]+", {slot}. Your form has been sent to the clinic and a confirmation is on its way by email."}};draw();
+</script>'''
+    open(os.path.join(OUT, name + ".html"), "w").write(html)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     planner("lpa", ["Islington, near Old Street and Barbican"],
@@ -285,4 +326,48 @@ if __name__ == "__main__":
             ["Friends pamper evening", 75, 2, "express facial and massage, priced per person"]],
            [["Add LPG Endermologie", 45], ["Gel manicure", 30], ["Eye treatment", 20]],
            "Tuesday 6 January, Ampthill")
+    petreg("bathvet",
+           [["Dog", 14], ["Cat", 12], ["Rabbit", 9], ["Small pet", 7]],
+           [["Health check and register", 49, 15, "A full nose to tail check with one of our vets"],
+            ["Vaccination (first or booster)", 62, 15, "Vaccination and health check"],
+            ["Nurse clinic: nails, weight or microchip", 18, 20, "A relaxed visit with Sarah or Joy"],
+            ["Neutering consultation", 0, 15, "Free chat about spaying or castration"]],
+           "yearly vaccinations, flea and worm treatment and a twice yearly check",
+           "Monday 5 January, Julian Road surgery")
+    petreg("stationhouse",
+           [["Dog", 15], ["Cat", 13], ["Rabbit", 9], ["Small pet", 7]],
+           [["New pet health check", 52, 15, "A full health check with one of our vets"],
+            ["Vaccination (first or booster)", 65, 15, "Vaccination and health check"],
+            ["Nurse clinic", 20, 20, "Nails, weight checks, microchips and advice"],
+            ["Puppy or kitten first visit", 45, 20, "First vaccination and a starter chat"]],
+           "vaccinations, parasite control, a six monthly check and discounts in the practice",
+           "Tuesday 6 January, near Malton")
+    petreg("brightonvet",
+           [["Dog", 15], ["Cat", 13], ["Rabbit", 10]],
+           [["New patient health check", 55, 20, "A calm, unhurried first check in our Hollingbury clinic"],
+            ["Vaccination (first or booster)", 68, 20, "Vaccination and full health check"],
+            ["Nurse consultation", 25, 20, "Weight, nails, microchip or dental advice"],
+            ["Rabbit health check", 45, 20, "Teeth, weight and diet review"]],
+           "your Proactive Health Plan: vaccinations, parasite control and two health checks a year",
+           "Monday 5 January, Crowhurst Road")
+    physio("summertown",
+           [["Back pain", 0, "Osteopathy is our most booked treatment for back pain."],
+            ["Neck, shoulder or headaches", 0, "Osteopathy with gentle neck and shoulder work."],
+            ["Sports or running injury", 1, "Sports massage plus a strength plan, with an osteopath if needed."],
+            ["Baby or child (cranial)", 2, "Gentle cranial osteopathy for babies and children."],
+            ["Stress, sleep or anxiety", 3, "Clinical hypnotherapy or counselling with our mind team."],
+            ["Not sure, I'd like advice", 0, "Start with an osteopath, who will suggest the right therapy."]],
+           [["Osteopathy first appointment", 70, 45, "an osteopath"], ["Sports massage", 60, 60, "a sports massage therapist"],
+            ["Cranial osteopathy", 65, 45, "a cranial osteopath"], ["Hypnotherapy session", 80, 60, "a clinical hypnotherapist"]],
+           "Tomorrow 10:15, 362 Banbury Road")
+    physio("hybridhealth",
+           [["Knee pain", 0, "A full assessment with VALD strength testing to find the cause."],
+            ["Back or neck pain", 0, "Assessment, hands on treatment and a home exercise plan."],
+            ["Running injury", 1, "Running assessment and a return to run plan."],
+            ["After surgery", 2, "Structured rehab after your operation, with progress testing."],
+            ["Tight muscles or recovery", 3, "Sports massage to help you recover between sessions."],
+            ["Need an MRI scan?", 0, "Start with an assessment; we can refer you for a private MRI with Vista Health."]],
+           [["Physio initial assessment", 75, 45, "a senior physiotherapist"], ["Running assessment", 95, 60, "a sports physiotherapist"],
+            ["Post operative rehab session", 65, 45, "a physiotherapist"], ["Sports massage", 55, 45, "a sports massage therapist"]],
+           "Monday 5 January, 28 Milsom Street")
     print(sorted(os.listdir(OUT)))
