@@ -193,6 +193,52 @@ $("bk").onclick=()=>{{const a=A[+$("ar").value],p=P[a[1]];$("ok").hidden=false;$
     open(os.path.join(OUT, name + ".html"), "w").write(html)
 
 
+def garage(name, services, sizes, extras, slot, book_label="Book this in"):
+    """MOT and service booking with an instant sample price. Added 24 Dec 2026 for garages.
+    services: list of [label, price, hours, note]. sizes: list of [label, price added]. extras: list of [label, price]. Prices are samples."""
+    so = "".join(f'<option value="{i}">{v[0]}</option>' for i, v in enumerate(services))
+    zo = "".join(f'<option value="{i}">{z[0]}</option>' for i, z in enumerate(sizes))
+    xo = "".join(f'<label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0"><input type="checkbox" class="gx" value="{i}" style="width:auto"> {x[0]} (+\u00a3{x[1]})</label>' for i, x in enumerate(extras))
+    html = f'''<section class="wrap"><div class="panel grid2"><div>
+<label for="rg" style="margin-top:0">Registration</label><input id="rg" placeholder="For example, SA21 ABC" autocomplete="off" style="text-transform:uppercase">
+<label for="sv">What does the car need?</label><select id="sv">{so}</select>
+<label for="sz">Engine size</label><select id="sz">{zo}</select>
+<p style="margin:12px 0 4px;font-weight:600;font-size:14px">Add on</p>{xo}
+<label for="wt">Drop off or wait</label><select id="wt"><option value="0">Drop off in the morning</option><option value="1">Wait while it's done</option></select></div>
+<div aria-live="polite"><p class="muted small" style="margin:0">Your price</p><p class="big" id="pr"></p><p class="small" id="nt"></p><p class="small">Next slot: <b>{slot}</b></p><button class="btn" id="bk">{book_label}</button><p id="ok" class="tag" hidden style="margin-top:12px"></p><p class="small muted">Sample prices. The quote is fixed before any work starts, and we call you if anything else turns up.</p></div></div></section>
+<script>
+const $=id=>document.getElementById(id);const V={json.dumps(services)};const Z={json.dumps(sizes)};const X={json.dumps(extras)};const M=x=>Number.isInteger(Math.round(x*100)/100)?Math.round(x):(Math.round(x*100)/100).toFixed(2);
+function tot(){{const v=V[+$("sv").value],z=Z[+$("sz").value];let p=v[1]+(v[1]>60?z[1]:0);document.querySelectorAll(".gx").forEach(c=>{{if(c.checked)p+=X[+c.value][1]}});return [v,p]}}
+function draw(){{const [v,p]=tot();$("pr").textContent="\\u00a3"+M(p);$("nt").textContent=v[3]+" About "+v[2]+(v[2]==1?" hour":" hours")+($("wt").value=="1"&&v[2]>1.5?". This one is best as a drop off.":".");$("ok").hidden=true}}
+["sv","sz","wt"].forEach(i=>$(i).oninput=draw);document.querySelectorAll(".gx").forEach(c=>c.onchange=draw);
+$("bk").onclick=()=>{{const [v,p]=tot();const r=$("rg").value.trim().toUpperCase()||"your car";$("ok").hidden=false;$("ok").textContent="Booked: "+v[0]+" for "+r+", {slot}, \\u00a3"+M(p)+". A confirmation is on its way by text and email."}};draw();
+</script>'''
+    open(os.path.join(OUT, name + ".html"), "w").write(html)
+
+
+def gym(name, days, plans, trial_label="Book a free trial"):
+    """Class timetable with trial booking and a membership picker. Added 24 Dec 2026 for gyms and studios.
+    days: {day: [[time, class, room or coach, spaces left], ...]}. plans: list of [label, price, per, note]. Prices are samples."""
+    dk = list(days.keys())
+    tabs = "".join(f'<button type="button" class="btn o gd" data-d="{d}" style="padding:7px 12px;font-size:13px">{d[:3]}</button>' for d in dk)
+    po = "".join(f'<option value="{i}">{p[0]}</option>' for i, p in enumerate(plans))
+    html = f'''<section class="wrap"><div class="panel grid2"><div>
+<p style="margin:0 0 8px;font-weight:600;font-size:14px">Class timetable</p><div style="display:flex;gap:6px;flex-wrap:wrap">{tabs}</div>
+<div id="tl" style="margin-top:12px"></div></div>
+<div aria-live="polite"><label for="pl" style="margin-top:0">Membership</label><select id="pl">{po}</select><p class="big" id="pp"></p><p class="small" id="pn"></p>
+<p class="small">Your trial: <b id="tc">pick a class on the left</b></p><button class="btn" id="bk">{trial_label}</button><p id="ok" class="tag" hidden style="margin-top:12px"></p><p class="small muted">Sample timetable and prices. The trial is free, and you can join from your phone straight after.</p></div></div></section>
+<script>
+const $=id=>document.getElementById(id);const D={json.dumps(days)};const P={json.dumps(plans)};const M=x=>Number.isInteger(x)?x:x.toFixed(2);let cur="{dk[0]}",pick=null;
+function tl(){{document.querySelectorAll(".gd").forEach(b=>b.style.background=b.dataset.d==cur?"var(--p)":"transparent");document.querySelectorAll(".gd").forEach(b=>b.style.color=b.dataset.d==cur?"var(--btnink)":"var(--p)");
+$("tl").innerHTML=D[cur].map((c,i)=>'<label style="display:flex;gap:10px;align-items:center;font-weight:400;margin:6px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px"><input type="radio" name="gc" value="'+i+'" style="width:auto"><span><b>'+c[0]+'</b> '+c[1]+'<br><span class="small muted">'+c[2]+', '+(c[3]>0?c[3]+" spaces left":"waiting list")+'</span></span></label>').join("");
+document.querySelectorAll("input[name=gc]").forEach(r=>r.onchange=()=>{{const c=D[cur][+r.value];pick=cur+" "+c[0]+", "+c[1];$("tc").textContent=pick;$("ok").hidden=true}})}}
+function pl(){{const p=P[+$("pl").value];$("pp").textContent="\\u00a3"+M(p[1])+" "+p[2];$("pn").textContent=p[3];$("ok").hidden=true}}
+document.querySelectorAll(".gd").forEach(b=>b.onclick=()=>{{cur=b.dataset.d;tl()}});$("pl").oninput=pl;
+$("bk").onclick=()=>{{$("ok").hidden=false;$("ok").textContent=pick?"You're booked in for "+pick+". We'll text you a reminder and meet you at reception.":"Pick a class from the timetable first, then book your free trial."}};tl();pl();
+</script>'''
+    open(os.path.join(OUT, name + ".html"), "w").write(html)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     planner("lpa", ["Islington, near Old Street and Barbican"],
@@ -370,4 +416,58 @@ if __name__ == "__main__":
            [["Physio initial assessment", 75, 45, "a senior physiotherapist"], ["Running assessment", 95, 60, "a sports physiotherapist"],
             ["Post operative rehab session", 65, 45, "a physiotherapist"], ["Sports massage", 55, 45, "a sports massage therapist"]],
            "Monday 5 January, 28 Milsom Street")
+    garage("sunnyside",
+           [["Full service", 189, 3, "Oil, filters, plugs where due and a full safety check."], ["Interim service", 129, 2, "Oil and filter change with a safety check."],
+            ["MOT preparation check", 45, 1, "We check and fix what would fail before your MOT."], ["Clutch replacement", 495, 6, "Parts and labour for most cars, quote fixed before we start."],
+            ["Diagnostics", 55, 1, "Fault codes read and explained, with a fixed quote for the repair."]],
+           [["Up to 1.6 litres", 0], ["1.6 to 2.0 litres", 20], ["Over 2.0 litres or van", 45]],
+           [["Air conditioning regas", 65], ["Brake fluid change", 45], ["Wheel alignment check", 30]],
+           "Monday 5 January, 8.30am, 22 Gordon Street")
+    garage("lochrin",
+           [["Annual service", 144, 3, "Our full annual service, not just an inspection, with a written report."], ["Engine service", 105, 2, "Engine oil, filters and checks to the manufacturer schedule."],
+            ["Oil service", 85, 1, "Oil and oil filter change with a quick check over."], ["MOT", 54.85, 1, "MOT while you wait at our Tollcross test centre."],
+            ["ADAS calibration", 180, 2, "Camera and sensor calibration after a windscreen or alignment job."]],
+           [["Up to 1.6 litres", 0], ["1.6 to 2.0 litres", 25], ["Over 2.0 litres", 50]],
+           [["Add an MOT", 45], ["Winter check", 25], ["Laser tracking", 40]],
+           "Monday 5 January, 8am, Lochrin Place")
+    garage("mhautos",
+           [["Full service", 199, 3, "Serviced to manufacturer specification, based on age and mileage."], ["Interim service", 139, 2, "Oil, filter and safety checks between full services."],
+            ["MOT test", 54.85, 1, "Class 4 MOT at our Corstorphine workshop."], ["Wheel alignment", 49, 1, "Alignment check and adjustment with a printout."],
+            ["EV health check", 79, 1, "Battery and systems check by our EV technicians."]],
+           [["Up to 1.6 litres or EV", 0], ["1.6 to 2.0 litres", 20], ["Over 2.0 litres or van", 40]],
+           [["Add an MOT", 45], ["Air conditioning regas", 60], ["Courtesy car", 0]],
+           "Monday 5 January, 8am, St Ninians Drive")
+    garage("cumming",
+           [["Full service", 179, 3, "Bosch Car Service full service with a stamped service book."], ["Interim service", 119, 2, "Oil, filter and safety check between full services."],
+            ["MOT test", 54.85, 1, "MOT testing at our Pollokshaws test centre."], ["Engine diagnostics", 60, 1, "Engine management fault codes read and explained."],
+            ["Tyres and exhaust check", 0, 1, "Free check with a fixed quote for anything needed."]],
+           [["Up to 1.6 litres", 0], ["1.6 to 2.0 litres", 20], ["Over 2.0 litres", 40]],
+           [["Add an MOT", 45], ["Pick up and delivery", 20], ["Air conditioning regas", 60]],
+           "Monday 5 January, 8.30am, Cogan Street")
+    gym("citypark",
+        {"Monday": [["6:30am", "Shift", "Shift studio", 4], ["12:15pm", "Lift (female only group PT)", "Lift studio", 2], ["6:00pm", "Reformer", "Reformer studio", 0], ["7:15pm", "Recover yoga", "Recover studio", 6]],
+         "Tuesday": [["7:00am", "Lift (female only group PT)", "Lift studio", 3], ["12:15pm", "Shift", "Shift studio", 5], ["6:30pm", "Mat Pilates", "Recover studio", 4]],
+         "Wednesday": [["6:30am", "Shift", "Shift studio", 2], ["6:00pm", "Lift (female only group PT)", "Lift studio", 1], ["7:15pm", "Reformer", "Reformer studio", 3]],
+         "Thursday": [["7:00am", "Reformer", "Reformer studio", 2], ["12:15pm", "Shift", "Shift studio", 6], ["6:30pm", "Recover yoga", "Recover studio", 5]],
+         "Saturday": [["9:00am", "Shift", "Shift studio", 3], ["10:15am", "Mat Pilates", "Recover studio", 4]]},
+        [["Gym membership", 32, "a month", "Rolling monthly, main gym and studios when sessions aren't running."], ["Wellness membership", 45, "a month", "Gym plus Shift, Recover and Mat Pilates classes."],
+         ["Female only group PT", 99, "a month", "Lift sessions with a coach, three times a week."], ["121 personal training", 40, "a session", "One to one with a Level 3 personal trainer."]])
+    gym("mkhealthhub",
+        {"Monday": [["6:30am", "Small group PT", "Snowhill, Birmingham", 3], ["12:30pm", "Reformer Pilates", "MK Reformed, Snowhill", 2], ["6:00pm", "Small group PT", "Cranmore, Solihull", 4]],
+         "Tuesday": [["7:00am", "Small group PT", "Cranmore, Solihull", 2], ["12:30pm", "Small group PT", "Snowhill, Birmingham", 5], ["6:30pm", "Reformer Pilates", "MK Reformed, Snowhill", 0]],
+         "Wednesday": [["6:30am", "Small group PT", "Snowhill, Birmingham", 2], ["6:00pm", "Small group PT", "Cranmore, Solihull", 3]],
+         "Thursday": [["7:00am", "Reformer Pilates", "MK Reformed, Snowhill", 4], ["12:30pm", "Small group PT", "Snowhill, Birmingham", 3], ["6:30pm", "Small group PT", "Cranmore, Solihull", 2]],
+         "Saturday": [["8:30am", "Small group PT", "Snowhill, Birmingham", 5], ["9:30am", "Small group PT", "Cranmore, Solihull", 4]]},
+        [["6 week challenge", 199, "for 6 weeks", "Small group PT with nutrition coaching, at either hub."], ["Small group PT", 179, "a month", "Unlimited small group sessions at Birmingham or Solihull."],
+         ["Reformer Pilates", 99, "a month", "Eight reformer classes a month at MK Reformed."], ["1 to 1 personal training", 55, "a session", "One to one with your own coach."]],
+        trial_label="Book a free taster session")
+    gym("unique1",
+        {"Monday": [["6:30am", "Spin", "Studio", 6], ["12:30pm", "Circuits", "Studio", 4], ["6:30pm", "Boxfit", "Studio", 3], ["7:30pm", "Legs, bums and tums", "Studio", 5]],
+         "Tuesday": [["7:00am", "HIIT", "Studio", 5], ["6:30pm", "Spin", "Studio", 2], ["7:30pm", "Kettlebells", "Studio", 4]],
+         "Wednesday": [["6:30am", "Spin", "Studio", 3], ["6:30pm", "Circuits", "Studio", 0], ["7:30pm", "Yoga", "Studio", 6]],
+         "Thursday": [["7:00am", "HIIT", "Studio", 4], ["6:30pm", "Boxfit", "Studio", 5], ["7:30pm", "Spin", "Studio", 3]],
+         "Saturday": [["9:00am", "Circuits", "Studio", 6], ["10:00am", "Spin", "Studio", 4]]},
+        [["1 month", 35, "a month", "No contract, no joining fee. All equipment, classes and changing rooms."], ["1 year", 300, "a year", "Twelve months for the price of about eight and a half."],
+         ["1 week", 15, "a week", "Try us for a week with full access."], ["1 day", 7.5, "a day", "A single visit, all equipment included."]],
+        trial_label="Book a free class")
     print(sorted(os.listdir(OUT)))

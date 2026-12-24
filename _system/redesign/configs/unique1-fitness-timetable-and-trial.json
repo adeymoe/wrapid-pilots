@@ -1,0 +1,45 @@
+{
+ "slug": "unique1-fitness-timetable-and-trial",
+ "name": "Unique 1 Health & Fitness",
+ "site": "unique1fitness.co.uk",
+ "brand": {
+  "primary": "#2991D6",
+  "bg": "#FFFFFF",
+  "ink": "#444444",
+  "soft": "#EEF6FC",
+  "alt": "#EEF6FC",
+  "head_font": "'Anton',sans-serif",
+  "body_font": "'Roboto',sans-serif",
+  "fontsource": [
+   "anton",
+   "roboto"
+  ],
+  "radius": "5px",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "400",
+  "dark": false
+ },
+ "nav": [
+  "Home",
+  "About",
+  "Equipment",
+  "Supplements",
+  "Memberships",
+  "Gallery",
+  "News",
+  "Contact"
+ ],
+ "header_cta": "Sign up now",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>A real gym in Sutton Coldfield, no contract and no joining fee</h1><p class=\"lede\">Over 4,800 sq ft of Precor, Concept II and TechnoGym kit, more than 2 tonnes of plates, a dedicated leg room and 25 classes a week at Reddicap Trading Estate.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Sign up now</a><a class=\"btn o\" href=\"#feature\" data-new=\"timetable and free class\">Try it now</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Unique 1 Health &amp; Fitness</p><p style=\"margin:0 0 6px\">Unique 1 Health &amp; Fitness, 1 Reddicap Trading Estate, Sutton Coldfield B75 7BU</p><p style='margin:0 0 6px'><b>0121 378 3939</b></p><p style='margin:0'>info@unique1fitness.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Sign up now</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Why Unique 1</h2><div class=\"grid\"><div class=\"card\"><h3>Equipment</h3><p style=\"margin:0\">Precor, Concept II and TechnoGym machines.</p></div><div class=\"card\"><h3>Classes</h3><p style=\"margin:0\">25 classes a week, included in membership.</p></div><div class=\"card\"><h3>Personal training</h3><p style=\"margin:0\">Trainers on site, seven days a week.</p></div><div class=\"card\"><h3>Supplement bar</h3><p style=\"margin:0\">Pre and post workout fuel on the way out.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"timetable and free class\"><div class=\"wrap\"><h2>See the class timetable and book a free class</h2><p class=\"lede\" style=\"margin-bottom:18px\">Pick a day, choose a class and book a free first visit, with every membership price shown alongside.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<p style=\"margin:0 0 8px;font-weight:600;font-size:14px\">Class timetable</p><div style=\"display:flex;gap:6px;flex-wrap:wrap\"><button type=\"button\" class=\"btn o gd\" data-d=\"Monday\" style=\"padding:7px 12px;font-size:13px\">Mon</button><button type=\"button\" class=\"btn o gd\" data-d=\"Tuesday\" style=\"padding:7px 12px;font-size:13px\">Tue</button><button type=\"button\" class=\"btn o gd\" data-d=\"Wednesday\" style=\"padding:7px 12px;font-size:13px\">Wed</button><button type=\"button\" class=\"btn o gd\" data-d=\"Thursday\" style=\"padding:7px 12px;font-size:13px\">Thu</button><button type=\"button\" class=\"btn o gd\" data-d=\"Saturday\" style=\"padding:7px 12px;font-size:13px\">Sat</button></div>\n<div id=\"tl\" style=\"margin-top:12px\"></div></div>\n<div aria-live=\"polite\"><label for=\"pl\" style=\"margin-top:0\">Membership</label><select id=\"pl\"><option value=\"0\">1 month</option><option value=\"1\">1 year</option><option value=\"2\">1 week</option><option value=\"3\">1 day</option></select><p class=\"big\" id=\"pp\"></p><p class=\"small\" id=\"pn\"></p>\n<p class=\"small\">Your trial: <b id=\"tc\">pick a class on the left</b></p><button class=\"btn\" id=\"bk\">Book a free class</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p><p class=\"small muted\">Sample timetable and prices. The trial is free, and you can join from your phone straight after.</p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Unique 1 Health &amp; Fitness</h2><p>Unique 1 Health &amp; Fitness, 1 Reddicap Trading Estate, Sutton Coldfield B75 7BU</p><p><b>0121 378 3939</b></p><p><a class=\"btn\" href=\"#\">Sign up now</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const D={\"Monday\": [[\"6:30am\", \"Spin\", \"Studio\", 6], [\"12:30pm\", \"Circuits\", \"Studio\", 4], [\"6:30pm\", \"Boxfit\", \"Studio\", 3], [\"7:30pm\", \"Legs, bums and tums\", \"Studio\", 5]], \"Tuesday\": [[\"7:00am\", \"HIIT\", \"Studio\", 5], [\"6:30pm\", \"Spin\", \"Studio\", 2], [\"7:30pm\", \"Kettlebells\", \"Studio\", 4]], \"Wednesday\": [[\"6:30am\", \"Spin\", \"Studio\", 3], [\"6:30pm\", \"Circuits\", \"Studio\", 0], [\"7:30pm\", \"Yoga\", \"Studio\", 6]], \"Thursday\": [[\"7:00am\", \"HIIT\", \"Studio\", 4], [\"6:30pm\", \"Boxfit\", \"Studio\", 5], [\"7:30pm\", \"Spin\", \"Studio\", 3]], \"Saturday\": [[\"9:00am\", \"Circuits\", \"Studio\", 6], [\"10:00am\", \"Spin\", \"Studio\", 4]]};const P=[[\"1 month\", 35, \"a month\", \"No contract, no joining fee. All equipment, classes and changing rooms.\"], [\"1 year\", 300, \"a year\", \"Twelve months for the price of about eight and a half.\"], [\"1 week\", 15, \"a week\", \"Try us for a week with full access.\"], [\"1 day\", 7.5, \"a day\", \"A single visit, all equipment included.\"]];const M=x=>Number.isInteger(x)?x:x.toFixed(2);let cur=\"Monday\",pick=null;\nfunction tl(){document.querySelectorAll(\".gd\").forEach(b=>b.style.background=b.dataset.d==cur?\"var(--p)\":\"transparent\");document.querySelectorAll(\".gd\").forEach(b=>b.style.color=b.dataset.d==cur?\"var(--btnink)\":\"var(--p)\");\n$(\"tl\").innerHTML=D[cur].map((c,i)=>'<label style=\"display:flex;gap:10px;align-items:center;font-weight:400;margin:6px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px\"><input type=\"radio\" name=\"gc\" value=\"'+i+'\" style=\"width:auto\"><span><b>'+c[0]+'</b> '+c[1]+'<br><span class=\"small muted\">'+c[2]+', '+(c[3]>0?c[3]+\" spaces left\":\"waiting list\")+'</span></span></label>').join(\"\");\ndocument.querySelectorAll(\"input[name=gc]\").forEach(r=>r.onchange=()=>{const c=D[cur][+r.value];pick=cur+\" \"+c[0]+\", \"+c[1];$(\"tc\").textContent=pick;$(\"ok\").hidden=true})}\nfunction pl(){const p=P[+$(\"pl\").value];$(\"pp\").textContent=\"\\u00a3\"+M(p[1])+\" \"+p[2];$(\"pn\").textContent=p[3];$(\"ok\").hidden=true}\ndocument.querySelectorAll(\".gd\").forEach(b=>b.onclick=()=>{cur=b.dataset.d;tl()});$(\"pl\").oninput=pl;\n$(\"bk\").onclick=()=>{$(\"ok\").hidden=false;$(\"ok\").textContent=pick?\"You're booked in for \"+pick+\". We'll text you a reminder and meet you at reception.\":\"Pick a class from the timetable first, then book your free trial.\"};tl();pl();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Unique 1 Health &amp; Fitness</b><p>Home, About, Equipment, Supplements, Memberships, Gallery, News, Contact</p>",
+ "changes": [
+  "Up to date news. The first story under Recent News on the current homepage is still 'Gym Closure due to Coronavirus'.",
+  "Spelling fixed in the top banner, which currently reads 'Afforable Memberships Available Now'.",
+  "Your 25 classes a week on a timetable, with a free class booked online.",
+  "A main heading and search description for Google. The current homepage has neither."
+ ]
+}

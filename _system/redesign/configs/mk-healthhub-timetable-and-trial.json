@@ -1,0 +1,44 @@
+{
+ "slug": "mk-healthhub-timetable-and-trial",
+ "name": "MK Healthhub",
+ "site": "mkhealthhub.co.uk",
+ "brand": {
+  "primary": "#CC3366",
+  "bg": "#FFFFFF",
+  "ink": "#16163F",
+  "soft": "#F8EAF0",
+  "alt": "#F8EAF0",
+  "head_font": "'Bebas Neue',sans-serif",
+  "body_font": "'Roboto',sans-serif",
+  "fontsource": [
+   "bebas-neue",
+   "roboto"
+  ],
+  "radius": "0px",
+  "btn_case": "uppercase",
+  "btn_track": "1px",
+  "btnink": "#fff",
+  "hw": "400",
+  "dark": false
+ },
+ "nav": [
+  "Personal Training",
+  "Reformer Pilates",
+  "Hubs",
+  "Join Us",
+  "Retreats",
+  "Our Partners",
+  "Blog"
+ ],
+ "header_cta": "Join us",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Elite personal training in Birmingham and Solihull</h1><p class=\"lede\">Small group. Big results. Expert led personal training and boutique fitness at our Snowhill and Cranmore hubs, with Reformer Pilates at MK Reformed.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Join us</a><a class=\"btn o\" href=\"#feature\" data-new=\"timetable, no app needed\">See classes and book a taster</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">MK Healthhub</p><p style=\"margin:0 0 6px\">MK Healthhub, Three Snowhill, Birmingham B4 6GA and Cranmore Place, Solihull B90 4RZ</p><p style='margin:0 0 6px'><b>0121 704 0593</b></p><p style='margin:0'>info@mkhealthhub.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Join us</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Train with MK</h2><div class=\"grid\"><div class=\"card\"><h3>Small group personal training</h3><p style=\"margin:0\">Coached sessions in small groups.</p></div><div class=\"card\"><h3>1 to 1 personal training</h3><p style=\"margin:0\">Your own coach and plan.</p></div><div class=\"card\"><h3>MK Reformed</h3><p style=\"margin:0\">Reformer Pilates in Birmingham.</p></div><div class=\"card\"><h3>Retreats</h3><p style=\"margin:0\">Training and wellbeing retreats abroad.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"timetable, no app needed\"><div class=\"wrap\"><h2>See classes and book a taster</h2><p class=\"lede\" style=\"margin-bottom:18px\">Pick a day to see sessions at both hubs, choose one and book a free taster from the site, with membership prices alongside. No app needed.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<p style=\"margin:0 0 8px;font-weight:600;font-size:14px\">Class timetable</p><div style=\"display:flex;gap:6px;flex-wrap:wrap\"><button type=\"button\" class=\"btn o gd\" data-d=\"Monday\" style=\"padding:7px 12px;font-size:13px\">Mon</button><button type=\"button\" class=\"btn o gd\" data-d=\"Tuesday\" style=\"padding:7px 12px;font-size:13px\">Tue</button><button type=\"button\" class=\"btn o gd\" data-d=\"Wednesday\" style=\"padding:7px 12px;font-size:13px\">Wed</button><button type=\"button\" class=\"btn o gd\" data-d=\"Thursday\" style=\"padding:7px 12px;font-size:13px\">Thu</button><button type=\"button\" class=\"btn o gd\" data-d=\"Saturday\" style=\"padding:7px 12px;font-size:13px\">Sat</button></div>\n<div id=\"tl\" style=\"margin-top:12px\"></div></div>\n<div aria-live=\"polite\"><label for=\"pl\" style=\"margin-top:0\">Membership</label><select id=\"pl\"><option value=\"0\">6 week challenge</option><option value=\"1\">Small group PT</option><option value=\"2\">Reformer Pilates</option><option value=\"3\">1 to 1 personal training</option></select><p class=\"big\" id=\"pp\"></p><p class=\"small\" id=\"pn\"></p>\n<p class=\"small\">Your trial: <b id=\"tc\">pick a class on the left</b></p><button class=\"btn\" id=\"bk\">Book a free taster session</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p><p class=\"small muted\">Sample timetable and prices. The trial is free, and you can join from your phone straight after.</p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit MK Healthhub</h2><p>MK Healthhub, Three Snowhill, Birmingham B4 6GA and Cranmore Place, Solihull B90 4RZ</p><p><b>0121 704 0593</b></p><p><a class=\"btn\" href=\"#\">Join us</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const D={\"Monday\": [[\"6:30am\", \"Small group PT\", \"Snowhill, Birmingham\", 3], [\"12:30pm\", \"Reformer Pilates\", \"MK Reformed, Snowhill\", 2], [\"6:00pm\", \"Small group PT\", \"Cranmore, Solihull\", 4]], \"Tuesday\": [[\"7:00am\", \"Small group PT\", \"Cranmore, Solihull\", 2], [\"12:30pm\", \"Small group PT\", \"Snowhill, Birmingham\", 5], [\"6:30pm\", \"Reformer Pilates\", \"MK Reformed, Snowhill\", 0]], \"Wednesday\": [[\"6:30am\", \"Small group PT\", \"Snowhill, Birmingham\", 2], [\"6:00pm\", \"Small group PT\", \"Cranmore, Solihull\", 3]], \"Thursday\": [[\"7:00am\", \"Reformer Pilates\", \"MK Reformed, Snowhill\", 4], [\"12:30pm\", \"Small group PT\", \"Snowhill, Birmingham\", 3], [\"6:30pm\", \"Small group PT\", \"Cranmore, Solihull\", 2]], \"Saturday\": [[\"8:30am\", \"Small group PT\", \"Snowhill, Birmingham\", 5], [\"9:30am\", \"Small group PT\", \"Cranmore, Solihull\", 4]]};const P=[[\"6 week challenge\", 199, \"for 6 weeks\", \"Small group PT with nutrition coaching, at either hub.\"], [\"Small group PT\", 179, \"a month\", \"Unlimited small group sessions at Birmingham or Solihull.\"], [\"Reformer Pilates\", 99, \"a month\", \"Eight reformer classes a month at MK Reformed.\"], [\"1 to 1 personal training\", 55, \"a session\", \"One to one with your own coach.\"]];const M=x=>Number.isInteger(x)?x:x.toFixed(2);let cur=\"Monday\",pick=null;\nfunction tl(){document.querySelectorAll(\".gd\").forEach(b=>b.style.background=b.dataset.d==cur?\"var(--p)\":\"transparent\");document.querySelectorAll(\".gd\").forEach(b=>b.style.color=b.dataset.d==cur?\"var(--btnink)\":\"var(--p)\");\n$(\"tl\").innerHTML=D[cur].map((c,i)=>'<label style=\"display:flex;gap:10px;align-items:center;font-weight:400;margin:6px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px\"><input type=\"radio\" name=\"gc\" value=\"'+i+'\" style=\"width:auto\"><span><b>'+c[0]+'</b> '+c[1]+'<br><span class=\"small muted\">'+c[2]+', '+(c[3]>0?c[3]+\" spaces left\":\"waiting list\")+'</span></span></label>').join(\"\");\ndocument.querySelectorAll(\"input[name=gc]\").forEach(r=>r.onchange=()=>{const c=D[cur][+r.value];pick=cur+\" \"+c[0]+\", \"+c[1];$(\"tc\").textContent=pick;$(\"ok\").hidden=true})}\nfunction pl(){const p=P[+$(\"pl\").value];$(\"pp\").textContent=\"\\u00a3\"+M(p[1])+\" \"+p[2];$(\"pn\").textContent=p[3];$(\"ok\").hidden=true}\ndocument.querySelectorAll(\".gd\").forEach(b=>b.onclick=()=>{cur=b.dataset.d;tl()});$(\"pl\").oninput=pl;\n$(\"bk\").onclick=()=>{$(\"ok\").hidden=false;$(\"ok\").textContent=pick?\"You're booked in for \"+pick+\". We'll text you a reminder and meet you at reception.\":\"Pick a class from the timetable first, then book your free trial.\"};tl();pl();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>MK Healthhub</b><p>Personal Training, Reformer Pilates, Hubs, Join Us, Retreats, Our Partners, Blog</p>",
+ "changes": [
+  "Your timetable on the website. The current site sends visitors to the MK app to see timetables and book.",
+  "A free taster booked in two taps, without downloading anything.",
+  "Prices for each membership shown together, next to your 6 week challenge.",
+  "Both hubs on one timetable, so visitors pick the nearest."
+ ]
+}

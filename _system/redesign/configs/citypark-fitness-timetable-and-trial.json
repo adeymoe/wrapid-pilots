@@ -1,0 +1,43 @@
+{
+ "slug": "citypark-fitness-timetable-and-trial",
+ "name": "Citypark Fitness",
+ "site": "cityparkfitness.co.uk",
+ "brand": {
+  "primary": "#111111",
+  "bg": "#FFFFFF",
+  "ink": "#000000",
+  "soft": "#F1F1F1",
+  "alt": "#F1F1F1",
+  "head_font": "'Barlow Condensed',sans-serif",
+  "body_font": "'Barlow',sans-serif",
+  "fontsource": [
+   "barlow-condensed",
+   "barlow"
+  ],
+  "radius": "0px",
+  "btn_case": "uppercase",
+  "btn_track": "1px",
+  "btnink": "#fff",
+  "hw": "600",
+  "dark": false
+ },
+ "nav": [
+  "Home",
+  "About Us",
+  "Become a PT",
+  "Free Healthy Recipes",
+  "Memberships",
+  "Contact Us"
+ ],
+ "header_cta": "Join now",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Glasgow&#x27;s leading independent gym</h1><p class=\"lede\">Three ways to move, one place to thrive. Lift, Shift and Recover across five gym areas at City Park on Alexandra Parade, with Level 3 personal trainers on site.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Join now</a><a class=\"btn o\" href=\"#feature\" data-new=\"timetable and free trial\">See classes and book a free trial</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Citypark Fitness</p><p style=\"margin:0 0 6px\">Citypark Fitness, City Park, 368 Alexandra Parade, Glasgow G31 3AU</p><p style='margin:0'>info@cityparkfitness.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Join now</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Our three pillars of fitness and wellness</h2><div class=\"grid\"><div class=\"card\"><h3>Lift</h3><p style=\"margin:0\">Female only group PT focused on technique and personal bests.</p></div><div class=\"card\"><h3>Shift</h3><p style=\"margin:0\">Hyrox style functional fitness classes.</p></div><div class=\"card\"><h3>Recover</h3><p style=\"margin:0\">Yoga and Mat Pilates for mobility and balance.</p></div><div class=\"card\"><h3>Main gym</h3><p style=\"margin:0\">Cardio, free weights, plate loaded machines and lifting platforms.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"timetable and free trial\"><div class=\"wrap\"><h2>See classes and book a free trial</h2><p class=\"lede\" style=\"margin-bottom:18px\">Pick a day to see the classes, choose one and book a free trial, with every membership price shown alongside.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<p style=\"margin:0 0 8px;font-weight:600;font-size:14px\">Class timetable</p><div style=\"display:flex;gap:6px;flex-wrap:wrap\"><button type=\"button\" class=\"btn o gd\" data-d=\"Monday\" style=\"padding:7px 12px;font-size:13px\">Mon</button><button type=\"button\" class=\"btn o gd\" data-d=\"Tuesday\" style=\"padding:7px 12px;font-size:13px\">Tue</button><button type=\"button\" class=\"btn o gd\" data-d=\"Wednesday\" style=\"padding:7px 12px;font-size:13px\">Wed</button><button type=\"button\" class=\"btn o gd\" data-d=\"Thursday\" style=\"padding:7px 12px;font-size:13px\">Thu</button><button type=\"button\" class=\"btn o gd\" data-d=\"Saturday\" style=\"padding:7px 12px;font-size:13px\">Sat</button></div>\n<div id=\"tl\" style=\"margin-top:12px\"></div></div>\n<div aria-live=\"polite\"><label for=\"pl\" style=\"margin-top:0\">Membership</label><select id=\"pl\"><option value=\"0\">Gym membership</option><option value=\"1\">Wellness membership</option><option value=\"2\">Female only group PT</option><option value=\"3\">121 personal training</option></select><p class=\"big\" id=\"pp\"></p><p class=\"small\" id=\"pn\"></p>\n<p class=\"small\">Your trial: <b id=\"tc\">pick a class on the left</b></p><button class=\"btn\" id=\"bk\">Book a free trial</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p><p class=\"small muted\">Sample timetable and prices. The trial is free, and you can join from your phone straight after.</p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Citypark Fitness</h2><p>Citypark Fitness, City Park, 368 Alexandra Parade, Glasgow G31 3AU</p><p><a class=\"btn\" href=\"#\">Join now</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const D={\"Monday\": [[\"6:30am\", \"Shift\", \"Shift studio\", 4], [\"12:15pm\", \"Lift (female only group PT)\", \"Lift studio\", 2], [\"6:00pm\", \"Reformer\", \"Reformer studio\", 0], [\"7:15pm\", \"Recover yoga\", \"Recover studio\", 6]], \"Tuesday\": [[\"7:00am\", \"Lift (female only group PT)\", \"Lift studio\", 3], [\"12:15pm\", \"Shift\", \"Shift studio\", 5], [\"6:30pm\", \"Mat Pilates\", \"Recover studio\", 4]], \"Wednesday\": [[\"6:30am\", \"Shift\", \"Shift studio\", 2], [\"6:00pm\", \"Lift (female only group PT)\", \"Lift studio\", 1], [\"7:15pm\", \"Reformer\", \"Reformer studio\", 3]], \"Thursday\": [[\"7:00am\", \"Reformer\", \"Reformer studio\", 2], [\"12:15pm\", \"Shift\", \"Shift studio\", 6], [\"6:30pm\", \"Recover yoga\", \"Recover studio\", 5]], \"Saturday\": [[\"9:00am\", \"Shift\", \"Shift studio\", 3], [\"10:15am\", \"Mat Pilates\", \"Recover studio\", 4]]};const P=[[\"Gym membership\", 32, \"a month\", \"Rolling monthly, main gym and studios when sessions aren't running.\"], [\"Wellness membership\", 45, \"a month\", \"Gym plus Shift, Recover and Mat Pilates classes.\"], [\"Female only group PT\", 99, \"a month\", \"Lift sessions with a coach, three times a week.\"], [\"121 personal training\", 40, \"a session\", \"One to one with a Level 3 personal trainer.\"]];const M=x=>Number.isInteger(x)?x:x.toFixed(2);let cur=\"Monday\",pick=null;\nfunction tl(){document.querySelectorAll(\".gd\").forEach(b=>b.style.background=b.dataset.d==cur?\"var(--p)\":\"transparent\");document.querySelectorAll(\".gd\").forEach(b=>b.style.color=b.dataset.d==cur?\"var(--btnink)\":\"var(--p)\");\n$(\"tl\").innerHTML=D[cur].map((c,i)=>'<label style=\"display:flex;gap:10px;align-items:center;font-weight:400;margin:6px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px\"><input type=\"radio\" name=\"gc\" value=\"'+i+'\" style=\"width:auto\"><span><b>'+c[0]+'</b> '+c[1]+'<br><span class=\"small muted\">'+c[2]+', '+(c[3]>0?c[3]+\" spaces left\":\"waiting list\")+'</span></span></label>').join(\"\");\ndocument.querySelectorAll(\"input[name=gc]\").forEach(r=>r.onchange=()=>{const c=D[cur][+r.value];pick=cur+\" \"+c[0]+\", \"+c[1];$(\"tc\").textContent=pick;$(\"ok\").hidden=true})}\nfunction pl(){const p=P[+$(\"pl\").value];$(\"pp\").textContent=\"\\u00a3\"+M(p[1])+\" \"+p[2];$(\"pn\").textContent=p[3];$(\"ok\").hidden=true}\ndocument.querySelectorAll(\".gd\").forEach(b=>b.onclick=()=>{cur=b.dataset.d;tl()});$(\"pl\").oninput=pl;\n$(\"bk\").onclick=()=>{$(\"ok\").hidden=false;$(\"ok\").textContent=pick?\"You're booked in for \"+pick+\". We'll text you a reminder and meet you at reception.\":\"Pick a class from the timetable first, then book your free trial.\"};tl();pl();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Citypark Fitness</b><p>Home, About Us, Become a PT, Free Healthy Recipes, Memberships, Contact Us</p>",
+ "changes": [
+  "Spelling fixed in the main menu. The current one reads 'FREE HEATHLY RECIPES'.",
+  "A main heading for Google. The current homepage has none.",
+  "A class timetable with free trial booking for Lift, Shift and Recover.",
+  "Membership prices on the page, so visitors can compare before they join."
+ ]
+}
