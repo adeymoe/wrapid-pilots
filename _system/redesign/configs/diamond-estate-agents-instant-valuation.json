@@ -1,0 +1,42 @@
+{
+ "slug": "diamond-estate-agents-instant-valuation",
+ "name": "Diamond Estate Agents",
+ "site": "diamondagent.co.uk",
+ "brand": {
+  "primary": "#FE9900",
+  "bg": "#FFFFFF",
+  "ink": "#232323",
+  "soft": "#FFF5DE",
+  "alt": "#FFF5DE",
+  "head_font": "'Montserrat',sans-serif",
+  "body_font": "'Inter',sans-serif",
+  "fontsource": [
+   "montserrat",
+   "inter"
+  ],
+  "radius": "10px",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#232323",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "Home",
+  "For Sale",
+  "To Let",
+  "Book a Valuation",
+  "Contact Us"
+ ],
+ "header_cta": "Book a valuation",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Find out what your Devon home is worth</h1><p class=\"lede\">Sales and lettings across Mid Devon and east Exeter, from our offices at 13 Fore Street, Tiverton and 17B Main Road, Pinhoe.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book a valuation</a><a class=\"btn o\" href=\"#feature\" data-new=\"instant valuation\">Get a guide price and book</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Diamond Estate Agents</p><p style=\"margin:0 0 6px\">Diamond Estate Agents, 13 Fore Street, Tiverton, Devon EX16 6LN</p><p style='margin:0 0 6px'><b>01884 253484</b></p><p style='margin:0'>hello@diamondagent.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book a valuation</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Ready to sell or let? Start here.</h2><div class=\"grid\"><div class=\"card\"><h3>Selling</h3><p style=\"margin:0\">Guide prices set from local sales, with marketing on every major portal.</p></div><div class=\"card\"><h3>Lettings</h3><p style=\"margin:0\">Full management or tenant find for Mid Devon landlords.</p></div><div class=\"card\"><h3>Free valuations</h3><p style=\"margin:0\">A visit from the team at a time that suits you.</p></div><div class=\"card\"><h3>Two offices</h3><p style=\"margin:0\">Tiverton town centre and Pinhoe, Exeter.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"instant valuation\"><div class=\"wrap\"><h2>Get a guide price and book</h2><p class=\"lede\" style=\"margin-bottom:18px\">Pick your area, property type and bedrooms to see a sample guide price or rent straight away, then book your free valuation visit in the same step.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"md\" style=\"margin-top:0\">I want to</label><select id=\"md\"><option value=\"0\">Sell my home</option><option value=\"1\">Let my property</option></select>\n<label for=\"ar\">Area</label><select id=\"ar\"><option value=\"0\">Tiverton, EX16</option><option value=\"1\">Pinhoe and east Exeter, EX4</option><option value=\"2\">Cullompton, EX15</option><option value=\"3\">Bampton and Exe Valley</option><option value=\"4\">Crediton, EX17</option><option value=\"5\">Exeter city, EX1 and EX2</option></select>\n<label for=\"ty\">Property type</label><select id=\"ty\"><option value=\"0.82\">Flat or apartment</option><option value=\"1\" selected>Terraced house</option><option value=\"1.12\">Semi detached house</option><option value=\"1.38\">Detached house</option></select>\n<label for=\"bd\">Bedrooms <span class=\"muted small\" id=\"bdl\"></span></label><input id=\"bd\" type=\"range\" min=\"1\" max=\"6\" value=\"3\"></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\" id=\"lb\"></p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"nt\"></p><p class=\"small\">Next valuation visit: <b id=\"nx\"></b></p>\n<label for=\"em\" style=\"margin-top:4px\">Your email</label><input id=\"em\" type=\"email\" placeholder=\"you@example.com\">\n<button class=\"btn\" id=\"bk\" style=\"margin-top:12px\">Book my valuation</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Diamond Estate Agents</h2><p>Diamond Estate Agents, 13 Fore Street, Tiverton, Devon EX16 6LN</p><p><b>01884 253484</b></p><p><a class=\"btn\" href=\"#\">Book a valuation</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const A=[[\"Tiverton, EX16\", 139000, 580], [\"Pinhoe and east Exeter, EX4\", 155000, 650], [\"Cullompton, EX15\", 140000, 590], [\"Bampton and Exe Valley\", 150000, 600], [\"Crediton, EX17\", 150000, 600], [\"Exeter city, EX1 and EX2\", 165000, 700]];const N={\"*\": \"Monday 4 January, 10:30\"};\nconst r5=x=>Math.round(x/5000)*5000,r25=x=>Math.round(x/25)*25;\nfunction draw(){const a=A[+$(\"ar\").value],t=+$(\"ty\").value,b=+$(\"bd\").value,let_=+$(\"md\").value===1;$(\"bdl\").textContent=b;\nif(let_){const m=r25(a[2]*(0.55+0.45*b)*t);$(\"lb\").textContent=\"Sample monthly rent\";$(\"pr\").textContent=\"\u00a3\"+r25(m*0.93).toLocaleString(\"en-GB\")+\" to \u00a3\"+r25(m*1.07).toLocaleString(\"en-GB\")+\" pcm\"}\nelse{const v=r5(a[1]*(0.6+0.4*b)*t);$(\"lb\").textContent=\"Sample asking price range\";$(\"pr\").textContent=\"\u00a3\"+r5(v*0.94).toLocaleString(\"en-GB\")+\" to \u00a3\"+r5(v*1.06).toLocaleString(\"en-GB\")}\n$(\"nt\").textContent=\"A guide from sample local figures. Your exact figure comes from a free visit by the team.\";$(\"nx\").textContent=N[a[0]]||N[\"*\"];$(\"ok\").hidden=true}\n[\"md\",\"ar\",\"ty\",\"bd\"].forEach(i=>{const e=$(i);if(e)e.oninput=draw});$(\"bk\").onclick=()=>{$(\"ok\").hidden=false;$(\"ok\").textContent=\"Valuation requested for \"+A[+$(\"ar\").value][0]+\", \"+($(\"nx\").textContent)+\". We'll confirm by email.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Diamond Estate Agents</b><p>Home, For Sale, To Let, Book a Valuation, Contact Us</p>",
+ "changes": [
+  "A valuation page that takes a booking. The current Book a valuation page has no form on it.",
+  "A sample guide price or rent shown straight away, before the visit.",
+  "A main heading on the homepage for Google. The current one has none.",
+  "Your next valuation slot shown on the page, so sellers can book there and then."
+ ]
+}

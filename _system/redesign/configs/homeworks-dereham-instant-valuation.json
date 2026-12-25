@@ -1,0 +1,43 @@
+{
+ "slug": "homeworks-dereham-instant-valuation",
+ "name": "Homeworks",
+ "site": "homeworks-uk.com",
+ "brand": {
+  "primary": "#8F173D",
+  "bg": "#FFFFFF",
+  "ink": "#141414",
+  "soft": "#FBE9EF",
+  "alt": "#FBE9EF",
+  "head_font": "'DM Serif Display',serif",
+  "body_font": "'DM Sans',sans-serif",
+  "fontsource": [
+   "dm-serif-display",
+   "dm-sans"
+  ],
+  "radius": "999px",
+  "btn_case": "capitalize",
+  "btn_track": "0",
+  "btnink": "#FBE9EF",
+  "hw": "400",
+  "dark": false
+ },
+ "nav": [
+  "Home",
+  "About Us",
+  "Our Team",
+  "Buying",
+  "Selling",
+  "Contact Us"
+ ],
+ "header_cta": "Book a valuation",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Your local family run estate agent in Dereham</h1><p class=\"lede\">A personal approach to buying and selling homes in Dereham and the villages around it, with a team that knows the Norfolk market street by street.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book a valuation</a><a class=\"btn o\" href=\"#feature\" data-new=\"instant valuation\">Get a guide price and book</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Homeworks</p><p style=\"margin:0 0 6px\">Homeworks (Dereham) Ltd, Dereham, Norfolk</p><p style='margin:0 0 6px'><b>01362 654 444</b></p><p style='margin:0'>sales@homeworks-uk.com</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book a valuation</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Selling with Homeworks</h2><div class=\"grid\"><div class=\"card\"><h3>Strategic marketing plans</h3><p style=\"margin:0\">Online and offline, so your home reaches the right buyers quickly.</p></div><div class=\"card\"><h3>Local market expertise</h3><p style=\"margin:0\">In depth knowledge of Dereham and the surrounding villages.</p></div><div class=\"card\"><h3>Dedicated support team</h3><p style=\"margin:0\">One team guiding you from valuation to completion.</p></div><div class=\"card\"><h3>Accurate valuations</h3><p style=\"margin:0\">A visit to your home to assess its condition, features and location.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"instant valuation\"><div class=\"wrap\"><h2>Get a guide price and book</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose your area, property type and bedrooms to see a sample price range, then book your free valuation visit here, on your own site.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"md\" style=\"margin-top:0\">I want to</label><select id=\"md\"><option value=\"0\">Sell my home</option><option value=\"1\">Let my property</option></select>\n<label for=\"ar\">Area</label><select id=\"ar\"><option value=\"0\">Dereham, NR19</option><option value=\"1\">Toftwood, NR19</option><option value=\"2\">Swanton Morley, NR20</option><option value=\"3\">Mattishall, NR20</option><option value=\"4\">Shipdham, IP25</option><option value=\"5\">Watton, IP25</option></select>\n<label for=\"ty\">Property type</label><select id=\"ty\"><option value=\"0.82\">Flat or apartment</option><option value=\"1\" selected>Terraced house</option><option value=\"1.12\">Semi detached house</option><option value=\"1.38\">Detached house</option></select>\n<label for=\"bd\">Bedrooms <span class=\"muted small\" id=\"bdl\"></span></label><input id=\"bd\" type=\"range\" min=\"1\" max=\"6\" value=\"3\"></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\" id=\"lb\"></p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"nt\"></p><p class=\"small\">Next valuation visit: <b id=\"nx\"></b></p>\n<label for=\"em\" style=\"margin-top:4px\">Your email</label><input id=\"em\" type=\"email\" placeholder=\"you@example.com\">\n<button class=\"btn\" id=\"bk\" style=\"margin-top:12px\">Book my free valuation</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Homeworks</h2><p>Homeworks (Dereham) Ltd, Dereham, Norfolk</p><p><b>01362 654 444</b></p><p><a class=\"btn\" href=\"#\">Book a valuation</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const A=[[\"Dereham, NR19\", 145000, 560], [\"Toftwood, NR19\", 135000, 540], [\"Swanton Morley, NR20\", 150000, 560], [\"Mattishall, NR20\", 155000, 570], [\"Shipdham, IP25\", 140000, 540], [\"Watton, IP25\", 135000, 530]];const N={\"*\": \"Tuesday 5 January, 11:00\"};\nconst r5=x=>Math.round(x/5000)*5000,r25=x=>Math.round(x/25)*25;\nfunction draw(){const a=A[+$(\"ar\").value],t=+$(\"ty\").value,b=+$(\"bd\").value,let_=+$(\"md\").value===1;$(\"bdl\").textContent=b;\nif(let_){const m=r25(a[2]*(0.55+0.45*b)*t);$(\"lb\").textContent=\"Sample monthly rent\";$(\"pr\").textContent=\"\u00a3\"+r25(m*0.93).toLocaleString(\"en-GB\")+\" to \u00a3\"+r25(m*1.07).toLocaleString(\"en-GB\")+\" pcm\"}\nelse{const v=r5(a[1]*(0.6+0.4*b)*t);$(\"lb\").textContent=\"Sample asking price range\";$(\"pr\").textContent=\"\u00a3\"+r5(v*0.94).toLocaleString(\"en-GB\")+\" to \u00a3\"+r5(v*1.06).toLocaleString(\"en-GB\")}\n$(\"nt\").textContent=\"A guide from sample local figures. Your exact figure comes from a free visit by the team.\";$(\"nx\").textContent=N[a[0]]||N[\"*\"];$(\"ok\").hidden=true}\n[\"md\",\"ar\",\"ty\",\"bd\"].forEach(i=>{const e=$(i);if(e)e.oninput=draw});$(\"bk\").onclick=()=>{$(\"ok\").hidden=false;$(\"ok\").textContent=\"Valuation requested for \"+A[+$(\"ar\").value][0]+\", \"+($(\"nx\").textContent)+\". We'll confirm by email.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Homeworks</b><p>Home, About Us, Our Team, Buying, Selling, Contact Us</p>",
+ "changes": [
+  "A valuation button that works. On the current Selling page, Book A Free Valuation at the top does nothing when clicked.",
+  "One place to book a valuation. Today the buttons lead to three different places, two on other websites.",
+  "A sample price range shown straight away, on your own site.",
+  "Your next valuation slot shown, so sellers can book there and then."
+ ]
+}

@@ -1,0 +1,14 @@
+<section class="wrap"><div class="panel grid2"><div>
+<label for="bt" style="margin-top:0">Your business</label><select id="bt"><option value="0">Limited company</option><option value="1">Sole trader</option><option value="2">Partnership</option><option value="3">Charity or not for profit</option><option value="4">Farm or agricultural business</option></select>
+<label for="tv">Annual turnover</label><select id="tv"><option value="0">Under £85k</option><option value="1" selected>£85k to £250k</option><option value="2">£250k to £1m</option><option value="3">Over £1m</option></select>
+<label>Add ons</label><label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0"><input type="checkbox" class="xq" value="0" style="width:auto"> Bookkeeping (+£85 a month)</label><label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0"><input type="checkbox" class="xq" value="1" style="width:auto"> Payroll (+£35 a month)</label><label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0"><input type="checkbox" class="xq" value="2" style="width:auto"> VAT returns (+£35 a month)</label><label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0"><input type="checkbox" class="xq" value="3" style="width:auto"> Management accounts (+£75 a month)</label></div>
+<div aria-live="polite"><p class="muted small" style="margin:0">Sample fixed monthly fee</p><p class="big" id="pr"></p><p class="small" id="yr"></p><p class="small" id="of"></p><p class="small">Includes year end accounts, tax return and unlimited email and phone support. Sample prices only.</p>
+<button class="btn" id="bk">Book my free consultation</button><p id="ok" class="tag" hidden style="margin-top:12px"></p></div></div></section>
+<script>
+const $=id=>document.getElementById(id);const T=[["Limited company", [105, 150, 220, 330]], ["Sole trader", [50, 70, 110, 160]], ["Partnership", [80, 115, 170, 250]], ["Charity or not for profit", [90, 130, 190, 280]], ["Farm or agricultural business", [95, 140, 205, 300]]];const X=[["Bookkeeping", 85], ["Payroll", 35], ["VAT returns", 35], ["Management accounts", 75]];const OFF=null;
+function draw(){const t=T[+$("bt").value];const base=t[1][+$("tv").value];let m=base;document.querySelectorAll(".xq").forEach(c=>{if(c.checked)m+=X[+c.value][1]});
+$("pr").textContent="£"+m+" a month";$("yr").textContent="£"+(m*12).toLocaleString("en-GB")+" a year, plus VAT";
+$("of").textContent=OFF?OFF[0]+": £"+Math.round(m*12-base*12*OFF[1]).toLocaleString("en-GB")+" in your first year.":"";$("ok").hidden=true}
+["bt","tv"].forEach(i=>$(i).oninput=draw);document.querySelectorAll(".xq").forEach(c=>c.onchange=draw);
+$("bk").onclick=()=>{$("ok").hidden=false;$("ok").textContent="Thanks. Your quote for "+T[+$("bt").value][0].toLowerCase()+" is saved and the team will call to book your consultation."};draw();
+</script>

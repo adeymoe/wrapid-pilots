@@ -470,4 +470,23 @@ if __name__ == "__main__":
         [["1 month", 35, "a month", "No contract, no joining fee. All equipment, classes and changing rooms."], ["1 year", 300, "a year", "Twelve months for the price of about eight and a half."],
          ["1 week", 15, "a week", "Try us for a week with full access."], ["1 day", 7.5, "a day", "A single visit, all equipment included."]],
         trial_label="Book a free class")
+    # Batch 7, 25 Dec 2026: estate agents (Tiverton, Dereham) and accountants (Norwich, Exeter)
+    valuation("diamond",
+              [["Tiverton, EX16", 139000, 580], ["Pinhoe and east Exeter, EX4", 155000, 650], ["Cullompton, EX15", 140000, 590],
+               ["Bampton and Exe Valley", 150000, 600], ["Crediton, EX17", 150000, 600], ["Exeter city, EX1 and EX2", 165000, 700]],
+              {"*": "Monday 4 January, 10:30"})
+    valuation("homeworks",
+              [["Dereham, NR19", 145000, 560], ["Toftwood, NR19", 135000, 540], ["Swanton Morley, NR20", 150000, 560],
+               ["Mattishall, NR20", 155000, 570], ["Shipdham, IP25", 140000, 540], ["Watton, IP25", 135000, 530]],
+              {"*": "Tuesday 5 January, 11:00"}, book_label="Book my free valuation")
+    quote("sexty",
+          [["Limited company", [105, 150, 220, 330]], ["Sole trader", [50, 70, 110, 160]], ["Partnership", [80, 115, 170, 250]],
+           ["Charity or not for profit", [90, 130, 190, 280]], ["Farm or agricultural business", [95, 140, 205, 300]]],
+          [["Bookkeeping", 85], ["Payroll", 35], ["VAT returns", 35], ["Management accounts", 75]],
+          consult="Free consultation")
+    quote("mjsmith",
+          [["Limited company", [110, 155, 225, 340]], ["Sole trader", [50, 72, 110, 165]], ["Partnership", [80, 115, 170, 255]],
+           ["Landlord with rental income", [40, 60, 90, 135]], ["Making Tax Digital for income tax", [45, 65, 95, 140]]],
+          [["Bookkeeping in Xero or QuickBooks", 90], ["Payroll", 35], ["VAT returns", 35], ["Fee protection", 8]],
+          consult="Free initial consultation")
     print(sorted(os.listdir(OUT)))
