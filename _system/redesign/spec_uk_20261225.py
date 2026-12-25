@@ -15,7 +15,7 @@ dict(slug="diamond-estate-agents-instant-valuation", feat="diamond", featfile=_o
  ftitle="Get a guide price and book", fintro="Pick your area, property type and bedrooms to see a sample guide price or rent straight away, then book your free valuation visit in the same step.", flabel="instant valuation",
  visit=("Diamond Estate Agents, 13 Fore Street, Tiverton, Devon EX16 6LN", "01884 253484", "hello@diamondagent.co.uk"),
  changes=["A valuation page that takes a booking. The current Book a valuation page has no form on it.", "A sample guide price or rent shown straight away, before the visit.", "A main heading on the homepage for Google. The current one has none.", "Your next valuation slot shown on the page, so sellers can book there and then."],
- hook="Your \"Book a valuation\" page doesn't have a form on it: under \"Ready to sell or let? Start here.\" it goes straight to your addresses and Christmas opening hours, and your homepage has no main heading for Google to read.",
+ hook="Your \"Book a valuation\" page doesn't have a form on it: under \"Ready to sell or let? Start here.\" it goes straight to your addresses and opening hours, and your homepage has no main heading for Google to read.",
  goal="turning more visitors into valuation bookings", subj="A redesign of diamondagent.co.uk", first="", to="hello@diamondagent.co.uk"),
 dict(slug="homeworks-dereham-instant-valuation", feat="homeworks", featfile=_o.path.join(_F, "homeworks.html"), name="Homeworks", site="homeworks-uk.com",
  brand=dict(primary="#8F173D", bg="#FFFFFF", ink="#141414", soft="#FBE9EF", hf="'DM Serif Display',serif", bf="'DM Sans',sans-serif", fs=["dm-serif-display", "dm-sans"], radius="999px", case="capitalize", hw="400", btnink="#FBE9EF"),
