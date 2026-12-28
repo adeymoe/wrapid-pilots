@@ -1,0 +1,41 @@
+{
+ "slug": "hookstone-dental-fees-and-booking",
+ "name": "Hookstone Dental Care",
+ "site": "hookstonedental.co.uk",
+ "brand": {
+  "primary": "#0843A3",
+  "bg": "#FFFFFF",
+  "ink": "#141414",
+  "soft": "#FBF3DA",
+  "alt": "#FBF3DA",
+  "head_font": "'Manrope',sans-serif",
+  "body_font": "'Manrope',sans-serif",
+  "fontsource": [
+   "manrope"
+  ],
+  "radius": "0px",
+  "btn_case": "uppercase",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "500",
+  "dark": false
+ },
+ "nav": [
+  "About",
+  "Services",
+  "Fees",
+  "Denplan",
+  "Contact"
+ ],
+ "header_cta": "Book online",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Private dentist in Harrogate</h1><p class=\"lede\">A well established private practice on the south side of Harrogate, next to the M&amp;S Foodhall on Leeds Road, caring for the whole family.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book online</a><a class=\"btn o\" href=\"#feature\" data-new=\"fees and online booking\">See your fee and book</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Hookstone Dental Care</p><p style=\"margin:0 0 6px\">Hookstone Dental Care, 1 Hookstone Road, Harrogate HG2 8BT</p><p style='margin:0 0 6px'><b>01423 879266</b></p><p style='margin:0'>reception@hookstonedental.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book online</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Explore our services</h2><div class=\"grid\"><div class=\"card\"><h3>Preventive dentistry</h3><p style=\"margin:0\">Exams, hygiene visits and gum care to keep problems away.</p></div><div class=\"card\"><h3>Cosmetic dentistry</h3><p style=\"margin:0\">Bonding, veneers, whitening and Invisalign.</p></div><div class=\"card\"><h3>Children&#x27;s dentistry</h3><p style=\"margin:0\">Free routine check ups for under 15s of registered parents.</p></div><div class=\"card\"><h3>Emergency care</h3><p style=\"margin:0\">Urgent appointments when you need them.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"fees and online booking\"><div class=\"wrap\"><h2>See your fee and book</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose a treatment to see the price from your fee guide, then book the next opening online, at any hour, without calling.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"tx\" style=\"margin-top:0\">Treatment</label><select id=\"tx\"><option value=\"0\">New patient consultation</option><option value=\"1\">Routine exam</option><option value=\"2\">Hygiene appointment</option><option value=\"3\">White fillings</option><option value=\"4\">Composite bonding</option><option value=\"5\">Teeth whitening</option><option value=\"6\">Dental implant</option></select>\n<label for=\"op\">Option</label><select id=\"op\"></select>\n<label for=\"nw\">Are you new to us?</label><select id=\"nw\"><option value=\"1\">Yes, first visit</option><option value=\"0\">No, I've been before</option></select></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Price</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"fn\"></p><p class=\"small\" id=\"nt\"></p><p class=\"small\">Next opening: <b>Tuesday 5 January, 9:15am</b></p><button class=\"btn\" id=\"bk\">Book this appointment</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Hookstone Dental Care</h2><p>Hookstone Dental Care, 1 Hookstone Road, Harrogate HG2 8BT</p><p><b>01423 879266</b></p><p><a class=\"btn\" href=\"#\">Book online</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const T=[[\"New patient consultation\", [[\"Consultation with X rays\", 82]], \"From your published fee guide. Kids go free with a registered parent.\"], [\"Routine exam\", [[\"Exam with X rays\", 62]], \"From your published fee guide.\"], [\"Hygiene appointment\", [[\"Maintenance hygiene\", 76], [\"Gum disease management, per session\", 131]], \"From your published fee guide.\"], [\"White fillings\", [[\"From\", 197]], \"Sample starting price; your estimate is confirmed at your visit.\"], [\"Composite bonding\", [[\"Per tooth, from\", 380]], \"Sample starting price per tooth.\"], [\"Teeth whitening\", [[\"From\", 350]], \"Sample starting price.\"], [\"Dental implant\", [[\"Per tooth, from\", 3300]], \"0% finance over 12 months available, subject to status.\"]];const NX=\"\";\nfunction fill(){const t=T[+$(\"tx\").value];$(\"op\").innerHTML=t[1].map((o,i)=>\"<option value=\\\"\"+i+\"\\\">\"+o[0]+\"</option>\").join(\"\");draw()}\nfunction draw(){const t=T[+$(\"tx\").value],o=t[1][+$(\"op\").value||0],p=o[1];$(\"pr\").textContent=\"\u00a3\"+p.toLocaleString(\"en-GB\");$(\"fn\").textContent=p>=1000?\"or about \u00a3\"+Math.round(p/12).toLocaleString(\"en-GB\")+\" a month over 12 months\":\"\";$(\"nt\").textContent=t[2]+(+$(\"nw\").value?\" A short consultation comes first for new clients.\":\"\")+(NX?\" \"+NX:\"\");$(\"ok\").hidden=true}\n$(\"tx\").oninput=fill;$(\"op\").oninput=draw;$(\"nw\").oninput=draw;$(\"bk\").onclick=()=>{const t=T[+$(\"tx\").value];$(\"ok\").hidden=false;$(\"ok\").textContent=\"Booked: \"+t[0]+\", \"+t[1][+$(\"op\").value][0]+\", Tuesday 5 January, 9:15am. A confirmation is on its way by email.\"};fill();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Hookstone Dental Care</b><p>About, Services, Fees, Denplan, Contact</p>",
+ "changes": [
+  "Online booking from every page. Today the site only offers Call to book.",
+  "Your fee guide turned into a price you can see for each treatment, then book.",
+  "The Fees page title fixed. It currently shows as 'Menu 1' in Google and browser tabs.",
+  "0% finance shown as a monthly figure next to larger treatments."
+ ]
+}

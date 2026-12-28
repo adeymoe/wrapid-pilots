@@ -1,0 +1,42 @@
+{
+ "slug": "coppice-view-dental-book-online",
+ "name": "Coppice View Dental Care",
+ "site": "coppiceviewdental.co.uk",
+ "brand": {
+  "primary": "#866781",
+  "bg": "#FFFFFF",
+  "ink": "#2E2A2D",
+  "soft": "#F5ECF4",
+  "alt": "#F5ECF4",
+  "head_font": "'Open Sans',sans-serif",
+  "body_font": "'Open Sans',sans-serif",
+  "fontsource": [
+   "open-sans"
+  ],
+  "radius": "0px",
+  "btn_case": "uppercase",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "About",
+  "New Patients",
+  "Treatments",
+  "Cosmetic",
+  "Prices",
+  "Contact Us"
+ ],
+ "header_cta": "Book online",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Your private dentist in Harrogate</h1><p class=\"lede\">Check ups, hygiene visits and cosmetic treatment from Kings Road, with a large car park and the Harrogate dentist of choice for over 70 years.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book online</a><a class=\"btn o\" href=\"#feature\" data-new=\"prices and online booking\">See your price and book</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Coppice View Dental Care</p><p style=\"margin:0 0 6px\">Coppice View Dental Care, 104 Kings Road, Harrogate HG1 5HH</p><p style='margin:0 0 6px'><b>01423 503428</b></p><p style='margin:0'>info@coppiceviewdental.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book online</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Popular treatments</h2><div class=\"grid\"><div class=\"card\"><h3>Dental check up</h3><p style=\"margin:0\">A thorough oral health check for the whole family.</p></div><div class=\"card\"><h3>Dental implants</h3><p style=\"margin:0\">A lasting way to replace a missing tooth or teeth.</p></div><div class=\"card\"><h3>Air polishing</h3><p style=\"margin:0\">A great way to clean superficial staining.</p></div><div class=\"card\"><h3>Composite bonding</h3><p style=\"margin:0\">Reshape and brighten your smile in one visit.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"prices and online booking\"><div class=\"wrap\"><h2>See your price and book</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose a treatment to see the price from your patient services guide, then book the next opening online, including check ups and hygiene visits.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"tx\" style=\"margin-top:0\">Treatment</label><select id=\"tx\"><option value=\"0\">New patient consultation</option><option value=\"1\">Denplan Essentials membership</option><option value=\"2\">Hygienist visit</option><option value=\"3\">Tooth whitening</option><option value=\"4\">Crowns</option><option value=\"5\">Dental implant</option></select>\n<label for=\"op\">Option</label><select id=\"op\"></select>\n<label for=\"nw\">Are you new to us?</label><select id=\"nw\"><option value=\"1\">Yes, first visit</option><option value=\"0\">No, I've been before</option></select></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Price</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"fn\"></p><p class=\"small\" id=\"nt\"></p><p class=\"small\">Next opening: <b>Monday 4 January, 8:30am, Kings Road</b></p><button class=\"btn\" id=\"bk\">Book this appointment</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Coppice View Dental Care</h2><p>Coppice View Dental Care, 104 Kings Road, Harrogate HG1 5HH</p><p><b>01423 503428</b></p><p><a class=\"btn\" href=\"#\">Book online</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const T=[[\"New patient consultation\", [[\"Adult\", 90], [\"Child\", 45]], \"From your published patient services guide.\"], [\"Denplan Essentials membership\", [[\"Per month\", 21]], \"Two check ups and two hygiene visits a year, plus 10% off treatment.\"], [\"Hygienist visit\", [[\"Direct access, no registration needed\", 135]], \"From your published patient services guide.\"], [\"Tooth whitening\", [[\"Whitening\", 395]], \"From your published patient services guide.\"], [\"Crowns\", [[\"From\", 640]], \"Sample starting price; members save 10%.\"], [\"Dental implant\", [[\"Per tooth, from\", 3000]], \"Your dentist confirms a detailed estimate first.\"]];const NX=\"\";\nfunction fill(){const t=T[+$(\"tx\").value];$(\"op\").innerHTML=t[1].map((o,i)=>\"<option value=\\\"\"+i+\"\\\">\"+o[0]+\"</option>\").join(\"\");draw()}\nfunction draw(){const t=T[+$(\"tx\").value],o=t[1][+$(\"op\").value||0],p=o[1];$(\"pr\").textContent=\"\u00a3\"+p.toLocaleString(\"en-GB\");$(\"fn\").textContent=p>=1000?\"or about \u00a3\"+Math.round(p/12).toLocaleString(\"en-GB\")+\" a month over 12 months\":\"\";$(\"nt\").textContent=t[2]+(+$(\"nw\").value?\" A short consultation comes first for new clients.\":\"\")+(NX?\" \"+NX:\"\");$(\"ok\").hidden=true}\n$(\"tx\").oninput=fill;$(\"op\").oninput=draw;$(\"nw\").oninput=draw;$(\"bk\").onclick=()=>{const t=T[+$(\"tx\").value];$(\"ok\").hidden=false;$(\"ok\").textContent=\"Booked: \"+t[0]+\", \"+t[1][+$(\"op\").value][0]+\", Monday 4 January, 8:30am, Kings Road. A confirmation is on its way by email.\"};fill();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Coppice View Dental Care</b><p>About, New Patients, Treatments, Cosmetic, Prices, Contact Us</p>",
+ "changes": [
+  "Each treatment box with its own wording. Today the Dental check up box repeats the implants line.",
+  "A way to book from the homepage, starting with check ups and hygiene visits.",
+  "Prices from your guide shown next to each treatment.",
+  "The Denplan figure shown as a monthly price beside routine care."
+ ]
+}

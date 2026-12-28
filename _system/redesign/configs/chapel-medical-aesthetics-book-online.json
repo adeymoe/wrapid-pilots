@@ -1,0 +1,43 @@
+{
+ "slug": "chapel-medical-aesthetics-book-online",
+ "name": "Chapel Medical Aesthetics",
+ "site": "chapelmedicalaesthetics.co.uk",
+ "brand": {
+  "primary": "#2D520F",
+  "bg": "#FFFFFF",
+  "ink": "#2B2B2B",
+  "soft": "#EFEAE3",
+  "alt": "#EFEAE3",
+  "head_font": "'Cormorant Garamond',serif",
+  "body_font": "'Lato',sans-serif",
+  "fontsource": [
+   "cormorant-garamond",
+   "lato"
+  ],
+  "radius": "5px",
+  "btn_case": "uppercase",
+  "btn_track": "0",
+  "btnink": "#E6E0DA",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "Home",
+  "Hair Services",
+  "Regenerative",
+  "Anti-wrinkle",
+  "Dermal Fillers",
+  "Contact"
+ ],
+ "header_cta": "Book now",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Medical aesthetics in Harrogate</h1><p class=\"lede\">Regenerative, ethical aesthetics from The Old Chapel on Skipton Road, led by a team of registered nurses and midwives.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book now</a><a class=\"btn o\" href=\"#feature\" data-new=\"prices and booking\">See your price and book</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Chapel Medical Aesthetics</p><p style=\"margin:0 0 6px\">Chapel Medical Aesthetics, The Old Chapel, 282 Skipton Road, Harrogate HG1 3HE</p><p style='margin:0 0 6px'><b>07449 551540</b></p><p style='margin:0'>enquiries@chapelmedicalaesthetics.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book now</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Our treatments</h2><div class=\"grid\"><div class=\"card\"><h3>Anti-wrinkle</h3><p style=\"margin:0\">Softens lines with a free review two weeks later.</p></div><div class=\"card\"><h3>Dermal fillers</h3><p style=\"margin:0\">Lips, contouring and natural volume.</p></div><div class=\"card\"><h3>Regenerative</h3><p style=\"margin:0\">Polynucleotides, microneedling and skin health.</p></div><div class=\"card\"><h3>Hair services</h3><p style=\"margin:0\">Scalp microneedling and hair therapy packages.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"prices and booking\"><div class=\"wrap\"><h2>See your price and book</h2><p class=\"lede\" style=\"margin-bottom:18px\">Pick a treatment and option to see the price from your own list, then book a time in the same step.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"tx\" style=\"margin-top:0\">Treatment</label><select id=\"tx\"><option value=\"0\">Anti-wrinkle</option><option value=\"1\">Dermal filler</option><option value=\"2\">Advanced anti-wrinkle</option><option value=\"3\">Vitamin injections</option></select>\n<label for=\"op\">Option</label><select id=\"op\"></select>\n<label for=\"nw\">Are you new to us?</label><select id=\"nw\"><option value=\"1\">Yes, first visit</option><option value=\"0\">No, I've been before</option></select></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Price</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"nt\"></p><p class=\"small\">Next opening: <b>Saturday 9 January, 10:00, The Old Chapel</b></p><button class=\"btn\" id=\"bk\">Book this treatment</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Chapel Medical Aesthetics</h2><p>Chapel Medical Aesthetics, The Old Chapel, 282 Skipton Road, Harrogate HG1 3HE</p><p><b>07449 551540</b></p><p><a class=\"btn\" href=\"#\">Book now</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const T=[[\"Anti-wrinkle\", [[\"One area\", 180], [\"Two areas\", 210], [\"Three areas\", 240], [\"Four areas\", 270]], \"From your published prices, with a free review two weeks later.\"], [\"Dermal filler\", [[\"Lip augmentation\", 195], [\"1ml\", 195], [\"2ml\", 395], [\"3ml contouring package\", 445]], \"From your published prices.\"], [\"Advanced anti-wrinkle\", [[\"Bunny lines\", 180], [\"Masseter\", 230], [\"Platysmal bands\", 370]], \"From your published prices.\"], [\"Vitamin injections\", [[\"Single B12 injection\", 30], [\"Course of 5 B12 injections\", 120]], \"From your published prices.\"]];const NX=\"\";\nfunction fill(){const t=T[+$(\"tx\").value];$(\"op\").innerHTML=t[1].map((o,i)=>\"<option value=\\\"\"+i+\"\\\">\"+o[0]+\"</option>\").join(\"\");draw()}\nfunction draw(){const t=T[+$(\"tx\").value],o=t[1][+$(\"op\").value||0],p=o[1];$(\"pr\").textContent=\"\u00a3\"+p.toLocaleString(\"en-GB\");$(\"nt\").textContent=t[2]+(+$(\"nw\").value?\" A short consultation comes first for new clients.\":\"\")+(NX?\" \"+NX:\"\");$(\"ok\").hidden=true}\n$(\"tx\").oninput=fill;$(\"op\").oninput=draw;$(\"nw\").oninput=draw;$(\"bk\").onclick=()=>{const t=T[+$(\"tx\").value];$(\"ok\").hidden=false;$(\"ok\").textContent=\"Booked: \"+t[0]+\", \"+t[1][+$(\"op\").value][0]+\", Saturday 9 January, 10:00, The Old Chapel. A confirmation is on its way by email.\"};fill();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Chapel Medical Aesthetics</b><p>Home, Hair Services, Regenerative, Anti-wrinkle, Dermal Fillers, Contact</p>",
+ "changes": [
+  "A Contact us button that works. Today it opens a 404 Not Found page.",
+  "Prices from each treatment page brought together, then booked in one step.",
+  "A description for Google to show under your name. The homepage has none.",
+  "A clear main heading that says what you do and where."
+ ]
+}

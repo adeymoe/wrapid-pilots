@@ -489,4 +489,35 @@ if __name__ == "__main__":
            ["Landlord with rental income", [40, 60, 90, 135]], ["Making Tax Digital for income tax", [45, 65, 95, 140]]],
           [["Bookkeeping in Xero or QuickBooks", 90], ["Payroll", 35], ["VAT returns", 35], ["Fee protection", 8]],
           consult="Free initial consultation")
+    # Batch 8, 28 Dec 2026: dentists and aesthetics (Harrogate)
+    menu("hookstone",
+         [["New patient consultation", [["Consultation with X rays", 82]], "From your published fee guide. Kids go free with a registered parent."],
+          ["Routine exam", [["Exam with X rays", 62]], "From your published fee guide."],
+          ["Hygiene appointment", [["Maintenance hygiene", 76], ["Gum disease management, per session", 131]], "From your published fee guide."],
+          ["White fillings", [["From", 197]], "Sample starting price; your estimate is confirmed at your visit."],
+          ["Composite bonding", [["Per tooth, from", 380]], "Sample starting price per tooth."],
+          ["Teeth whitening", [["From", 350]], "Sample starting price."],
+          ["Dental implant", [["Per tooth, from", 3300]], "0% finance over 12 months available, subject to status."]],
+         "Tuesday 5 January, 9:15am", book_label="Book this appointment", finance=True)
+    menu("coppiceview",
+         [["New patient consultation", [["Adult", 90], ["Child", 45]], "From your published patient services guide."],
+          ["Denplan Essentials membership", [["Per month", 21]], "Two check ups and two hygiene visits a year, plus 10% off treatment."],
+          ["Hygienist visit", [["Direct access, no registration needed", 135]], "From your published patient services guide."],
+          ["Tooth whitening", [["Whitening", 395]], "From your published patient services guide."],
+          ["Crowns", [["From", 640]], "Sample starting price; members save 10%."],
+          ["Dental implant", [["Per tooth, from", 3000]], "Your dentist confirms a detailed estimate first."]],
+         "Monday 4 January, 8:30am, Kings Road", book_label="Book this appointment", finance=True)
+    menu("chapel",
+         [["Anti-wrinkle", [["One area", 180], ["Two areas", 210], ["Three areas", 240], ["Four areas", 270]], "From your published prices, with a free review two weeks later."],
+          ["Dermal filler", [["Lip augmentation", 195], ["1ml", 195], ["2ml", 395], ["3ml contouring package", 445]], "From your published prices."],
+          ["Advanced anti-wrinkle", [["Bunny lines", 180], ["Masseter", 230], ["Platysmal bands", 370]], "From your published prices."],
+          ["Vitamin injections", [["Single B12 injection", 30], ["Course of 5 B12 injections", 120]], "From your published prices."]],
+         "Saturday 9 January, 10:00, The Old Chapel", book_label="Book this treatment")
+    concern("harrogateaes",
+            [["Frown lines or forehead lines", "Injectable anti-wrinkle", "Softens expression lines while keeping a natural look.", 190],
+             ["Lost volume or thin lips", "Dermal fillers", "Restores shape and volume with carefully placed filler.", 250],
+             ["Loose skin on the jaw or neck", "HIFU skin lifting", "Lifts and tightens without needles or downtime.", 350],
+             ["Redness, thread veins or sun damage", "IPL or thread vein removal", "Clears redness and pigmentation over a short course.", 150],
+             ["Dull or tired skin", "Advanced facial or skin peel", "Brighter, smoother skin in one visit.", 85]],
+            "Tuesday 5 January, Harrogate town centre")
     print(sorted(os.listdir(OUT)))
