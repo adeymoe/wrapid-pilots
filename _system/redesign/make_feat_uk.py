@@ -239,6 +239,31 @@ $("bk").onclick=()=>{{$("ok").hidden=false;$("ok").textContent=pick?"You're book
     open(os.path.join(OUT, name + ".html"), "w").write(html)
 
 
+def privatespa(name, packages, addons, slot, book_label="Check this date", voucher_label="Buy as a gift certificate"):
+    """Private hire spa builder with group size price tiers and weekday or weekend rates. Added 29 Dec 2026.
+    packages: list of [label, hours, includes, [[min guests, max guests, weekday pp, weekend pp], ...]].
+    addons: list of [label, price per person]."""
+    po = "".join(f'<option value="{i}">{p[0]}</option>' for i, p in enumerate(packages))
+    go = "".join(f'<option value="{n}"{" selected" if n == 4 else ""}>{n} guests</option>' for n in range(2, 13))
+    xo = "".join(f'<label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0"><input type="checkbox" class="xs" value="{i}" style="width:auto"> {x[0]} (+\u00a3{x[1]} each)</label>' for i, x in enumerate(addons))
+    html = f'''<section class="wrap"><div class="panel grid2"><div>
+<label for="pk" style="margin-top:0">Choose your private spa</label><select id="pk">{po}</select>
+<label for="pp">How many in your group?</label><select id="pp">{go}</select>
+<label for="dy">When?</label><select id="dy"><option value="0">Weekday</option><option value="1">Weekend</option></select>
+<label>Add extras</label>{xo}</div>
+<div aria-live="polite"><p class="muted small" style="margin:0">Your private spa</p><p class="big" id="pr"></p><p class="small" id="pe"></p><p class="small" id="in"></p><p class="small">Next available date: <b>{slot}</b></p>
+<p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="bk">{book_label}</button><button class="btn o" id="gv">{voucher_label}</button></p><p id="ok" class="tag" hidden style="margin-top:12px"></p></div></div></section>
+<script>
+const $=id=>document.getElementById(id);const P={json.dumps(packages)};const X={json.dumps(addons)};
+function tot(){{const p=P[+$("pk").value],n=+$("pp").value,w=+$("dy").value;const t=p[3].find(r=>n>=r[0]&&n<=r[1])||p[3][p[3].length-1];let e=t[2+w];document.querySelectorAll(".xs").forEach(c=>{{if(c.checked)e+=X[+c.value][1]}});return [p,n,e,e*n,w]}}
+function draw(){{const [p,n,e,t,w]=tot();$("pr").textContent="\u00a3"+t.toLocaleString("en-GB");$("pe").textContent="\u00a3"+e+" per person for "+n+", "+(w?"weekend":"weekday")+", "+p[1]+". The whole spa is yours.";$("in").textContent="Includes: "+p[2];$("ok").hidden=true}}
+["pk","pp","dy"].forEach(i=>$(i).oninput=draw);document.querySelectorAll(".xs").forEach(c=>c.onchange=draw);
+$("bk").onclick=()=>{{const [p,n]=tot();$("ok").hidden=false;$("ok").textContent="Held: "+p[0]+" for "+n+", {slot}. We'll confirm by email."}};
+$("gv").onclick=()=>{{const [p,n,e,t]=tot();$("ok").hidden=false;$("ok").textContent="Gift certificate for "+p[0]+" ("+n+" guests, \u00a3"+t.toLocaleString("en-GB")+") ready to send by email straight away."}};draw();
+</script>'''
+    open(os.path.join(OUT, name + ".html"), "w").write(html)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     planner("lpa", ["Islington, near Old Street and Barbican"],
@@ -520,4 +545,35 @@ if __name__ == "__main__":
              ["Redness, thread veins or sun damage", "IPL or thread vein removal", "Clears redness and pigmentation over a short course.", 150],
              ["Dull or tired skin", "Advanced facial or skin peel", "Brighter, smoother skin in one visit.", 85]],
             "Tuesday 5 January, Harrogate town centre")
+    # Batch 9, 29 Dec 2026: hair (Horsforth and Chapel Allerton in Leeds, Bishopston in Bristol) and spas (Sandbach, Orston)
+    salon("epiphany", ["81 New Road Side, Horsforth"],
+          [["Ladies cut", [45, 45, 45], 45], ["Blow dry", [30, 34, 38], 40], ["Root colour", [57, 57, 57], 75],
+           ["Full head colour", [70, 80, 90], 105], ["Balayage or ombre", [110, 125, 140], 180], ["Gents cut", [32, 32, 32], 30]],
+          {"81 New Road Side, Horsforth": "Wednesday 10:30"})
+    salon("roryjames", ["112 Long Row, Horsforth"],
+          [["Cut and finish", [30, 34, 38], 60], ["Blow dry and finish", [30, 33, 36], 45], ["Global colour", [48, 55, 62], 90],
+           ["Full head highlights", [70, 80, 90], 150], ["Balayage", [85, 98, 110], 180], ["Gents cut", [25, 25, 25], 30]],
+          {"112 Long Row, Horsforth": "Wednesday 11:00"})
+    salon("bloggs", ["288 Gloucester Road, Bishopston"],
+          [["Cut and finish", [55, 60, 65], 60], ["Blow dry", [25, 32, 40], 40], ["Root touch up", [59, 64, 69], 75],
+           ["Full head colour", [70, 78, 86], 105], ["Toning", [20, 20, 20], 20], ["Gents cut", [38, 38, 38], 30]],
+          {"288 Gloucester Road, Bishopston": "Thursday 9:30"})
+    salon("above", ["First floor, 102 Harrogate Road"],
+          [["Short cut", [35, 35, 35], 30], ["Long cut", [40, 40, 40], 45], ["Precision blend", [22, 22, 22], 30],
+           ["Head shave", [20, 20, 20], 20], ["Kids cut (6 to 13)", [22, 22, 22], 30], ["Teens cut (14 to 18)", [26, 26, 26], 30]],
+          {"First floor, 102 Harrogate Road": "Wednesday 12:15"})
+    spaday("youspa",
+           [["Afternoon Escape Spa", 75, 3, "use of the spa, a 30 minute treatment and refreshments"],
+            ["Afternoon Tea Spa", 95, 3, "use of the spa, a 30 minute treatment and afternoon tea"],
+            ["Pamper and Prosecco", 65, 2, "a back, neck and shoulder massage, an express facial and a glass of Prosecco"],
+            ["Mum To Be", 85, 2, "a pregnancy massage and a facial"]],
+           [["Dr. Hauschka facial", 35], ["Hopi ear candles", 20], ["Reflexology", 25]],
+           "Saturday 9 January, Sandbach")
+    privatespa("scentedgarden",
+               [["Celebration Wellness Day", "9.30am to 6pm", "morning tea, lunch platters, afternoon cake, a guided relaxation session and a 30 minute treatment each",
+                 [[2, 2, 300, 325], [3, 3, 250, 275], [4, 5, 200, 220], [6, 12, 180, 195]]],
+                ["Half Day Private Spa", "3.5 hours", "pool, sauna, hot tub, fire area, morning or afternoon tea and bubbly",
+                 [[2, 2, 125, 140], [3, 5, 110, 120], [6, 12, 99, 109]]]],
+               [["30 minute Botanicals treatment", 38]],
+               "Saturday 3 April, Orston")
     print(sorted(os.listdir(OUT)))

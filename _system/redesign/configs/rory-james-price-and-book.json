@@ -1,0 +1,41 @@
+{
+ "slug": "rory-james-price-and-book",
+ "name": "Rory James Salon",
+ "site": "roryjamessalon.com",
+ "brand": {
+  "primary": "#A76F8A",
+  "bg": "#FFFFFF",
+  "ink": "#303030",
+  "soft": "#F5EEF1",
+  "alt": "#F5EEF1",
+  "head_font": "'Playfair Display',serif",
+  "body_font": "'Public Sans',sans-serif",
+  "fontsource": [
+   "playfair-display",
+   "public-sans"
+  ],
+  "radius": "0px",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "500",
+  "dark": false
+ },
+ "nav": [
+  "About",
+  "Our Team",
+  "Our Services",
+  "Contact Us"
+ ],
+ "header_cta": "Book an appointment",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Hair specialists in Horsforth</h1><p class=\"lede\">Nonpareil, meaning to have no equal: cutting, colour and finishing by Rory and the team on Long Row.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book an appointment</a><a class=\"btn o\" href=\"#feature\" data-new=\"price guide and booking\">See your price, then book</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Rory James Salon</p><p style=\"margin:0 0 6px\">Rory James Salon, 112 Long Row, Horsforth, Leeds LS18 5AT</p><p style='margin:0 0 6px'><b>0113 258 4590</b></p><p style='margin:0'>info@roryjamessalon.com</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book an appointment</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Our services</h2><div class=\"grid\"><div class=\"card\"><h3>Cut and finish</h3><p style=\"margin:0\">Every stylist is trained in every service.</p></div><div class=\"card\"><h3>Colour and highlights</h3><p style=\"margin:0\">Global colour, placed, half and full head lights.</p></div><div class=\"card\"><h3>Balayage</h3><p style=\"margin:0\">A personalised colouring technique.</p></div><div class=\"card\"><h3>Treatments</h3><p style=\"margin:0\">Redken and Olaplex treatments.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"price guide and booking\"><div class=\"wrap\"><h2>See your price, then book</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose a service, your hair length and stylist level to see a sample price and time, then book the next opening online.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"loc\" style=\"margin-top:0\">Salon</label><select id=\"loc\"><option>112 Long Row, Horsforth</option></select>\n<label for=\"sv\">Service</label><select id=\"sv\"><option value=\"0\">Cut and finish</option><option value=\"1\">Blow dry and finish</option><option value=\"2\">Global colour</option><option value=\"3\">Full head highlights</option><option value=\"4\">Balayage</option><option value=\"5\">Gents cut</option></select>\n<label for=\"ln\">Hair length</label><select id=\"ln\"><option value=\"0\">Short</option><option value=\"1\" selected>Shoulder length</option><option value=\"2\">Long or thick</option></select>\n<label for=\"lv\">Stylist level</label><select id=\"lv\"><option value=\"0\">Stylist</option><option value=\"1\">Senior stylist</option><option value=\"2\">Director</option></select></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Price and time</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"tm\"></p><p class=\"small\">Next opening: <b id=\"nx\"></b></p><button class=\"btn\" id=\"bk\">Book this</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Rory James Salon</h2><p>Rory James Salon, 112 Long Row, Horsforth, Leeds LS18 5AT</p><p><b>0113 258 4590</b></p><p><a class=\"btn\" href=\"#\">Book an appointment</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst S=[[\"Cut and finish\", [30, 34, 38], 60], [\"Blow dry and finish\", [30, 33, 36], 45], [\"Global colour\", [48, 55, 62], 90], [\"Full head highlights\", [70, 80, 90], 150], [\"Balayage\", [85, 98, 110], 180], [\"Gents cut\", [25, 25, 25], 30]];const N={\"112 Long Row, Horsforth\": \"Wednesday 11:00\"};const L=[1,1.15,1.35];\nfunction draw(){const s=S[+$(\"sv\").value],p=Math.round(s[1][+$(\"ln\").value]*L[+$(\"lv\").value]);$(\"pr\").textContent=\"\u00a3\"+p;$(\"tm\").textContent=\"About \"+s[2]+\" minutes. Sample prices; a free consultation is offered for colour changes.\";$(\"nx\").textContent=N[$(\"loc\").value];$(\"ok\").hidden=true}\n[\"loc\",\"sv\",\"ln\",\"lv\"].forEach(i=>$(i).oninput=draw);$(\"bk\").onclick=()=>{$(\"ok\").hidden=false;$(\"ok\").textContent=\"Booked: \"+S[+$(\"sv\").value][0]+\" at \"+$(\"loc\").value+\", \"+N[$(\"loc\").value]+\".\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Rory James Salon</b><p>About, Our Team, Our Services, Contact Us</p>",
+ "changes": [
+  "A Get Directions link that opens a map. The current link goes to an unrelated website.",
+  "A Book an appointment button that opens a real booking flow on every page.",
+  "No empty WordPress boxes. The current footer shows 'No archives to show' and 'No categories'.",
+  "A page title Google can use. The current homepage title is 'Home - Rory James Salon'."
+ ]
+}

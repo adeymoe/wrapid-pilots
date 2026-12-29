@@ -1,0 +1,15 @@
+<section class="wrap"><div class="panel grid2"><div>
+<label for="pk" style="margin-top:0">Choose your private spa</label><select id="pk"><option value="0">Celebration Wellness Day</option><option value="1">Half Day Private Spa</option></select>
+<label for="pp">How many in your group?</label><select id="pp"><option value="2">2 guests</option><option value="3">3 guests</option><option value="4" selected>4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option><option value="9">9 guests</option><option value="10">10 guests</option><option value="11">11 guests</option><option value="12">12 guests</option></select>
+<label for="dy">When?</label><select id="dy"><option value="0">Weekday</option><option value="1">Weekend</option></select>
+<label>Add extras</label><label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0"><input type="checkbox" class="xs" value="0" style="width:auto"> 30 minute Botanicals treatment (+£38 each)</label></div>
+<div aria-live="polite"><p class="muted small" style="margin:0">Your private spa</p><p class="big" id="pr"></p><p class="small" id="pe"></p><p class="small" id="in"></p><p class="small">Next available date: <b>Saturday 3 April, Orston</b></p>
+<p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="bk">Check this date</button><button class="btn o" id="gv">Buy as a gift certificate</button></p><p id="ok" class="tag" hidden style="margin-top:12px"></p></div></div></section>
+<script>
+const $=id=>document.getElementById(id);const P=[["Celebration Wellness Day", "9.30am to 6pm", "morning tea, lunch platters, afternoon cake, a guided relaxation session and a 30 minute treatment each", [[2, 2, 300, 325], [3, 3, 250, 275], [4, 5, 200, 220], [6, 12, 180, 195]]], ["Half Day Private Spa", "3.5 hours", "pool, sauna, hot tub, fire area, morning or afternoon tea and bubbly", [[2, 2, 125, 140], [3, 5, 110, 120], [6, 12, 99, 109]]]];const X=[["30 minute Botanicals treatment", 38]];
+function tot(){const p=P[+$("pk").value],n=+$("pp").value,w=+$("dy").value;const t=p[3].find(r=>n>=r[0]&&n<=r[1])||p[3][p[3].length-1];let e=t[2+w];document.querySelectorAll(".xs").forEach(c=>{if(c.checked)e+=X[+c.value][1]});return [p,n,e,e*n,w]}
+function draw(){const [p,n,e,t,w]=tot();$("pr").textContent="£"+t.toLocaleString("en-GB");$("pe").textContent="£"+e+" per person for "+n+", "+(w?"weekend":"weekday")+", "+p[1]+". The whole spa is yours.";$("in").textContent="Includes: "+p[2];$("ok").hidden=true}
+["pk","pp","dy"].forEach(i=>$(i).oninput=draw);document.querySelectorAll(".xs").forEach(c=>c.onchange=draw);
+$("bk").onclick=()=>{const [p,n]=tot();$("ok").hidden=false;$("ok").textContent="Held: "+p[0]+" for "+n+", Saturday 3 April, Orston. We'll confirm by email."};
+$("gv").onclick=()=>{const [p,n,e,t]=tot();$("ok").hidden=false;$("ok").textContent="Gift certificate for "+p[0]+" ("+n+" guests, £"+t.toLocaleString("en-GB")+") ready to send by email straight away."};draw();
+</script>

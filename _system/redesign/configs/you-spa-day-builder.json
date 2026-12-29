@@ -1,0 +1,41 @@
+{
+ "slug": "you-spa-day-builder",
+ "name": "You Spa",
+ "site": "you-spa.co.uk",
+ "brand": {
+  "primary": "#9C9B8A",
+  "bg": "#FFFFFF",
+  "ink": "#4A4A3E",
+  "soft": "#F3F2EC",
+  "alt": "#F3F2EC",
+  "head_font": "'Antic Didone',serif",
+  "body_font": "'Antic Didone',serif",
+  "fontsource": [
+   "antic-didone"
+  ],
+  "radius": "18px",
+  "btn_case": "uppercase",
+  "btn_track": "1px",
+  "btnink": "#fff",
+  "hw": "400",
+  "dark": false
+ },
+ "nav": [
+  "The Spa",
+  "Gifts and Vouchers",
+  "Events",
+  "Private Spa Hire",
+  "What's Trending"
+ ],
+ "header_cta": "Book a treatment",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Holistic wellness day spa in Sandbach, Cheshire</h1><p class=\"lede\">Dr. Hauschka facials, organic massage, Reiki and crystal therapy on The Commons, a quiet place to rejuvenate and revive.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book a treatment</a><a class=\"btn o\" href=\"#feature\" data-new=\"spa day builder\">Build your spa day</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">You Spa</p><p style=\"margin:0 0 6px\">You Spa, 11 The Commons, Sandbach, Cheshire CW11 1EG</p><p style='margin:0 0 6px'><b>01270 910224</b></p><p style='margin:0'>relax@you-spa.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book a treatment</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Spa experiences</h2><div class=\"grid\"><div class=\"card\"><h3>Spa experiences</h3><p style=\"margin:0\">Afternoon Escape and Afternoon Tea spa days.</p></div><div class=\"card\"><h3>Dr. Hauschka facials</h3><p style=\"margin:0\">Organic, results led facials.</p></div><div class=\"card\"><h3>Organic massage</h3><p style=\"margin:0\">Aromatherapy and muscle melt massages.</p></div><div class=\"card\"><h3>Reiki and crystal therapy</h3><p style=\"margin:0\">Holistic treatments to rebalance.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"spa day builder\"><div class=\"wrap\"><h2>Build your spa day</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose a spa experience, how many guests and any extras to see the total, then book a date or send it as a gift voucher.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"pk\" style=\"margin-top:0\">Choose your spa day</label><select id=\"pk\"><option value=\"0\">Afternoon Escape Spa</option><option value=\"1\">Afternoon Tea Spa</option><option value=\"2\">Pamper and Prosecco</option><option value=\"3\">Mum To Be</option></select>\n<label for=\"pp\">How many guests?</label><select id=\"pp\"><option value=\"1\">Just me</option><option value=\"2\" selected>2 guests</option><option value=\"3\">3 guests</option><option value=\"4\">4 guests</option></select>\n<label>Add extras</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xs\" value=\"0\" style=\"width:auto\"> Dr. Hauschka facial (+\u00a335 each)</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xs\" value=\"1\" style=\"width:auto\"> Hopi ear candles (+\u00a320 each)</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xs\" value=\"2\" style=\"width:auto\"> Reflexology (+\u00a325 each)</label></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Your spa day</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"pe\"></p><p class=\"small\" id=\"in\"></p><p class=\"small\">Next available date: <b>Saturday 9 January, Sandbach</b></p>\n<p style=\"display:flex;gap:10px;flex-wrap:wrap\"><button class=\"btn\" id=\"bk\">Book this spa day</button><button class=\"btn o\" id=\"gv\">Buy as a gift voucher</button></p><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit You Spa</h2><p>You Spa, 11 The Commons, Sandbach, Cheshire CW11 1EG</p><p><b>01270 910224</b></p><p><a class=\"btn\" href=\"#\">Book a treatment</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const P=[[\"Afternoon Escape Spa\", 75, 3, \"use of the spa, a 30 minute treatment and refreshments\"], [\"Afternoon Tea Spa\", 95, 3, \"use of the spa, a 30 minute treatment and afternoon tea\"], [\"Pamper and Prosecco\", 65, 2, \"a back, neck and shoulder massage, an express facial and a glass of Prosecco\"], [\"Mum To Be\", 85, 2, \"a pregnancy massage and a facial\"]];const X=[[\"Dr. Hauschka facial\", 35], [\"Hopi ear candles\", 20], [\"Reflexology\", 25]];\nfunction tot(){const p=P[+$(\"pk\").value],n=+$(\"pp\").value;let e=p[1];document.querySelectorAll(\".xs\").forEach(c=>{if(c.checked)e+=X[+c.value][1]});return [p,n,e,e*n]}\nfunction draw(){const [p,n,e,t]=tot();$(\"pr\").textContent=\"\u00a3\"+t.toLocaleString(\"en-GB\");$(\"pe\").textContent=\"\u00a3\"+e+\" per person, \"+p[2]+\" hours. Sample prices.\";$(\"in\").textContent=\"Includes: \"+p[3];$(\"ok\").hidden=true}\n[\"pk\",\"pp\"].forEach(i=>$(i).oninput=draw);document.querySelectorAll(\".xs\").forEach(c=>c.onchange=draw);\n$(\"bk\").onclick=()=>{const [p,n]=tot();$(\"ok\").hidden=false;$(\"ok\").textContent=\"Booked: \"+p[0]+\" for \"+n+\", Saturday 9 January, Sandbach. A confirmation is on its way by email.\"};\n$(\"gv\").onclick=()=>{const [p,n,e,t]=tot();$(\"ok\").hidden=false;$(\"ok\").textContent=\"Gift voucher for \"+p[0]+\" (\"+n+(n>1?\" guests\":\" guest\")+\", \u00a3\"+t+\") ready to send by email or post.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>You Spa</b><p>The Spa, Gifts and Vouchers, Events, Private Spa Hire, What&#x27;s Trending</p>",
+ "changes": [
+  "A real main heading. The only main heading on the current homepage is the 'Get In Touch' form in the footer.",
+  "Spa day prices on the homepage. The current homepage doesn't show any.",
+  "Tap to call on mobile. The phone number is plain text today.",
+  "A spa day builder that books a date or sells a gift voucher in one step."
+ ]
+}

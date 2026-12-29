@@ -1,0 +1,42 @@
+{
+ "slug": "epiphany-hair-price-and-book",
+ "name": "Epiphany Hair Lounge",
+ "site": "epiphanyhair.co.uk",
+ "brand": {
+  "primary": "#B8796D",
+  "bg": "#FFFFFF",
+  "ink": "#2F3439",
+  "soft": "#F6EEEC",
+  "alt": "#F6EEEC",
+  "head_font": "'Mulish',sans-serif",
+  "body_font": "'Mulish',sans-serif",
+  "fontsource": [
+   "mulish"
+  ],
+  "radius": "80px",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "Services",
+  "Grey Blending",
+  "Balayage",
+  "Stylists",
+  "Contact",
+  "Blog"
+ ],
+ "header_cta": "Book now",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Colour specialists and hairdressers in Horsforth</h1><p class=\"lede\">An award winning, vegan friendly and cruelty free salon on New Road Side, from grey blending and balayage to root melts and cuts.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book now</a><a class=\"btn o\" href=\"#feature\" data-new=\"price guide and booking\">See your price, then book</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Epiphany Hair Lounge</p><p style=\"margin:0 0 6px\">Epiphany Hair Lounge, 81 New Road Side, Horsforth, Leeds LS18 4QD</p><p style='margin:0 0 6px'><b>0113 258 1521</b></p><p style='margin:0'>info@epiphanyhair.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book now</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Specialists in colour</h2><div class=\"grid\"><div class=\"card\"><h3>Grey blending</h3><p style=\"margin:0\">Soft, natural coverage that grows out gently.</p></div><div class=\"card\"><h3>Balayage and ombre</h3><p style=\"margin:0\">Hand painted colour with a lived in finish.</p></div><div class=\"card\"><h3>Cuts and restyles</h3><p style=\"margin:0\">Ladies, gents and children&#x27;s cuts.</p></div><div class=\"card\"><h3>Olaplex treatments</h3><p style=\"margin:0\">Stronger, healthier hair with every colour.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"price guide and booking\"><div class=\"wrap\"><h2>See your price, then book</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose a service, your hair length and stylist level to see a sample price and time, then book the next opening without leaving the site.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"loc\" style=\"margin-top:0\">Salon</label><select id=\"loc\"><option>81 New Road Side, Horsforth</option></select>\n<label for=\"sv\">Service</label><select id=\"sv\"><option value=\"0\">Ladies cut</option><option value=\"1\">Blow dry</option><option value=\"2\">Root colour</option><option value=\"3\">Full head colour</option><option value=\"4\">Balayage or ombre</option><option value=\"5\">Gents cut</option></select>\n<label for=\"ln\">Hair length</label><select id=\"ln\"><option value=\"0\">Short</option><option value=\"1\" selected>Shoulder length</option><option value=\"2\">Long or thick</option></select>\n<label for=\"lv\">Stylist level</label><select id=\"lv\"><option value=\"0\">Stylist</option><option value=\"1\">Senior stylist</option><option value=\"2\">Director</option></select></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Price and time</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"tm\"></p><p class=\"small\">Next opening: <b id=\"nx\"></b></p><button class=\"btn\" id=\"bk\">Book this</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Epiphany Hair Lounge</h2><p>Epiphany Hair Lounge, 81 New Road Side, Horsforth, Leeds LS18 4QD</p><p><b>0113 258 1521</b></p><p><a class=\"btn\" href=\"#\">Book now</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);\nconst S=[[\"Ladies cut\", [45, 45, 45], 45], [\"Blow dry\", [30, 34, 38], 40], [\"Root colour\", [57, 57, 57], 75], [\"Full head colour\", [70, 80, 90], 105], [\"Balayage or ombre\", [110, 125, 140], 180], [\"Gents cut\", [32, 32, 32], 30]];const N={\"81 New Road Side, Horsforth\": \"Wednesday 10:30\"};const L=[1,1.15,1.35];\nfunction draw(){const s=S[+$(\"sv\").value],p=Math.round(s[1][+$(\"ln\").value]*L[+$(\"lv\").value]);$(\"pr\").textContent=\"\u00a3\"+p;$(\"tm\").textContent=\"About \"+s[2]+\" minutes. Sample prices; a free consultation is offered for colour changes.\";$(\"nx\").textContent=N[$(\"loc\").value];$(\"ok\").hidden=true}\n[\"loc\",\"sv\",\"ln\",\"lv\"].forEach(i=>$(i).oninput=draw);$(\"bk\").onclick=()=>{$(\"ok\").hidden=false;$(\"ok\").textContent=\"Booked: \"+S[+$(\"sv\").value][0]+\" at \"+$(\"loc\").value+\", \"+N[$(\"loc\").value]+\".\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Epiphany Hair Lounge</b><p>Services, Grey Blending, Balayage, Stylists, Contact, Blog</p>",
+ "changes": [
+  "Tap to call on mobile. The phone number on the current site isn't a tap to call link on any page.",
+  "Prices on the homepage. Today they only appear on each stylist's own page, not on the Services page.",
+  "Booking in the page, in one flow, rather than a separate Treatwell window.",
+  "An up to date footer. The current one reads Copyright 2021."
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "slug": "scented-garden-private-spa",
+ "name": "The Scented Garden",
+ "site": "scentedgarden.co.uk",
+ "brand": {
+  "primary": "#7F8C76",
+  "bg": "#FFFFFF",
+  "ink": "#1F1F1F",
+  "soft": "#EEF0EB",
+  "alt": "#EEF0EB",
+  "head_font": "'Cormorant Garamond',serif",
+  "body_font": "'EB Garamond',serif",
+  "fontsource": [
+   "cormorant-garamond",
+   "eb-garamond"
+  ],
+  "radius": "6px",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "500",
+  "dark": false
+ },
+ "nav": [
+  "About Us",
+  "Our Packages",
+  "Treatment Menu",
+  "Events",
+  "Reviews",
+  "FAQ",
+  "Contact"
+ ],
+ "header_cta": "Check availability",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Your own private day spa in Orston, Nottinghamshire</h1><p class=\"lede\">The whole spa to yourselves, for 2 to 12 guests: indoor pool, aromatherapy sauna, hot tub, gardens and homemade food.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Check availability</a><a class=\"btn o\" href=\"#feature\" data-new=\"private spa builder\">Price your private spa day</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">The Scented Garden</p><p style=\"margin:0 0 6px\">The Scented Garden, Orston, Nottinghamshire</p><p style='margin:0'>caroline@scentedgarden.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Check availability</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Your time, your space, your private spa</h2><div class=\"grid\"><div class=\"card\"><h3>Celebration Wellness Days</h3><p style=\"margin:0\">9.30am to 6pm, with lunch, cake and a treatment each.</p></div><div class=\"card\"><h3>Half day private spa</h3><p style=\"margin:0\">3.5 hours, morning or afternoon.</p></div><div class=\"card\"><h3>Botanicals treatments</h3><p style=\"margin:0\">Organic 30 minute treatments.</p></div><div class=\"card\"><h3>Gift certificates</h3><p style=\"margin:0\">Bought online and sent straight away.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"private spa builder\"><div class=\"wrap\"><h2>Price your private spa day</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose a package, your group size and weekday or weekend to see the total, then check a date or buy it as a gift certificate.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"pk\" style=\"margin-top:0\">Choose your private spa</label><select id=\"pk\"><option value=\"0\">Celebration Wellness Day</option><option value=\"1\">Half Day Private Spa</option></select>\n<label for=\"pp\">How many in your group?</label><select id=\"pp\"><option value=\"2\">2 guests</option><option value=\"3\">3 guests</option><option value=\"4\" selected>4 guests</option><option value=\"5\">5 guests</option><option value=\"6\">6 guests</option><option value=\"7\">7 guests</option><option value=\"8\">8 guests</option><option value=\"9\">9 guests</option><option value=\"10\">10 guests</option><option value=\"11\">11 guests</option><option value=\"12\">12 guests</option></select>\n<label for=\"dy\">When?</label><select id=\"dy\"><option value=\"0\">Weekday</option><option value=\"1\">Weekend</option></select>\n<label>Add extras</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"xs\" value=\"0\" style=\"width:auto\"> 30 minute Botanicals treatment (+\u00a338 each)</label></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Your private spa</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"pe\"></p><p class=\"small\" id=\"in\"></p><p class=\"small\">Next available date: <b>Saturday 3 April, Orston</b></p>\n<p style=\"display:flex;gap:10px;flex-wrap:wrap\"><button class=\"btn\" id=\"bk\">Check this date</button><button class=\"btn o\" id=\"gv\">Buy as a gift certificate</button></p><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit The Scented Garden</h2><p>The Scented Garden, Orston, Nottinghamshire</p><p><a class=\"btn\" href=\"#\">Check availability</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const P=[[\"Celebration Wellness Day\", \"9.30am to 6pm\", \"morning tea, lunch platters, afternoon cake, a guided relaxation session and a 30 minute treatment each\", [[2, 2, 300, 325], [3, 3, 250, 275], [4, 5, 200, 220], [6, 12, 180, 195]]], [\"Half Day Private Spa\", \"3.5 hours\", \"pool, sauna, hot tub, fire area, morning or afternoon tea and bubbly\", [[2, 2, 125, 140], [3, 5, 110, 120], [6, 12, 99, 109]]]];const X=[[\"30 minute Botanicals treatment\", 38]];\nfunction tot(){const p=P[+$(\"pk\").value],n=+$(\"pp\").value,w=+$(\"dy\").value;const t=p[3].find(r=>n>=r[0]&&n<=r[1])||p[3][p[3].length-1];let e=t[2+w];document.querySelectorAll(\".xs\").forEach(c=>{if(c.checked)e+=X[+c.value][1]});return [p,n,e,e*n,w]}\nfunction draw(){const [p,n,e,t,w]=tot();$(\"pr\").textContent=\"\u00a3\"+t.toLocaleString(\"en-GB\");$(\"pe\").textContent=\"\u00a3\"+e+\" per person for \"+n+\", \"+(w?\"weekend\":\"weekday\")+\", \"+p[1]+\". The whole spa is yours.\";$(\"in\").textContent=\"Includes: \"+p[2];$(\"ok\").hidden=true}\n[\"pk\",\"pp\",\"dy\"].forEach(i=>$(i).oninput=draw);document.querySelectorAll(\".xs\").forEach(c=>c.onchange=draw);\n$(\"bk\").onclick=()=>{const [p,n]=tot();$(\"ok\").hidden=false;$(\"ok\").textContent=\"Held: \"+p[0]+\" for \"+n+\", Saturday 3 April, Orston. We'll confirm by email.\"};\n$(\"gv\").onclick=()=>{const [p,n,e,t]=tot();$(\"ok\").hidden=false;$(\"ok\").textContent=\"Gift certificate for \"+p[0]+\" (\"+n+\" guests, \u00a3\"+t.toLocaleString(\"en-GB\")+\") ready to send by email straight away.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>The Scented Garden</b><p>About Us, Our Packages, Treatment Menu, Events, Reviews, FAQ, Contact</p>",
+ "changes": [
+  "A main heading that says what you are. The only main heading on the current homepage is '@the.scentedgarden'.",
+  "Gift certificates bought online and sent straight away, instead of by email.",
+  "Group size and weekday or weekend prices worked out for visitors.",
+  "Page titles fixed. The Reviews page currently shows as 'Gallery 3'."
+ ]
+}
