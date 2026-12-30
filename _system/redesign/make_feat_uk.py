@@ -152,10 +152,11 @@ $("gv").onclick=()=>{{const [p,n,e,t]=tot();$("ok").hidden=false;$("ok").textCon
     open(os.path.join(OUT, name + ".html"), "w").write(html)
 
 
-def petreg(name, species, visits, plan, slot, book_label="Register and book"):
+def petreg(name, species, visits, plan, slot, book_label="Register and book", exact=False):
     """New pet registration with a first appointment and health plan figure. Added 23 Dec 2026 for vets.
     species: list of [label, health plan per month]. visits: list of [label, price, minutes, note].
-    plan: text naming what the health plan covers. All prices are samples."""
+    plan: text naming what the health plan covers. All prices are samples.
+    exact=True (added 30 Dec 2026) shows the practice's own published plan prices to the penny, with no senior uplift."""
     so = "".join(f'<option value="{i}">{s[0]}</option>' for i, s in enumerate(species))
     vo = "".join(f'<option value="{i}">{v[0]}</option>' for i, v in enumerate(visits))
     html = f'''<section class="wrap"><div class="panel grid2"><div>
@@ -167,7 +168,7 @@ def petreg(name, species, visits, plan, slot, book_label="Register and book"):
 <div aria-live="polite"><p class="muted small" style="margin:0">Your first visit</p><p class="big" id="pr"></p><p class="small" id="vt"></p><p class="small" id="hpt"></p><p class="small">First available: <b>{slot}</b></p><button class="btn" id="bk">{book_label}</button><p id="ok" class="tag" hidden style="margin-top:12px"></p><p class="small muted">Sample prices. Registration takes about a minute and your details go straight to reception.</p></div></div></section>
 <script>
 const $=id=>document.getElementById(id);const S={json.dumps(species)};const V={json.dumps(visits)};const PL="{plan}";
-function draw(){{const s=S[+$("sp").value],v=V[+$("vs").value],a=+$("ag").value,hp=$("hp").checked;let p=v[1];if(hp)p=Math.round(p*0.5);$("pr").textContent=p?"\\u00a3"+p:"Free";$("vt").textContent=v[3]+", about "+v[2]+" minutes"+(a==2?". Senior pets get a longer check.":a==0?". Includes a puppy or kitten starter chat.":".");$("hpt").textContent=hp?"Health plan from \\u00a3"+(s[1]+(a==2?3:0))+" a month: "+PL+". Plan members pay half for this visit.":"Add the health plan to spread the cost of routine care.";$("ok").hidden=true}}
+function draw(){{const s=S[+$("sp").value],v=V[+$("vs").value],a=+$("ag").value,hp=$("hp").checked;let p=v[1];{'' if exact else 'if(hp)p=Math.round(p*0.5);'}$("pr").textContent=p?"\\u00a3"+p:"Free";$("vt").textContent=v[3]+", about "+v[2]+" minutes"+(a==2?". Senior pets get a longer check.":a==0?". Includes a puppy or kitten starter chat.":".");$("hpt").textContent=hp?"Health plan from \\u00a3"+{'s[1].toFixed(2)' if exact else '(s[1]+(a==2?3:0))'}+" a month: "+PL+{'"."' if exact else '". Plan members pay half for this visit."'}:"Add the health plan to spread the cost of routine care.";$("ok").hidden=true}}
 ["sp","ag","vs","hp"].forEach(i=>$(i).oninput=draw);$("hp").onchange=draw;
 $("bk").onclick=()=>{{const n=$("pn").value.trim()||"your pet";$("ok").hidden=false;$("ok").textContent="Thanks, "+n+" is registered and booked for {slot}. A confirmation is on its way by email."}};draw();
 </script>'''
@@ -576,4 +577,61 @@ if __name__ == "__main__":
                  [[2, 2, 125, 140], [3, 5, 110, 120], [6, 12, 99, 109]]]],
                [["30 minute Botanicals treatment", 38]],
                "Saturday 3 April, Orston")
+    # Batch 10, 30 Dec 2026: vets (Ludlow, Bridgnorth, Leek) and physio (Chester, Cheltenham)
+    petreg("teme",
+           [["Cat", 20.00], ["Small dog (up to 10kg)", 19.50], ["Medium dog (10 to 20kg)", 20.50], ["Large dog (20 to 40kg)", 24.50], ["Extra large dog (over 40kg)", 28.00]],
+           [["New pet health check", 50, 15, "A full nose to tail check with one of our vets"],
+            ["Vaccination (first or booster)", 60, 15, "Vaccination and health check"],
+            ["Nurse clinic: nails, weight or microchip", 15, 20, "A relaxed visit with one of our nurses"],
+            ["Pet physiotherapy assessment", 45, 45, "An assessment with our pet physiotherapist"]],
+           "routine preventative care, collected monthly by Vetsure",
+           "Monday 4 January, The Casemill, Ludlow", exact=True)
+    petreg("bridgnorth",
+           [["Toy dog (up to 4.5kg)", 12.50], ["Small dog (4.6 to 10kg)", 15.00], ["Medium dog (10.1 to 20kg)", 16.00], ["Large dog (20.1 to 40kg)", 20.00], ["Giant dog (over 40kg)", 24.00]],
+           [["Consultation", 57, 15, "A full 15 minute consultation with Sarah, John, Dave or Will"],
+            ["Booster and health check", 70, 15, "Annual booster with a full health check"],
+            ["Puppy or kitten vaccination course", 90, 15, "The full primary vaccination course"],
+            ["Rabbit vaccination (RHD1/2 and Myxomatosis)", 74, 15, "Combined rabbit vaccination"]],
+           "routine preventative care plus 10% off food, treats and toys",
+           "Monday 4 January, 52 Whitburn Street", exact=True)
+    petreg("moorland",
+           [["Dog", 15.00], ["Cat", 13.00], ["Rabbit", 9.00], ["Small pet", 7.00]],
+           [["New pet health check", 48, 15, "A full health check with one of our vets"],
+            ["Vaccination (first or booster)", 58, 15, "Vaccination and health check"],
+            ["Nurse clinic", 18, 20, "Nails, weight checks, microchips and advice"],
+            ["Puppy or kitten first visit", 40, 20, "A first check and a chat about vaccinations"]],
+           "routine care (a sample plan, not a current offer)",
+           "Monday 4 January, St Luke's House", exact=True)
+    physio("prophysio",
+           [["Back, neck or spinal pain", 0, "A full assessment with a senior physiotherapist and a personal recovery plan."],
+            ["Sports or dance injury", 0, "Assessment and treatment from our sports and dance injury team."],
+            ["Work related injury or claim", 0, "Assessment with a written report if you need one for your claim."],
+            ["Pre or post natal", 0, "Gentle assessment and treatment before or after birth."],
+            ["Foot, knee or walking pain", 1, "Biomechanical and gait analysis to find the cause."],
+            ["Not sure, I'd like a full check", 2, "A Full Body MOT with one of our senior physiotherapists."]],
+           [["Physiotherapy assessment", 60, 45, "a senior physiotherapist"], ["Biomechanical and gait analysis", 85, 60, "a clinical specialist"],
+            ["Full Body MOT", 95, 60, "a senior physiotherapist"]],
+           "Tomorrow 7:30am, Hoole")
+    physio("cotswold",
+           [["Back pain or spinal problems", 0, "A full assessment with a chartered physiotherapist and a home exercise plan."],
+            ["Sports injury", 0, "Assessment, hands on treatment and a plan to get you back to sport."],
+            ["Muscle tension or recovery", 1, "A massage treatment to ease tension and aid recovery."],
+            ["Dizziness or balance problems", 2, "A balance and vestibular assessment."],
+            ["Hand or wrist problem", 3, "An assessment with our hand therapist."],
+            ["Not sure, I'd like advice", 0, "Start with a physiotherapy assessment and we'll guide you."]],
+           [["Physiotherapy assessment", 55, 45, "a chartered physiotherapist"], ["Massage treatment", 50, 60, "a massage therapist"],
+            ["Balance and vestibular assessment", 65, 60, "a vestibular physiotherapist"], ["Hand therapy assessment", 60, 45, "a hand therapist"]],
+           "Tuesday 7:30pm, Bath Road")
+    physio("cheltphysio",
+           [["Back or neck pain", 0, "A full assessment with a chartered physiotherapist and a home exercise plan."],
+            ["Sports injury", 0, "Assessment and treatment to get you back to your sport."],
+            ["Pain during pregnancy", 0, "Gentle assessment and treatment for pregnancy related pain."],
+            ["Long standing tendon pain", 1, "Shockwave therapy, often used when tendon pain hasn't settled."],
+            ["Dizziness or balance problems", 2, "A vestibular rehabilitation assessment."],
+            ["My child's injury or pain", 3, "Paediatric MSK physiotherapy for children and teenagers."],
+            ["Tight or tired muscles", 4, "A sports massage to ease tension."]],
+           [["Physiotherapy assessment", 65, 45, "a chartered physiotherapist"], ["Shockwave therapy", 70, 30, "a physiotherapist"],
+            ["Vestibular assessment", 75, 60, "a vestibular physiotherapist"], ["Paediatric physiotherapy", 65, 45, "a paediatric physiotherapist"],
+            ["Sports massage", 55, 45, "a sports massage therapist"]],
+           "Monday 8:30am, Bath Parade")
     print(sorted(os.listdir(OUT)))

@@ -1,0 +1,43 @@
+{
+ "slug": "moorland-vets-register-and-book",
+ "name": "Moorland Veterinary Centre",
+ "site": "moorlandvet.co.uk",
+ "brand": {
+  "primary": "#598332",
+  "bg": "#FFFFFF",
+  "ink": "#333333",
+  "soft": "#F1F5EC",
+  "alt": "#F1F5EC",
+  "head_font": "'Volkhov',serif",
+  "body_font": "'Open Sans',sans-serif",
+  "fontsource": [
+   "volkhov",
+   "open-sans"
+  ],
+  "radius": "4px",
+  "btn_case": "uppercase",
+  "btn_track": "0.5px",
+  "btnink": "#fff",
+  "hw": "400",
+  "dark": false
+ },
+ "nav": [
+  "About",
+  "Facilities",
+  "Team",
+  "Fact sheets",
+  "Contact",
+  "Emergency"
+ ],
+ "header_cta": "Book an appointment",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Your independent mixed practice in Leek</h1><p class=\"lede\">Friendly, affordable care with traditional values in the Staffordshire Moorlands, and the only practice in Leek covering its own out of hours for registered clients.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book an appointment</a><a class=\"btn o\" href=\"#feature\" data-new=\"register and book\">Register your pet and book</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Moorland Veterinary Centre</p><p style=\"margin:0 0 6px\">Moorland Veterinary Centre, St Luke&#x27;s House, Vicarage Road, Leek ST13 6AS</p><p style='margin:0 0 6px'><b>01538 382129</b></p><p style='margin:0'>reception@moorlandvet.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book an appointment</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Our practice facilities</h2><div class=\"grid\"><div class=\"card\"><h3>Surgical and diagnostic</h3><p style=\"margin:0\">Modern theatres with close patient monitoring.</p></div><div class=\"card\"><h3>Hospitalisation</h3><p style=\"margin:0\">Purpose built kennels, and you&#x27;re welcome to visit.</p></div><div class=\"card\"><h3>Nurse consultations</h3><p style=\"margin:0\">Advice, weight checks and more from our nursing team.</p></div><div class=\"card\"><h3>Large animals and smallholders</h3><p style=\"margin:0\">TB testing, scanning, fertility work and call outs.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"register and book\"><div class=\"wrap\"><h2>Register your pet and book</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose your pet and first visit to see a sample price, then register and book online in about a minute, any time of day.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"sp\" style=\"margin-top:0\">Your pet</label><select id=\"sp\"><option value=\"0\">Dog</option><option value=\"1\">Cat</option><option value=\"2\">Rabbit</option><option value=\"3\">Small pet</option></select>\n<label for=\"ag\">Age</label><select id=\"ag\"><option value=\"0\">Under 1 year</option><option value=\"1\" selected>1 to 7 years</option><option value=\"2\">8 years or older</option></select>\n<label for=\"vs\">First visit</label><select id=\"vs\"><option value=\"0\">New pet health check</option><option value=\"1\">Vaccination (first or booster)</option><option value=\"2\">Nurse clinic</option><option value=\"3\">Puppy or kitten first visit</option></select>\n<label for=\"pn\">Pet's name</label><input id=\"pn\" placeholder=\"For example, Biscuit\" autocomplete=\"off\">\n<label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin-top:14px\"><input type=\"checkbox\" id=\"hp\" style=\"width:auto\" checked> Join the health plan</label></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Your first visit</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"vt\"></p><p class=\"small\" id=\"hpt\"></p><p class=\"small\">First available: <b>Monday 4 January, St Luke's House</b></p><button class=\"btn\" id=\"bk\">Register and book</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p><p class=\"small muted\">Sample prices. Registration takes about a minute and your details go straight to reception.</p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Moorland Veterinary Centre</h2><p>Moorland Veterinary Centre, St Luke&#x27;s House, Vicarage Road, Leek ST13 6AS</p><p><b>01538 382129</b></p><p><a class=\"btn\" href=\"#\">Book an appointment</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const S=[[\"Dog\", 15.0], [\"Cat\", 13.0], [\"Rabbit\", 9.0], [\"Small pet\", 7.0]];const V=[[\"New pet health check\", 48, 15, \"A full health check with one of our vets\"], [\"Vaccination (first or booster)\", 58, 15, \"Vaccination and health check\"], [\"Nurse clinic\", 18, 20, \"Nails, weight checks, microchips and advice\"], [\"Puppy or kitten first visit\", 40, 20, \"A first check and a chat about vaccinations\"]];const PL=\"routine care (a sample plan, not a current offer)\";\nfunction draw(){const s=S[+$(\"sp\").value],v=V[+$(\"vs\").value],a=+$(\"ag\").value,hp=$(\"hp\").checked;let p=v[1];$(\"pr\").textContent=p?\"\\u00a3\"+p:\"Free\";$(\"vt\").textContent=v[3]+\", about \"+v[2]+\" minutes\"+(a==2?\". Senior pets get a longer check.\":a==0?\". Includes a puppy or kitten starter chat.\":\".\");$(\"hpt\").textContent=hp?\"Health plan from \\u00a3\"+s[1].toFixed(2)+\" a month: \"+PL+\".\":\"Add the health plan to spread the cost of routine care.\";$(\"ok\").hidden=true}\n[\"sp\",\"ag\",\"vs\",\"hp\"].forEach(i=>$(i).oninput=draw);$(\"hp\").onchange=draw;\n$(\"bk\").onclick=()=>{const n=$(\"pn\").value.trim()||\"your pet\";$(\"ok\").hidden=false;$(\"ok\").textContent=\"Thanks, \"+n+\" is registered and booked for Monday 4 January, St Luke's House. A confirmation is on its way by email.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Moorland Veterinary Centre</b><p>About, Facilities, Team, Fact sheets, Contact, Emergency</p>",
+ "changes": [
+  "Book a vet or nurse appointment online, not only by phone.",
+  "Register a new pet online in about a minute.",
+  "Prices on the page, not only in a PDF download.",
+  "Your own out of hours cover made clear on every page."
+ ]
+}

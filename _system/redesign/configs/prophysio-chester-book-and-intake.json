@@ -1,0 +1,43 @@
+{
+ "slug": "prophysio-chester-book-and-intake",
+ "name": "ProPhysio",
+ "site": "chesterphysio.co.uk",
+ "brand": {
+  "primary": "#002E5D",
+  "bg": "#FFFFFF",
+  "ink": "#1F2933",
+  "soft": "#EAF1F6",
+  "alt": "#EAF1F6",
+  "head_font": "'Barlow',sans-serif",
+  "body_font": "'Barlow',sans-serif",
+  "fontsource": [
+   "barlow"
+  ],
+  "radius": "3px",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "600",
+  "dark": false
+ },
+ "nav": [
+  "Home",
+  "Services",
+  "Physiotherapy",
+  "Sports Injury",
+  "Back Care",
+  "Consultation Room Hire",
+  "How to Find Us"
+ ],
+ "header_cta": "Book an appointment",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Spinal and sports injury clinic in Chester</h1><p class=\"lede\">Senior physiotherapists and clinical specialists in Hoole since 1997, with early morning, evening and weekend appointments and an onsite car park.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book an appointment</a><a class=\"btn o\" href=\"#feature\" data-new=\"appointment finder\">Find the right appointment</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">ProPhysio</p><p style=\"margin:0 0 6px\">ProPhysio, Greengates, 5 Greenfield Lane, Hoole, Chester CH2 2PA</p><p style='margin:0 0 6px'><b>01244 350 550</b></p><p style='margin:0'>reception@prophysiouk.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book an appointment</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>What we treat</h2><div class=\"grid\"><div class=\"card\"><h3>Sports and dance injuries</h3><p style=\"margin:0\">Diagnosis, treatment and a plan to prevent the next one.</p></div><div class=\"card\"><h3>Spinal, neck and shoulder</h3><p style=\"margin:0\">Hands on care with a personal exercise plan.</p></div><div class=\"card\"><h3>Bio-mechanical and gait analysis</h3><p style=\"margin:0\">Find the cause of foot, knee and hip pain.</p></div><div class=\"card\"><h3>Onsite gym</h3><p style=\"margin:0\">Rehabilitation in our own fully equipped gymnasium.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"appointment finder\"><div class=\"wrap\"><h2>Find the right appointment</h2><p class=\"lede\" style=\"margin-bottom:18px\">Tell us where it hurts to see the appointment we&#x27;d suggest and a sample price, then book and send your details in one step.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"ar\" style=\"margin-top:0\">Where does it hurt, or what do you need?</label><select id=\"ar\"><option value=\"0\">Back, neck or spinal pain</option><option value=\"1\">Sports or dance injury</option><option value=\"2\">Work related injury or claim</option><option value=\"3\">Pre or post natal</option><option value=\"4\">Foot, knee or walking pain</option><option value=\"5\">Not sure, I'd like a full check</option></select>\n<label for=\"du\">How long has it been going on?</label><select id=\"du\"><option value=\"0\">Less than 6 weeks</option><option value=\"1\">6 weeks to 3 months</option><option value=\"2\">More than 3 months</option></select>\n<label for=\"ps\">Pain today: <b id=\"psv\">5</b> out of 10</label><input id=\"ps\" type=\"range\" min=\"0\" max=\"10\" value=\"5\">\n<label for=\"gl\">What would you like to get back to?</label><input id=\"gl\" placeholder=\"For example, running, sleeping well, work\" autocomplete=\"off\"></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">We suggest</p><p class=\"big\" id=\"ap\" style=\"font-size:26px\"></p><p class=\"small\" id=\"wy\"></p><p class=\"small\" id=\"pr\"></p><p class=\"small\">Next opening: <b>Tomorrow 7:30am, Hoole</b></p><button class=\"btn\" id=\"bk\">Book and send my form</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p><p class=\"small muted\">Sample prices. Your answers arrive with the booking, so the first session starts with treatment, not paperwork.</p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit ProPhysio</h2><p>ProPhysio, Greengates, 5 Greenfield Lane, Hoole, Chester CH2 2PA</p><p><b>01244 350 550</b></p><p><a class=\"btn\" href=\"#\">Book an appointment</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const A=[[\"Back, neck or spinal pain\", 0, \"A full assessment with a senior physiotherapist and a personal recovery plan.\"], [\"Sports or dance injury\", 0, \"Assessment and treatment from our sports and dance injury team.\"], [\"Work related injury or claim\", 0, \"Assessment with a written report if you need one for your claim.\"], [\"Pre or post natal\", 0, \"Gentle assessment and treatment before or after birth.\"], [\"Foot, knee or walking pain\", 1, \"Biomechanical and gait analysis to find the cause.\"], [\"Not sure, I'd like a full check\", 2, \"A Full Body MOT with one of our senior physiotherapists.\"]];const P=[[\"Physiotherapy assessment\", 60, 45, \"a senior physiotherapist\"], [\"Biomechanical and gait analysis\", 85, 60, \"a clinical specialist\"], [\"Full Body MOT\", 95, 60, \"a senior physiotherapist\"]];\nfunction draw(){const a=A[+$(\"ar\").value],p=P[a[1]],d=+$(\"du\").value;$(\"psv\").textContent=$(\"ps\").value;$(\"ap\").textContent=p[0];$(\"wy\").textContent=a[2]+(d==2?\" As it has lasted a while, we'd plan a few sessions with exercises in between.\":\"\");$(\"pr\").textContent=\"\\u00a3\"+p[1]+\", \"+p[2]+\" minutes with \"+p[3]+\".\";$(\"ok\").hidden=true}\n[\"ar\",\"du\",\"ps\"].forEach(i=>$(i).oninput=draw);\n$(\"bk\").onclick=()=>{const a=A[+$(\"ar\").value],p=P[a[1]];$(\"ok\").hidden=false;$(\"ok\").textContent=\"Booked: \"+p[0]+\", Tomorrow 7:30am, Hoole. Your form has been sent to the clinic and a confirmation is on its way by email.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>ProPhysio</b><p>Home, Services, Physiotherapy, Sports Injury, Back Care, Consultation Room Hire, How to Find Us</p>",
+ "changes": [
+  "Menu links that go to the right pages. Today 'Physiotherapy' opens the Pre/Post Natal page.",
+  "A correctly spelt booking button. Today the menu reads 'Book Apppointment'.",
+  "Prices before booking. No page on the current site lists an appointment price.",
+  "A main heading on the homepage, which has none today."
+ ]
+}

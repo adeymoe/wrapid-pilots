@@ -1,0 +1,43 @@
+{
+ "slug": "cotswold-physio-book-and-intake",
+ "name": "Cotswold Physiotherapy Centre",
+ "site": "cotswoldphysio.co.uk",
+ "brand": {
+  "primary": "#3089CF",
+  "bg": "#FFFFFF",
+  "ink": "#16163F",
+  "soft": "#EAF3FB",
+  "alt": "#EAF3FB",
+  "head_font": "'Poppins',sans-serif",
+  "body_font": "'Poppins',sans-serif",
+  "fontsource": [
+   "poppins"
+  ],
+  "radius": "0px",
+  "btn_case": "none",
+  "btn_track": "0",
+  "btnink": "#fff",
+  "hw": "500",
+  "dark": false
+ },
+ "nav": [
+  "Treatments",
+  "Physiotherapy",
+  "Sports Injuries",
+  "Massage",
+  "Acupuncture",
+  "Back Pain",
+  "Contact Us"
+ ],
+ "header_cta": "Book now",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Physiotherapy in Cheltenham, focussed 100% on our patients</h1><p class=\"lede\">General, sports, neurological, vestibular and hand physiotherapy on Bath Road, open seven days with evenings until 9pm on Tuesdays and Thursdays.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book now</a><a class=\"btn o\" href=\"#feature\" data-new=\"appointment finder\">Find the right appointment</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Cotswold Physiotherapy Centre</p><p style=\"margin:0 0 6px\">Cotswold Physiotherapy Centre, 105-107 Bath Road, Cheltenham GL53 7LE</p><p style='margin:0 0 6px'><b>01242 228019</b></p><p style='margin:0'>info@cotswoldphysio.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book now</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Our treatments</h2><div class=\"grid\"><div class=\"card\"><h3>General physiotherapy</h3><p style=\"margin:0\">Treatment and recovery for joints, muscles and nerves.</p></div><div class=\"card\"><h3>Sports injuries</h3><p style=\"margin:0\">Rehabilitation to get you back to your sport.</p></div><div class=\"card\"><h3>Balance and vestibular</h3><p style=\"margin:0\">Help with dizziness and balance problems.</p></div><div class=\"card\"><h3>Hand therapy</h3><p style=\"margin:0\">Specialist care for hand and wrist problems.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"appointment finder\"><div class=\"wrap\"><h2>Find the right appointment</h2><p class=\"lede\" style=\"margin-bottom:18px\">Tell us where it hurts to see the appointment we&#x27;d suggest and a sample price, then book and send your details in one step.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"ar\" style=\"margin-top:0\">Where does it hurt, or what do you need?</label><select id=\"ar\"><option value=\"0\">Back pain or spinal problems</option><option value=\"1\">Sports injury</option><option value=\"2\">Muscle tension or recovery</option><option value=\"3\">Dizziness or balance problems</option><option value=\"4\">Hand or wrist problem</option><option value=\"5\">Not sure, I'd like advice</option></select>\n<label for=\"du\">How long has it been going on?</label><select id=\"du\"><option value=\"0\">Less than 6 weeks</option><option value=\"1\">6 weeks to 3 months</option><option value=\"2\">More than 3 months</option></select>\n<label for=\"ps\">Pain today: <b id=\"psv\">5</b> out of 10</label><input id=\"ps\" type=\"range\" min=\"0\" max=\"10\" value=\"5\">\n<label for=\"gl\">What would you like to get back to?</label><input id=\"gl\" placeholder=\"For example, running, sleeping well, work\" autocomplete=\"off\"></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">We suggest</p><p class=\"big\" id=\"ap\" style=\"font-size:26px\"></p><p class=\"small\" id=\"wy\"></p><p class=\"small\" id=\"pr\"></p><p class=\"small\">Next opening: <b>Tuesday 7:30pm, Bath Road</b></p><button class=\"btn\" id=\"bk\">Book and send my form</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p><p class=\"small muted\">Sample prices. Your answers arrive with the booking, so the first session starts with treatment, not paperwork.</p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Cotswold Physiotherapy Centre</h2><p>Cotswold Physiotherapy Centre, 105-107 Bath Road, Cheltenham GL53 7LE</p><p><b>01242 228019</b></p><p><a class=\"btn\" href=\"#\">Book now</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const A=[[\"Back pain or spinal problems\", 0, \"A full assessment with a chartered physiotherapist and a home exercise plan.\"], [\"Sports injury\", 0, \"Assessment, hands on treatment and a plan to get you back to sport.\"], [\"Muscle tension or recovery\", 1, \"A massage treatment to ease tension and aid recovery.\"], [\"Dizziness or balance problems\", 2, \"A balance and vestibular assessment.\"], [\"Hand or wrist problem\", 3, \"An assessment with our hand therapist.\"], [\"Not sure, I'd like advice\", 0, \"Start with a physiotherapy assessment and we'll guide you.\"]];const P=[[\"Physiotherapy assessment\", 55, 45, \"a chartered physiotherapist\"], [\"Massage treatment\", 50, 60, \"a massage therapist\"], [\"Balance and vestibular assessment\", 65, 60, \"a vestibular physiotherapist\"], [\"Hand therapy assessment\", 60, 45, \"a hand therapist\"]];\nfunction draw(){const a=A[+$(\"ar\").value],p=P[a[1]],d=+$(\"du\").value;$(\"psv\").textContent=$(\"ps\").value;$(\"ap\").textContent=p[0];$(\"wy\").textContent=a[2]+(d==2?\" As it has lasted a while, we'd plan a few sessions with exercises in between.\":\"\");$(\"pr\").textContent=\"\\u00a3\"+p[1]+\", \"+p[2]+\" minutes with \"+p[3]+\".\";$(\"ok\").hidden=true}\n[\"ar\",\"du\",\"ps\"].forEach(i=>$(i).oninput=draw);\n$(\"bk\").onclick=()=>{const a=A[+$(\"ar\").value],p=P[a[1]];$(\"ok\").hidden=false;$(\"ok\").textContent=\"Booked: \"+p[0]+\", Tuesday 7:30pm, Bath Road. Your form has been sent to the clinic and a confirmation is on its way by email.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Cotswold Physiotherapy Centre</b><p>Treatments, Physiotherapy, Sports Injuries, Massage, Acupuncture, Back Pain, Contact Us</p>",
+ "changes": [
+  "A prices link that shows prices. Today it opens the booking page.",
+  "A short online form, so the first session starts with treatment.",
+  "A symptom finder that suggests the right appointment.",
+  "Late opening on Tuesdays and Thursdays shown up front."
+ ]
+}

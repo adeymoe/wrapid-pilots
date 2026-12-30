@@ -1,0 +1,41 @@
+{
+ "slug": "teme-vets-register-and-book",
+ "name": "Teme Vets",
+ "site": "temevets.co.uk",
+ "brand": {
+  "primary": "#0470B1",
+  "bg": "#FFFFFF",
+  "ink": "#313131",
+  "soft": "#EEEEEE",
+  "alt": "#EEEEEE",
+  "head_font": "'Open Sans',sans-serif",
+  "body_font": "'Open Sans',sans-serif",
+  "fontsource": [
+   "open-sans"
+  ],
+  "radius": "0px",
+  "btn_case": "uppercase",
+  "btn_track": "1px",
+  "btnink": "#fff",
+  "hw": "700",
+  "dark": false
+ },
+ "nav": [
+  "Services",
+  "Meet the team",
+  "Gallery",
+  "Useful info",
+  "Contact"
+ ],
+ "header_cta": "Book an appointment",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Independent vets in Ludlow and Tenbury Wells</h1><p class=\"lede\">Quality professional veterinary care since the 1950s, across Shropshire, Worcestershire and Herefordshire, with our own 24/7 emergency service.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book an appointment</a><a class=\"btn o\" href=\"#feature\" data-new=\"register and book\">Register your pet and book</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Teme Vets</p><p style=\"margin:0 0 6px\">Teme Vets, The Casemill, Temeside, Ludlow SY8 1JW</p><p style='margin:0 0 6px'><b>01584 872147</b></p><p style='margin:0'>info@temevets.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book an appointment</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Facilities and services</h2><div class=\"grid\"><div class=\"card\"><h3>15 minute consultations</h3><p style=\"margin:0\">Time to listen, examine gently and talk through options.</p></div><div class=\"card\"><h3>Cat friendly practice</h3><p style=\"margin:0\">Silver standard at both surgeries, with a cat only waiting area.</p></div><div class=\"card\"><h3>Rabbit friendly practice</h3><p style=\"margin:0\">Silver standard rabbit care and routine surgery.</p></div><div class=\"card\"><h3>Pet physiotherapy</h3><p style=\"margin:0\">Physiotherapy and rehabilitation for your pets.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"register and book\"><div class=\"wrap\"><h2>Register your pet and book</h2><p class=\"lede\" style=\"margin-bottom:18px\">Choose your pet and first visit to see a sample price and your health plan price, then register and book in about a minute.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"sp\" style=\"margin-top:0\">Your pet</label><select id=\"sp\"><option value=\"0\">Cat</option><option value=\"1\">Small dog (up to 10kg)</option><option value=\"2\">Medium dog (10 to 20kg)</option><option value=\"3\">Large dog (20 to 40kg)</option><option value=\"4\">Extra large dog (over 40kg)</option></select>\n<label for=\"ag\">Age</label><select id=\"ag\"><option value=\"0\">Under 1 year</option><option value=\"1\" selected>1 to 7 years</option><option value=\"2\">8 years or older</option></select>\n<label for=\"vs\">First visit</label><select id=\"vs\"><option value=\"0\">New pet health check</option><option value=\"1\">Vaccination (first or booster)</option><option value=\"2\">Nurse clinic: nails, weight or microchip</option><option value=\"3\">Pet physiotherapy assessment</option></select>\n<label for=\"pn\">Pet's name</label><input id=\"pn\" placeholder=\"For example, Biscuit\" autocomplete=\"off\">\n<label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin-top:14px\"><input type=\"checkbox\" id=\"hp\" style=\"width:auto\" checked> Join the health plan</label></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Your first visit</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"vt\"></p><p class=\"small\" id=\"hpt\"></p><p class=\"small\">First available: <b>Monday 4 January, The Casemill, Ludlow</b></p><button class=\"btn\" id=\"bk\">Register and book</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p><p class=\"small muted\">Sample prices. Registration takes about a minute and your details go straight to reception.</p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Teme Vets</h2><p>Teme Vets, The Casemill, Temeside, Ludlow SY8 1JW</p><p><b>01584 872147</b></p><p><a class=\"btn\" href=\"#\">Book an appointment</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const S=[[\"Cat\", 20.0], [\"Small dog (up to 10kg)\", 19.5], [\"Medium dog (10 to 20kg)\", 20.5], [\"Large dog (20 to 40kg)\", 24.5], [\"Extra large dog (over 40kg)\", 28.0]];const V=[[\"New pet health check\", 50, 15, \"A full nose to tail check with one of our vets\"], [\"Vaccination (first or booster)\", 60, 15, \"Vaccination and health check\"], [\"Nurse clinic: nails, weight or microchip\", 15, 20, \"A relaxed visit with one of our nurses\"], [\"Pet physiotherapy assessment\", 45, 45, \"An assessment with our pet physiotherapist\"]];const PL=\"routine preventative care, collected monthly by Vetsure\";\nfunction draw(){const s=S[+$(\"sp\").value],v=V[+$(\"vs\").value],a=+$(\"ag\").value,hp=$(\"hp\").checked;let p=v[1];$(\"pr\").textContent=p?\"\\u00a3\"+p:\"Free\";$(\"vt\").textContent=v[3]+\", about \"+v[2]+\" minutes\"+(a==2?\". Senior pets get a longer check.\":a==0?\". Includes a puppy or kitten starter chat.\":\".\");$(\"hpt\").textContent=hp?\"Health plan from \\u00a3\"+s[1].toFixed(2)+\" a month: \"+PL+\".\":\"Add the health plan to spread the cost of routine care.\";$(\"ok\").hidden=true}\n[\"sp\",\"ag\",\"vs\",\"hp\"].forEach(i=>$(i).oninput=draw);$(\"hp\").onchange=draw;\n$(\"bk\").onclick=()=>{const n=$(\"pn\").value.trim()||\"your pet\";$(\"ok\").hidden=false;$(\"ok\").textContent=\"Thanks, \"+n+\" is registered and booked for Monday 4 January, The Casemill, Ludlow. A confirmation is on its way by email.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Teme Vets</b><p>Services, Meet the team, Gallery, Useful info, Contact</p>",
+ "changes": [
+  "Tap to call on every page. Today the phone numbers open the contact page instead of dialling.",
+  "A main heading on the homepage. The current homepage has none.",
+  "New pet registration and booking in one step, with your published health plan prices.",
+  "A page title Google can use. Today the homepage title is just 'Teme Vets Ltd'."
+ ]
+}
