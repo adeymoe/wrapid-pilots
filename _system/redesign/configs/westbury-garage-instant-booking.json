@@ -1,0 +1,42 @@
+{
+ "slug": "westbury-garage-instant-booking",
+ "name": "Westbury Garage",
+ "site": "westburygarageshrewsbury.co.uk",
+ "brand": {
+  "primary": "#FF7C00",
+  "bg": "#FFFFFF",
+  "ink": "#2F2E2E",
+  "soft": "#FFF1E3",
+  "alt": "#FFF1E3",
+  "head_font": "'Oswald',sans-serif",
+  "body_font": "'Barlow',sans-serif",
+  "fontsource": [
+   "oswald",
+   "barlow"
+  ],
+  "radius": "0px",
+  "btn_case": "uppercase",
+  "btn_track": "1px",
+  "btnink": "#000000",
+  "hw": "600",
+  "dark": false
+ },
+ "nav": [
+  "Home",
+  "Contact",
+  "Services",
+  "Used cars",
+  "About"
+ ],
+ "header_cta": "Book now",
+ "body": "<section class=\"hero\"><div class=\"wrap\"><div><h1>Expert car service, MOT and repairs in Shrewsbury</h1><p class=\"lede\">Any make, any model, from MOTs and servicing to hybrid and electric care, with free courtesy cars, free local collection and a waiting area with free WiFi on Featherbed Lane.</p>\n<p style=\"display:flex;gap:12px;flex-wrap:wrap\"><a class=\"btn\" href=\"#\">Book now</a><a class=\"btn o\" href=\"#feature\" data-new=\"price and booking\">See your price and book online</a></p></div>\n<div class=\"card\" style=\"border-top:6px solid var(--p)\"><p style=\"font:700 20px var(--hf);margin:0 0 8px\">Westbury Garage</p><p style=\"margin:0 0 6px\">Westbury Garage, Featherbed Lane, Shrewsbury SY1 4NU</p><p style='margin:0 0 6px'><b>01743 441445</b></p><p style='margin:0'>enquiries@westburygarageshrewsbury.co.uk</p><p style=\"margin:14px 0 0\"><a class=\"btn\" href=\"#\" style=\"padding:10px 18px\">Book now</a></p></div></div></section><section class=\"alt\"><div class=\"wrap\"><h2>Why choose us?</h2><div class=\"grid\"><div class=\"card\"><h3>Expertise and quality</h3><p style=\"margin:0\">Certified technicians and quality parts for maintenance and repairs.</p></div><div class=\"card\"><h3>Hybrid and electric</h3><p style=\"margin:0\">Three Level 3 hybrid and electric technicians on site.</p></div><div class=\"card\"><h3>Full diagnostic facilities</h3><p style=\"margin:0\">Engine diagnostics specialists, not just mechanics.</p></div><div class=\"card\"><h3>Free local collection</h3><p style=\"margin:0\">We collect your car free of charge if you&#x27;re local.</p></div></div></div></section>\n<section id=\"feature\" data-new=\"price and booking\"><div class=\"wrap\"><h2>See your price and book online</h2><p class=\"lede\" style=\"margin-bottom:18px\">Enter your registration, pick what the car needs and see a sample price, starting from your own published service price, then book a slot in one step.</p></div><section class=\"wrap\"><div class=\"panel grid2\"><div>\n<label for=\"rg\" style=\"margin-top:0\">Registration</label><input id=\"rg\" placeholder=\"For example, SA21 ABC\" autocomplete=\"off\" style=\"text-transform:uppercase\">\n<label for=\"sv\">What does the car need?</label><select id=\"sv\"><option value=\"0\">Service</option><option value=\"1\">MOT</option><option value=\"2\">Hybrid or electric service</option><option value=\"3\">Diagnostics</option><option value=\"4\">Cambelt or wetbelt replacement</option></select>\n<label for=\"sz\">Engine size</label><select id=\"sz\"><option value=\"0\">Up to 1.6 litres</option><option value=\"1\">1.6 to 2.0 litres</option><option value=\"2\">Over 2.0 litres</option></select>\n<p style=\"margin:12px 0 4px;font-weight:600;font-size:14px\">Add on</p><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"gx\" value=\"0\" style=\"width:auto\"> Add an MOT (+\u00a345)</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"gx\" value=\"1\" style=\"width:auto\"> Free local collection (+\u00a30)</label><label style=\"display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0\"><input type=\"checkbox\" class=\"gx\" value=\"2\" style=\"width:auto\"> Free courtesy car (+\u00a30)</label>\n<label for=\"wt\">Drop off or wait</label><select id=\"wt\"><option value=\"0\">Drop off in the morning</option><option value=\"1\">Wait while it's done</option></select></div>\n<div aria-live=\"polite\"><p class=\"muted small\" style=\"margin:0\">Your price</p><p class=\"big\" id=\"pr\"></p><p class=\"small\" id=\"nt\"></p><p class=\"small\">Next slot: <b>Monday 4 January, 8am, Featherbed Lane</b></p><button class=\"btn\" id=\"bk\">Book this in</button><p id=\"ok\" class=\"tag\" hidden style=\"margin-top:12px\"></p><p class=\"small muted\">Sample prices. The quote is fixed before any work starts, and we call you if anything else turns up.</p></div></div></section>\n</section><section class=\"alt\"><div class=\"wrap\" style=\"text-align:center\"><h2>Visit Westbury Garage</h2><p>Westbury Garage, Featherbed Lane, Shrewsbury SY1 4NU</p><p><b>01743 441445</b></p><p><a class=\"btn\" href=\"#\">Book now</a></p></div></section>",
+ "js": "\nconst $=id=>document.getElementById(id);const V=[[\"Service\", 119, 3, \"Your published price from \\u00a3119 all inclusive, with your online service history updated.\"], [\"MOT\", 54.85, 1, \"MOT while you relax in our waiting area with free WiFi.\"], [\"Hybrid or electric service\", 149, 2, \"By one of our three Level 3 hybrid and electric technicians.\"], [\"Diagnostics\", 60, 1, \"Fault codes read and explained, with a fixed quote for the repair.\"], [\"Cambelt or wetbelt replacement\", 395, 5, \"Parts and labour for most cars, quote fixed before we start.\"]];const Z=[[\"Up to 1.6 litres\", 0], [\"1.6 to 2.0 litres\", 20], [\"Over 2.0 litres\", 40]];const X=[[\"Add an MOT\", 45], [\"Free local collection\", 0], [\"Free courtesy car\", 0]];const M=x=>Number.isInteger(Math.round(x*100)/100)?Math.round(x):(Math.round(x*100)/100).toFixed(2);\nfunction tot(){const v=V[+$(\"sv\").value],z=Z[+$(\"sz\").value];let p=v[1]+(v[1]>60?z[1]:0);document.querySelectorAll(\".gx\").forEach(c=>{if(c.checked)p+=X[+c.value][1]});return [v,p]}\nfunction draw(){const [v,p]=tot();$(\"pr\").textContent=\"\\u00a3\"+M(p);$(\"nt\").textContent=v[3]+\" About \"+v[2]+(v[2]==1?\" hour\":\" hours\")+($(\"wt\").value==\"1\"&&v[2]>1.5?\". This one is best as a drop off.\":\".\");$(\"ok\").hidden=true}\n[\"sv\",\"sz\",\"wt\"].forEach(i=>$(i).oninput=draw);document.querySelectorAll(\".gx\").forEach(c=>c.onchange=draw);\n$(\"bk\").onclick=()=>{const [v,p]=tot();const r=$(\"rg\").value.trim().toUpperCase()||\"your car\";$(\"ok\").hidden=false;$(\"ok\").textContent=\"Booked: \"+v[0]+\" for \"+r+\", Monday 4 January, 8am, Featherbed Lane, \\u00a3\"+M(p)+\". A confirmation is on its way by text and email.\"};draw();\n",
+ "css": "section .wrap>section.wrap{padding:0}#feature section.wrap{padding:8px 24px}",
+ "footer": "<b style='font:700 20px var(--hf)'>Westbury Garage</b><p>Home, Contact, Services, Used cars, About</p>",
+ "changes": [
+  "A Call Now button that dials. Today it dials +44 01743 441445, with an extra 0 after the 44.",
+  "A main heading on the homepage, which has none today.",
+  "Book Now that books. Today both Book Now buttons open the contact page.",
+  "Page titles that say Westbury Garage Shrewsbury, not 'Westbury Garage O&B'."
+ ]
+}
